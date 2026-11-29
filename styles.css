@@ -104,7 +104,7 @@ h1, h2, h3, h4 { font-weight: 510; text-wrap: balance; }
 .app { position: relative; max-width: 1320px; margin: 0 auto; border: 1px solid #2A2B30; border-bottom: 0; border-radius: 16px 16px 0 0; background: linear-gradient(180deg, #111214, #0B0C0D); display: grid; grid-template-columns: 236px 1fr; overflow: hidden; height: clamp(460px, 46vw, 640px); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
 .app__side { padding: 14px 10px; border-right: 1px solid var(--line-soft); font-size: 13px; color: var(--text-2); }
 .ws { display: flex; align-items: center; gap: 8px; padding: 6px 8px 14px; font-weight: 510; }
-.ws i { width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(135deg, var(--violet), #3B82F6); }
+.ws img { height: 16px; width: auto; }
 .nav-i { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; color: var(--text-2); }
 .nav-i svg { width: 15px; height: 15px; color: var(--muted); }
 .nav-i.on { background: #1C1D21; }
