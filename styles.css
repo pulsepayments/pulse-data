@@ -401,7 +401,13 @@ h1, h2, h3, h4 { font-weight: 510; text-wrap: balance; }
 
 /* sample datasets */
 .sets { padding-top: clamp(72px, 9vw, 128px); padding-bottom: 0; }
-.sets__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.sets__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sets__grid .set__img { aspect-ratio: 16 / 9; }
+.set--more { display: grid; border-style: dashed; background: transparent; color: var(--text); text-decoration: none; }
+.set--more__in { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; padding: 28px; }
+.set--more__plus { font-size: 56px; font-weight: 300; line-height: 1; letter-spacing: -.04em; color: var(--lav, #E3E8FF); }
+.set--more b { font-weight: 510; font-size: 20px; letter-spacing: -.01em; }
+.set--more p { color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 34ch; margin-bottom: 8px; }
 .set { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); transition: border-color .2s, transform .25s var(--ease); }
 .set:hover { border-color: #34363C; transform: translateY(-2px); }
 .set__img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
@@ -413,7 +419,7 @@ h1, h2, h3, h4 { font-weight: 510; text-wrap: balance; }
 .set__body small { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
 .set__body b { display: block; font-weight: 510; font-size: 15px; margin: 4px 0 6px; }
 .set__body p { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin-bottom: 12px; }
-@media (max-width: 1100px) { .sets__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .sets__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .sets__grid { grid-template-columns: 1fr; } }
 
 /* ---------- audience paths (landing) ---------- */

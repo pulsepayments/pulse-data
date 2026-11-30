@@ -35,6 +35,7 @@ Confirmed site types and regions in the partner network:
 - Packaging businesses in India
 - Manufacturing businesses in Asia
 - Farms in Russia
+- Oil and gas infrastructure (pipe yard frame supplied by the founder)
 
 ## Capabilities and Constraints
 
