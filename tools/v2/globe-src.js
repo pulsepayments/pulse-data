@@ -9,7 +9,8 @@ const STOPS = [
   { g: 'as', c: [108, 28] },
   { g: 'ru', c: [92, 56] },
 ];
-const INK = [26, 25, 23], NET = [196, 191, 179], LAND = [222, 218, 207];
+// Dark theme to match the main site: violet for the active region, slate for the rest of the network.
+const INK = [123, 92, 255], NET = [52, 54, 68], LAND = [27, 28, 33];
 const feats = world.map((f) => ({ g: f.g, geo: { type: 'Feature', geometry: { type: f.t, coordinates: f.c } } }));
 const centroid = {};
 ['af', 'in', 'as', 'ru'].forEach((g) => {
@@ -31,8 +32,8 @@ window.PulseGlobe = function (canvas, opts) {
     canvas.width = Math.round(W * d); canvas.height = Math.round(H * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
     const wide = W > H * 0.9;
-    const R = wide ? Math.min(H * 0.54, W * 0.42) : Math.min(W * 0.6, H * 0.62);
-    proj.scale(R).translate(wide ? [W - R * 0.62, H * 0.55] : [W * 0.5, H * 0.6]);
+    const R = wide ? Math.min(H * 0.5, W * 0.36) : Math.min(W * 0.58, H * 0.6);
+    proj.scale(R).translate(wide ? [W - R * 0.95, H * 0.52] : [W * 0.5, H * 0.6]);
     draw();
   }
 
@@ -40,9 +41,13 @@ window.PulseGlobe = function (canvas, opts) {
     proj.rotate([-cur[0], -cur[1]]);
     ctx.clearRect(0, 0, W, H);
     const [cx, cy] = proj.translate(), R = proj.scale();
-    const grad = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-    grad.addColorStop(0, '#F1EFE9'); grad.addColorStop(1, '#E7E4DC');
+    const halo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
+    halo.addColorStop(0, 'rgba(123,92,255,.28)'); halo.addColorStop(1, 'rgba(123,92,255,0)');
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2); ctx.fillStyle = halo; ctx.fill();
+    const grad = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.45, R * 0.05, cx, cy, R);
+    grad.addColorStop(0, '#17171F'); grad.addColorStop(1, '#0B0B0F');
     ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = grad; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(167,139,250,.35)'; ctx.stroke();
     const ga = STOPS[active].g, gp = STOPS[prev].g;
     for (const f of feats) {
       const base = f.g ? NET : LAND;
@@ -51,15 +56,15 @@ window.PulseGlobe = function (canvas, opts) {
       if (f.g && f.g === gp && gp !== ga) w = 1 - mixT;
       ctx.beginPath(); path(f.geo);
       ctx.fillStyle = mix(base, INK, w); ctx.fill();
-      ctx.lineWidth = 0.6; ctx.strokeStyle = 'rgba(247,246,242,.9)'; ctx.stroke();
+      ctx.lineWidth = 0.6; ctx.strokeStyle = w > 0.5 ? 'rgba(196,181,253,.55)' : 'rgba(8,9,10,.9)'; ctx.stroke();
     }
     for (const s of STOPS) {
       const c = centroid[s.g];
       if (geoDistance(c, cur) > 1.45) continue;
       const [x, y] = proj(c), on = s.g === ga;
       ctx.beginPath(); ctx.arc(x, y, on ? 4.5 : 3.5, 0, Math.PI * 2);
-      if (on) { ctx.fillStyle = mixT > 0.5 ? '#F7F6F2' : '#1A1917'; ctx.fill(); }
-      else { ctx.fillStyle = '#F7F6F2'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = '#1A1917'; ctx.stroke(); }
+      if (on) { ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, 10 + 4 * mixT, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,' + (0.5 * mixT).toFixed(2) + ')'; ctx.stroke(); }
+      else { ctx.fillStyle = '#0B0B0F'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = '#A78BFA'; ctx.stroke(); }
     }
   }
 
@@ -81,5 +86,5 @@ window.PulseGlobe = function (canvas, opts) {
   size();
   let rt = 0;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 120); });
-  return { go };
+  return { go, jump(i) { if (STOPS[i]) { cancelAnimationFrame(raf); prev = active = i; cur = STOPS[i].c.slice(); mixT = 1; draw(); } } };
 };

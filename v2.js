@@ -1,5 +1,6 @@
-// Pulse Data v2 behaviour: frame-wall hero, industry tabs, process line, network globe and
-// sidebar highlighting. No inline scripts or style attributes, so the CSP stays strict.
+// Pulse Data v2 behaviour: the frame wall (with labelling boxes) and the network globe.
+// Shared behaviour (nav blur, reveal, label toggle, form) comes from main.js.
+// No inline scripts or style attributes, so the CSP stays strict.
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -11,11 +12,13 @@
   const hero = document.getElementById('top');
   const heroSteps = document.querySelectorAll('#heroSteps li');
   const VARIANTS = 64;
+  // The sprite holds 8 variants of each frame, in this order (see tools/v2/gen-images.py).
+  const TAGS = ['drill', 'casting', 'scaler', 'toothbrush', 'strap', 'carton', 'tape gun', 'scanner'];
   let gridKey = '';
 
   function buildMosaic() {
     if (!mosaic) return;
-    const tile = parseFloat(getComputedStyle(root).getPropertyValue('--tile')) || 72;
+    const tile = parseFloat(getComputedStyle(document.body).getPropertyValue('--tile')) || 76;
     const W = mosaic.parentElement.clientWidth, H = mosaic.parentElement.clientHeight;
     const pitchX = tile + 1, pitchY = tile * 9 / 16 + 1;
     const cols = Math.floor((W + tile + 1) / pitchX);
@@ -26,6 +29,7 @@
     const visC = Math.ceil(W / pitchX), visR = Math.ceil(H / pitchY);
     const small = W < 600 ? 3 : 4;
     const frag = document.createDocumentFragment();
+    const tiles = [];
     const prevRow = [];
     for (let r = 0; r < rows; r++) {
       let left = -1;
@@ -38,7 +42,26 @@
         const el = document.createElement('i');
         el.className = 't v' + v + ' b' + b;
         frag.appendChild(el);
+        tiles.push({ el, r, c, v, b });
       }
+    }
+
+    // Labelling boxes: a handful of well-spaced tiles in the upper part of the screen,
+    // clear of the headline. l1 shows from step 2, the rest join at step 3.
+    const picked = [];
+    const far = (t) => picked.every((p) => Math.abs(p.r - t.r) > 2 || Math.abs(p.c - t.c) > 3);
+    const pool = tiles.filter((t) => t.r >= 2 && t.r < visR * 0.55 && t.c < visC - 1).sort(() => Math.random() - 0.5);
+    const want1 = W < 600 ? 2 : 4, want2 = W < 600 ? 3 : 7;
+    for (const t of pool) {
+      if (picked.length >= want1 + want2) break;
+      const first = picked.filter((p) => p.l1).length < want1;
+      if (first && (t.b !== 1 || t.c < visC * 0.45)) continue;
+      if (!far(t)) continue;
+      t.l1 = first;
+      picked.push(t);
+      t.el.classList.add('lbl');
+      if (first) t.el.classList.add('l1');
+      t.el.dataset.l = Math.random() < 0.3 ? 'hands' : TAGS[Math.floor(t.v / 8)];
     }
     mosaic.replaceChildren(frag);
   }
@@ -55,85 +78,37 @@
     }
   }
 
-  // ---------- Industry tabs ----------
-  const tabs = Array.from(document.querySelectorAll('.tab'));
-  const word = document.getElementById('setsWord');
-  let wordTimer = 0;
-  function select(tab, focus) {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !on;
-    });
-    if (focus) tab.focus();
-    if (word) {
-      clearTimeout(wordTimer);
-      if (reduce) { word.textContent = tab.dataset.word; return; }
-      word.classList.add('swap');
-      wordTimer = setTimeout(() => { word.textContent = tab.dataset.word; word.classList.remove('swap'); }, 200);
-    }
-  }
-  tabs.forEach((t, i) => {
-    const panel = document.getElementById(t.getAttribute('aria-controls'));
-    if (panel && i > 0) panel.hidden = true;
-    t.addEventListener('click', () => { if (t.getAttribute('aria-selected') !== 'true') select(t, false); });
-    t.addEventListener('keydown', (e) => {
-      const k = e.key;
-      let n = -1;
-      if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
-      else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
-      else if (k === 'Home') n = 0;
-      else if (k === 'End') n = tabs.length - 1;
-      if (n >= 0) { e.preventDefault(); select(tabs[n], true); }
-    });
-  });
-
-  // ---------- Process: a thin line through the circle centres ----------
-  const steps = document.getElementById('steps');
-  const line = document.querySelector('#stepsLine polyline');
-  function drawLine() {
-    if (!steps || !line) return;
-    const box = steps.getBoundingClientRect();
-    const pts = Array.from(steps.querySelectorAll('.dot')).map((d) => {
-      const r = d.getBoundingClientRect();
-      return (r.left + r.width / 2 - box.left).toFixed(1) + ',' + (r.top + r.height / 2 - box.top).toFixed(1);
-    });
-    line.setAttribute('points', pts.join(' '));
-  }
-
   // ---------- Network: the globe turns to each region as you scroll ----------
   const net = document.getElementById('network');
   const regions = document.querySelectorAll('.region');
-  const num = document.getElementById('netNum');
+  const buttons = document.querySelectorAll('[data-go]');
   const canvas = document.getElementById('globe');
   const globe = canvas && typeof window.PulseGlobe === 'function' ? window.PulseGlobe(canvas, { reduce }) : null;
   let region = 0;
-  function netStep() {
-    if (!net) return;
+
+  function netSpan() {
     const rect = net.getBoundingClientRect();
-    const span = Math.max(1, rect.height - window.innerHeight);
-    const p = Math.min(0.999, Math.max(0, -rect.top / span));
-    const i = Math.min(regions.length - 1, Math.floor(p * regions.length));
+    return { rect, span: Math.max(1, rect.height - window.innerHeight) };
+  }
+  function show(i) {
     if (i === region) return;
     region = i;
     regions.forEach((r, j) => r.classList.toggle('on', j === i));
-    if (num) num.textContent = String(i + 1).padStart(2, '0');
+    buttons.forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
     if (globe) globe.go(i);
   }
-
-  // ---------- Sidebar: mark the section in view ----------
-  const spyLinks = document.querySelectorAll('[data-spy]');
-  if ('IntersectionObserver' in window && spyLinks.length) {
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        spyLinks.forEach((a) => a.classList.toggle('on', a.dataset.spy === e.target.id));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    spyLinks.forEach((a) => { const s = document.getElementById(a.dataset.spy); if (s) spy.observe(s); });
+  function netStep() {
+    if (!net) return;
+    const { rect, span } = netSpan();
+    const p = Math.min(0.999, Math.max(0, -rect.top / span));
+    show(Math.min(regions.length - 1, Math.floor(p * regions.length)));
   }
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const i = Number(b.dataset.go);
+    const { rect, span } = netSpan();
+    const top = window.scrollY + rect.top + span * (i + 0.5) / regions.length;
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  }));
 
   // ---------- Wiring ----------
   let ticking = false;
@@ -146,12 +121,10 @@
   let rt = 0;
   window.addEventListener('resize', () => {
     clearTimeout(rt);
-    rt = setTimeout(() => { buildMosaic(); drawLine(); heroStage(); netStep(); }, 150);
+    rt = setTimeout(() => { buildMosaic(); heroStage(); netStep(); }, 150);
   });
 
   buildMosaic();
   heroStage();
   netStep();
-  drawLine();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLine);
 })();

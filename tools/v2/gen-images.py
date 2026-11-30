@@ -35,23 +35,3 @@ for n in names:
         im=ImageEnhance.Color(im).enhance(random.uniform(.9,1.3))
         sprite.paste(im.resize((TW,TH),Image.LANCZOS),((i%8)*TW,(i//8)*TH)); i+=1
 sprite.save(A+'v2/mosaic.webp',quality=72,method=6)
-
-# 2. detail crops for the industry tabs
-crops={
- 'mine-drill':[('drill',.56,.5,.5),('grip',.4,.6,.42),('face',.6,.3,.45)],
- 'foundry-casting':[('brush',.55,.5,.5)],
- 'foundry-descaling':[('scaler',.6,.5,.5)],
- 'manufacturing-inspection':[('brush',.62,.42,.42),('tray',.45,.72,.45),('line',.2,.3,.42)],
- 'oil-gas-securing':[('ratchet',.5,.65,.45),('pipe',.25,.3,.5),('yard',.8,.3,.42)],
- 'packaging-line':[('controls',.84,.42,.32)],
- 'packaging-sealing':[('tape',.6,.55,.45)],
- 'warehouse-scanning':[('scan',.75,.65,.45),('hand',.35,.5,.42),('conveyor',.6,.25,.45)],
-}
-for n,cs in crops.items():
-    for tag,cx,cy,w in cs:
-        crop(src[n],cx,cy,w).resize((800,450),Image.LANCZOS).save(f'{A}v2/{n}-{tag}.webp',quality=78,method=6)
-
-# 3. dark logo for the cream page
-lg=Image.open(A+'pulse-logo.png').convert('RGBA'); a=np.asarray(lg).copy()
-a[...,0]=0x16; a[...,1]=0x15; a[...,2]=0x13
-Image.fromarray(a).save(A+'v2/pulse-logo-dark.png',optimize=True)

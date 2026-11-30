@@ -7,184 +7,250 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Pulse Data | Real-world data for physical AI</title>
 <meta name="description" content="Pulse Data collects and labels egocentric and sensor data inside mines, foundries, factories and farms across Africa, India, Asia and Russia.">
-<meta name="theme-color" content="#0A0A09">
+<meta name="theme-color" content="#08090A">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="v2.css">
 <script src="assets/v2/globe.js" defer></script>
 <script src="main.js" defer></script>
 <script src="v2.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#overview">Skip to content</a>
+<body class="v2">
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- HERO: a wall of capture frames that fills in as you scroll -->
-<header class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__stage">
-    <div class="mosaic" id="mosaic" data-stage="0" aria-hidden="true"></div>
-    <div class="hero__shade" aria-hidden="true"></div>
-    <a class="hero__brand" href="#top"><img src="assets/pulse-logo.png" alt="Pulse Data" width="747" height="261"></a>
-    <ol class="hero__steps" id="heroSteps" aria-hidden="true">
-      <li class="on">Site</li>
-      <li>Region</li>
-      <li>Network</li>
-    </ol>
-    <h1 id="hero-title" class="hero__title">Real-world data<br>for physical AI.</h1>
-    <a class="hero__cue" href="#overview">Scroll</a>
+<svg width="0" height="0" class="sr-only" aria-hidden="true">
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#5E6AD2"/></linearGradient></defs>
+  <symbol id="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#lg)"/><path d="M5 13h3l2-5 3 9 2-5h4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></symbol>
+  <symbol id="i-done" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#5E6AD2"/><path d="M5 8.2l2 2 4-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-prog" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#F2C94C" stroke-width="1.6"/><path d="M8 4a4 4 0 0 1 0 8z" fill="#F2C94C"/></symbol>
+  <symbol id="i-todo" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#8A8F98" stroke-width="1.6"/></symbol>
+  <symbol id="i-sched" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#8A8F98" stroke-width="1.6" stroke-dasharray="2.2 2"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#EB5757" stroke-width="1.6"/><circle cx="8" cy="8" r="3" fill="#EB5757"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 9l2-6h8l2 6v4H2z M2 9h3.5l1 2h3l1-2H14"/></symbol>
+  <symbol id="i-video" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="M10.5 7l4-2v6l-4-2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8z"/><circle cx="8" cy="6" r="1.8"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 2h6l6 6-6 6-6-6z"/><circle cx="5.5" cy="5.5" r="1"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></symbol>
+  <symbol id="i-helmet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h14M4.5 14v-2.5a5.5 5.5 0 0 1 11 0V14M8.5 6V4.5h3V6"/></symbol>
+  <symbol id="i-wrist" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="6" y="5" width="8" height="10" rx="2"/><path d="M7.5 5V2.5h5V5M7.5 15v2.5h5V15"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="5" width="12" height="10" rx="2"/><path d="M14 9l4-2v6l-4-2"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11.5 12.2V4a1.5 1.5 0 0 0-3 0v8.2a3.2 3.2 0 1 0 3 0z"/></symbol>
+  <symbol id="i-lidar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="1.6"/><path d="M10 3a7 7 0 0 1 7 7M10 6a4 4 0 0 1 4 4M3 10a7 7 0 0 0 7 7"/></symbol>
+  <symbol id="i-imu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h3l2-5 3 10 2-5h6"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="10" height="10" rx="1.5"/><path d="M8 2v3M12 2v3M8 15v3M12 15v3M2 8h3M2 12h3M15 8h3M15 12h3"/></symbol>
+  <symbol id="i-drone" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4.5" cy="4.5" r="2.3"/><circle cx="15.5" cy="4.5" r="2.3"/><circle cx="4.5" cy="15.5" r="2.3"/><circle cx="15.5" cy="15.5" r="2.3"/><rect x="7.5" y="7.5" width="5" height="5" rx="1"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-mine" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 17l6-9 3 4 2-3 5 8z"/><path d="M13 3l4 4M15 3l-2 2"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 2c1 3 5 5 5 9.5a5 5 0 0 1-10 0C5 9 7 8 7 5c1.5 1 2 2 2.5 3C10 6.5 10 4 10 2z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5z M3 6.5 10 10l7-3.5M10 10v7"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 17V9l5 3V9l5 3V4h4v13z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16C4 8 9 4 17 4c0 8-4 12-12 12z M4 16l7-7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 30 30"><path d="M15 3 5 7v7c0 6.5 4.3 10.8 10 13 5.7-2.2 10-6.5 10-13V7z" fill="url(#lg)"/><path d="m10.5 15 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 30 30"><rect x="6" y="13" width="18" height="14" rx="3" fill="url(#lg)"/><path d="M10 13V9.5a5 5 0 0 1 10 0V13" fill="none" stroke="#A78BFA" stroke-width="2.4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14a4.5 4.5 0 0 1 9 0M11 3.2a2.5 2.5 0 0 1 0 4.6M12.5 14a4.5 4.5 0 0 0-1.6-3.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M9 1.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 14.5h8a1.5 1.5 0 0 0 1.5-1.5V6z M9 1.5V6h4.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.3 2.8 6.5S10 12.5 8 14.5C6 12.5 5.2 10.2 5.2 8S6 3.5 8 1.5z"/></symbol>
+  <symbol id="i-x2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#main"><img src="assets/pulse-logo.png" alt="Pulse, back to top" width="747" height="261"></a>
+    <div class="nav__right">
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#datasets">Datasets</a></li>
+          <li><a href="#network">Network</a></li>
+          <li><a href="#labelling">Labelling</a></li>
+          <li><a href="labs.html">For labs</a></li>
+          <li><a href="sellers.html">For data sellers</a></li>
+        </ul>
+      </nav>
+      <span class="nav__sep" aria-hidden="true"></span>
+      <a class="nav__login" href="#request">Get a sample</a>
+      <a class="btn btn-white" href="#request">Request data</a>
+    </div>
   </div>
 </header>
 
-<div class="layout">
+<main id="main">
 
-  <!-- Sidebar (sticky on desktop, a top bar on phones) -->
-  <aside class="side" aria-label="Site">
-    <a class="side__brand" href="#top"><img src="assets/v2/pulse-logo-dark.png" alt="Pulse Data, back to top" width="747" height="261"></a>
-    <nav class="side__nav" aria-label="Sections">
-      <ul>
-        <li><a href="#overview" data-spy="overview">Overview</a></li>
-        <li><a href="#datasets" data-spy="datasets">Datasets</a></li>
-        <li><a href="#process" data-spy="process">Process</a></li>
-        <li><a href="#network" data-spy="network">Network</a></li>
-        <li><a class="side__box" href="#request" data-spy="request">Request data</a></li>
-        <li><a href="labs.html">For labs</a></li>
-        <li><a href="sellers.html">For data sellers</a></li>
-      </ul>
-    </nav>
-    <a class="side__cta" href="#request">Request data</a>
-    <div class="side__foot">
-      <p>Real-world data<br>for physical AI.</p>
-      <small>© <span id="year">2026</span> Pulse Data</small>
+<!-- HERO: a wall of capture frames that fills in, and gets labelled, as you scroll -->
+<section class="wall" id="top" aria-labelledby="hero-title">
+  <div class="wall__stage">
+    <div class="mosaic" id="mosaic" data-stage="0" aria-hidden="true"></div>
+    <div class="wall__shade" aria-hidden="true"></div>
+    <ol class="wall__steps" id="heroSteps" aria-label="Scroll to zoom out">
+      <li class="on"><span class="tnum">01</span>Site</li>
+      <li><span class="tnum">02</span>Region</li>
+      <li><span class="tnum">03</span>Network</li>
+    </ol>
+    <div class="wrap wall__in">
+      <a class="hero__new" href="#datasets"><b>New</b>Sample datasets from real sites <svg width="12" height="12" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <h1 id="hero-title" class="wall__title">Real-world data<br>for physical AI</h1>
+      <div class="wall__foot">
+        <p class="p-lg">Footage and sensor data from mines, foundries, factories and farms, captured on real shifts through the families that run them, then labelled to your spec.</p>
+        <div class="hero__cta">
+          <a class="btn btn-glow" href="#request">Request data <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#network">See the network <svg aria-hidden="true"><use href="#i-globe"/></svg></a>
+        </div>
+      </div>
     </div>
-  </aside>
+  </div>
+</section>
 
-  <main class="main" id="main">
+<!-- Purple band -->
+<section class="band" aria-labelledby="band-title">
+  <div class="wrap band__in">
+    <h2 id="band-title" class="h-md rv">AI deserves more than lab benches and stock footage</h2>
+    <p class="rv">Robots and industrial models are trained on kitchens, labs and staged demos, then deployed into mines, foundries and factories. <b>It's time to train on the real world.</b></p>
+  </div>
+</section>
 
-    <!-- Overview statement -->
-    <section class="sec statement" id="overview" aria-label="Overview">
-      <p class="statement__text rv">Pulse Data collects and labels physical-world data <span>from the industrial sites other vendors can't reach. Through family offices that own operating companies in mines, foundries, factories and farms, we install whatever capture devices your model needs and deliver consented, clean data ready to train on.</span></p>
-    </section>
+<!-- Sample datasets -->
+<section class="sec sets" id="datasets" aria-labelledby="sets-title">
+  <div class="wrap">
+    <div class="split-head rv">
+      <h2 id="sets-title" class="h-lg">Sample datasets</h2>
+      <div><p class="p-lg">Real footage from partner sites, recorded on helmet cameras during normal shifts and ready for labelling.</p><a class="more" href="#request">Request the full sets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="sets__grid">
+      <figure class="set rv"><div class="set__img"><img src="assets/mine-drill.webp" alt="Helmet-camera view of a miner drilling into a wet underground rock face" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 08:42:17</span></div><figcaption class="set__body"><small>Mine</small><b>Underground drilling</b><p>Hand-held rock drilling at the rock face, with both hands on the tool.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Tool contact</span></div></figcaption></figure>
+      <figure class="set rv"><div class="set__img"><img src="assets/foundry-casting.webp" alt="Helmet-camera view of gloved hands brushing sand off a freshly cast valve body on a foundry floor" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 10:26:38</span></div><figcaption class="set__body"><small>Foundry</small><b>Casting finishing</b><p>Brushing moulding sand from a cast valve body before machining.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Surface</span></div></figcaption></figure>
+      <figure class="set rv"><div class="set__img"><img src="assets/packaging-sealing.webp" alt="Helmet-camera view of a worker sealing a cardboard carton with a tape gun next to a roller conveyor" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 11:07:26</span></div><figcaption class="set__body"><small>Packaging</small><b>Carton sealing</b><p>Sealing cartons with a tape gun beside a roller conveyor.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Steps</span></div></figcaption></figure>
+      <figure class="set rv"><div class="set__img"><img src="assets/manufacturing-inspection.webp" alt="Helmet-camera view of gloved hands inspecting toothbrushes on a steel tray beside an automated production line" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 12:18:43</span></div><figcaption class="set__body"><small>Manufacturing</small><b>Product inspection</b><p>Gloved visual inspection of toothbrushes coming off an automated line.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Quality check</span></div></figcaption></figure>
+      <figure class="set rv"><div class="set__img"><img src="assets/oil-gas-securing.webp" alt="Helmet-camera view of gloved hands ratcheting a cargo strap over drill pipe loaded on a flatbed trailer in a pipe yard" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 16:08:51</span></div><figcaption class="set__body"><small>Oil and gas infrastructure</small><b>Load securing</b><p>Ratcheting a strap over drill pipe on a flatbed before it leaves the yard.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Tool use</span></div></figcaption></figure>
+      <a class="set set--more rv" href="#request"><div class="set--more__in"><span class="set--more__plus" aria-hidden="true">+</span><b>Many more datasets</b><p>Farms, logistics, heavy industry and new sites as the network grows.</p><span class="btn btn-white">Request full datasets <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
 
-    <!-- Datasets by industry -->
-    <section class="sec sets" id="datasets" aria-labelledby="sets-title">
-      <div class="sets__head">
-        <h2 id="sets-title" class="h2 rv">Egocentric data<br>built on <span id="setsWord">mining</span></h2>
-        <div class="tabs rv" role="tablist" aria-label="Industries">
-          <button class="tab" role="tab" id="tab-mining" aria-controls="p-mining" aria-selected="true" data-word="mining">Mining</button>
-          <button class="tab" role="tab" id="tab-foundry" aria-controls="p-foundry" aria-selected="false" tabindex="-1" data-word="foundries">Foundries</button>
-          <button class="tab" role="tab" id="tab-mfg" aria-controls="p-mfg" aria-selected="false" tabindex="-1" data-word="manufacturing">Manufacturing</button>
-          <button class="tab" role="tab" id="tab-pack" aria-controls="p-pack" aria-selected="false" tabindex="-1" data-word="packaging">Packaging</button>
-          <button class="tab" role="tab" id="tab-ware" aria-controls="p-ware" aria-selected="false" tabindex="-1" data-word="warehousing">Warehousing</button>
-          <button class="tab" role="tab" id="tab-oil" aria-controls="p-oil" aria-selected="false" tabindex="-1" data-word="oil and gas">Oil and gas</button>
-        </div>
+<!-- NETWORK: the globe turns to each partner region as you scroll -->
+<section class="net" id="network" aria-labelledby="net-title">
+  <div class="net__stage" id="netStage">
+    <canvas class="net__globe" id="globe" aria-hidden="true"></canvas>
+    <div class="wrap net__in">
+      <div class="net__head">
+        <p class="fig">Fig 0.4 &middot; Partner network</p>
+        <h2 id="net-title" class="h-two">Where the data comes from. <span>Family offices that own operating companies across four regions.</span></h2>
       </div>
-
-      <div class="panel" role="tabpanel" id="p-mining" aria-labelledby="tab-mining">
-        <figure class="card"><img src="assets/mine-drill.webp" alt="Helmet-camera view of a miner drilling into a wet underground rock face" width="1672" height="941" loading="lazy"><figcaption>Underground drilling</figcaption></figure>
-        <figure class="card"><img src="assets/v2/mine-drill-drill.webp" alt="Close view of a hand-held rock drill against the rock face" width="800" height="450" loading="lazy"><figcaption>Drill at the rock face</figcaption></figure>
-        <figure class="card"><img src="assets/v2/mine-drill-grip.webp" alt="Close view of a gloved hand gripping the drill" width="800" height="450" loading="lazy"><figcaption>Gloved grip on the drill</figcaption></figure>
-        <figure class="card"><img src="assets/v2/mine-drill-face.webp" alt="Lamp-lit rock face with the drill steel entering it" width="800" height="450" loading="lazy"><figcaption>Lamp-lit rock face</figcaption></figure>
-      </div>
-      <div class="panel" role="tabpanel" id="p-foundry" aria-labelledby="tab-foundry">
-        <figure class="card"><img src="assets/foundry-casting.webp" alt="Helmet-camera view of gloved hands brushing sand off a freshly cast valve body" width="1672" height="941" loading="lazy"><figcaption>Casting finishing</figcaption></figure>
-        <figure class="card"><img src="assets/v2/foundry-casting-brush.webp" alt="Close view of a brush clearing moulding sand from a casting" width="800" height="450" loading="lazy"><figcaption>Sand removal by brush</figcaption></figure>
-        <figure class="card"><img src="assets/foundry-descaling.webp" alt="Helmet-camera view of gloved hands cleaning a raw casting with a needle scaler" width="1672" height="941" loading="lazy"><figcaption>Descaling a raw casting</figcaption></figure>
-        <figure class="card"><img src="assets/v2/foundry-descaling-scaler.webp" alt="Close view of a needle scaler working on raw iron" width="800" height="450" loading="lazy"><figcaption>Needle scaler on iron</figcaption></figure>
-      </div>
-      <div class="panel" role="tabpanel" id="p-mfg" aria-labelledby="tab-mfg">
-        <figure class="card"><img src="assets/manufacturing-inspection.webp" alt="Helmet-camera view of gloved hands inspecting toothbrushes beside an automated line" width="1672" height="941" loading="lazy"><figcaption>Product inspection</figcaption></figure>
-        <figure class="card"><img src="assets/v2/manufacturing-inspection-brush.webp" alt="Close view of a gloved hand holding a toothbrush up for inspection" width="800" height="450" loading="lazy"><figcaption>Item held for inspection</figcaption></figure>
-        <figure class="card"><img src="assets/v2/manufacturing-inspection-tray.webp" alt="Close view of a steel tray of toothbrushes between gloved hands" width="800" height="450" loading="lazy"><figcaption>Inspection tray</figcaption></figure>
-        <figure class="card"><img src="assets/v2/manufacturing-inspection-line.webp" alt="Automated production line carrying toothbrushes" width="800" height="450" loading="lazy"><figcaption>Automated line</figcaption></figure>
-      </div>
-      <div class="panel" role="tabpanel" id="p-pack" aria-labelledby="tab-pack">
-        <figure class="card"><img src="assets/packaging-line.webp" alt="Helmet-camera view of hands squaring a stack of boxed toothbrushes at a wrapping machine" width="1672" height="941" loading="lazy"><figcaption>Stacking at the wrapper</figcaption></figure>
-        <figure class="card"><img src="assets/v2/packaging-line-controls.webp" alt="Close view of the wrapping machine's stop button and green indicator" width="800" height="450" loading="lazy"><figcaption>Wrapper controls</figcaption></figure>
-        <figure class="card"><img src="assets/packaging-sealing.webp" alt="Helmet-camera view of a worker sealing a carton with a tape gun beside a roller conveyor" width="1672" height="941" loading="lazy"><figcaption>Carton sealing</figcaption></figure>
-        <figure class="card"><img src="assets/v2/packaging-sealing-tape.webp" alt="Close view of a tape gun running along a carton seam" width="800" height="450" loading="lazy"><figcaption>Tape gun on the seam</figcaption></figure>
-      </div>
-      <div class="panel" role="tabpanel" id="p-ware" aria-labelledby="tab-ware">
-        <figure class="card"><img src="assets/warehouse-scanning.webp" alt="Helmet-camera view of a hand-held barcode scan of a shipping label" width="1672" height="941" loading="lazy"><figcaption>Dispatch scanning</figcaption></figure>
-        <figure class="card"><img src="assets/v2/warehouse-scanning-scan.webp" alt="Close view of a hand-held scanner reading a shipping label" width="800" height="450" loading="lazy"><figcaption>Scanner on the label</figcaption></figure>
-        <figure class="card"><img src="assets/v2/warehouse-scanning-hand.webp" alt="Close view of a hand steadying a carton at the scan station" width="800" height="450" loading="lazy"><figcaption>Carton at the scan station</figcaption></figure>
-        <figure class="card"><img src="assets/v2/warehouse-scanning-conveyor.webp" alt="Roller conveyor running between warehouse racks" width="800" height="450" loading="lazy"><figcaption>Roller conveyor</figcaption></figure>
-      </div>
-      <div class="panel" role="tabpanel" id="p-oil" aria-labelledby="tab-oil">
-        <figure class="card"><img src="assets/oil-gas-securing.webp" alt="Helmet-camera view of gloved hands ratcheting a strap over drill pipe on a flatbed trailer" width="1672" height="941" loading="lazy"><figcaption>Load securing</figcaption></figure>
-        <figure class="card"><img src="assets/v2/oil-gas-securing-ratchet.webp" alt="Close view of a gloved hand working a ratchet strap" width="800" height="450" loading="lazy"><figcaption>Ratchet strap</figcaption></figure>
-        <figure class="card"><img src="assets/v2/oil-gas-securing-pipe.webp" alt="Drill pipe stacked on a trailer with a strap across it" width="800" height="450" loading="lazy"><figcaption>Drill pipe on the trailer</figcaption></figure>
-        <figure class="card"><img src="assets/v2/oil-gas-securing-yard.webp" alt="Pipe yard with a truck and trailer" width="800" height="450" loading="lazy"><figcaption>Pipe yard</figcaption></figure>
-      </div>
-      <p class="mono sets__note">Farms in Russia: samples on request. <a href="#request">Ask for a set</a></p>
-    </section>
-
-    <!-- Process as growing circles -->
-    <section class="sec process" id="process" aria-labelledby="proc-title">
-      <h2 id="proc-title" class="h2 rv">From the site floor<br>to your training set.</h2>
-      <div class="steps__wrap" id="steps">
-      <svg class="steps__line" id="stepsLine" aria-hidden="true"><polyline points="0,0"/></svg>
-      <ol class="steps">
-        <li class="step s1"><span class="dot" aria-hidden="true"></span><small>01</small><b>Access</b><em>Family-owned operators</em></li>
-        <li class="step s2"><span class="dot" aria-hidden="true"></span><small>02</small><b>Install</b><em>Any device, your spec</em></li>
-        <li class="step s3"><span class="dot" aria-hidden="true"></span><small>03</small><b>Capture</b><em>Real shifts, not demos</em></li>
-        <li class="step s4"><span class="dot" aria-hidden="true"></span><small>04</small><b>Clean</b><em>Consented and checked</em></li>
-        <li class="step s5"><span class="dot" aria-hidden="true"></span><small>05</small><b>Label</b><em>To your label set</em></li>
-        <li class="step s6"><span class="dot" aria-hidden="true"></span><small>06</small><b>Deliver</b><em>Ready to train on</em></li>
+      <ol class="net__list" aria-label="Regions">
+        <li><button type="button" data-go="0" aria-current="true"><span class="tnum">01</span>Africa</button></li>
+        <li><button type="button" data-go="1"><span class="tnum">02</span>India</button></li>
+        <li><button type="button" data-go="2"><span class="tnum">03</span>Asia</button></li>
+        <li><button type="button" data-go="3"><span class="tnum">04</span>Russia</button></li>
       </ol>
+      <div class="net__panels">
+        <article class="region on" data-i="0">
+          <h3>Africa</h3>
+          <dl><div><dt>Sites</dt><dd>Mines and foundries</dd></div><div><dt>Access</dt><dd>Family-owned operators</dd></div><div><dt>Capture</dt><dd>Any device, installed to your spec</dd></div></dl>
+          <a class="btn btn-white" href="#request">Request data from Africa</a>
+        </article>
+        <article class="region" data-i="1">
+          <h3>India</h3>
+          <dl><div><dt>Sites</dt><dd>Packaging businesses</dd></div><div><dt>Access</dt><dd>Family-owned operators</dd></div><div><dt>Capture</dt><dd>Any device, installed to your spec</dd></div></dl>
+          <a class="btn btn-white" href="#request">Request data from India</a>
+        </article>
+        <article class="region" data-i="2">
+          <h3>Asia</h3>
+          <dl><div><dt>Sites</dt><dd>Manufacturing businesses</dd></div><div><dt>Access</dt><dd>Family-owned operators</dd></div><div><dt>Capture</dt><dd>Any device, installed to your spec</dd></div></dl>
+          <a class="btn btn-white" href="#request">Request data from Asia</a>
+        </article>
+        <article class="region" data-i="3">
+          <h3>Russia</h3>
+          <dl><div><dt>Sites</dt><dd>Farms</dd></div><div><dt>Access</dt><dd>Family-owned operators</dd></div><div><dt>Capture</dt><dd>Any device, installed to your spec</dd></div></dl>
+          <a class="btn btn-white" href="#request">Request data from Russia</a>
+        </article>
       </div>
-    </section>
+      <p class="fig net__also">Also in the network: oil and gas infrastructure</p>
+    </div>
+  </div>
+</section>
 
-    <!-- Network globe, stepped by scroll -->
-    <section class="net" id="network" aria-labelledby="net-title">
-      <div class="net__stage" id="netStage">
-        <canvas class="net__globe" id="globe" aria-hidden="true"></canvas>
-        <div class="net__head">
-          <h2 id="net-title" class="mono">Where the data comes from</h2>
-          <p class="mono net__count" aria-hidden="true"><span id="netNum">01</span> / 04</p>
-        </div>
-        <div class="net__panels">
-          <article class="region on" data-i="0">
-            <h3>Africa</h3>
-            <p>Mines and foundries</p>
-            <a class="btn" href="#request">Request data from Africa</a>
-          </article>
-          <article class="region" data-i="1">
-            <h3>India</h3>
-            <p>Packaging businesses</p>
-            <a class="btn" href="#request">Request data from India</a>
-          </article>
-          <article class="region" data-i="2">
-            <h3>Asia</h3>
-            <p>Manufacturing businesses</p>
-            <a class="btn" href="#request">Request data from Asia</a>
-          </article>
-          <article class="region" data-i="3">
-            <h3>Russia</h3>
-            <p>Farms</p>
-            <a class="btn" href="#request">Request data from Russia</a>
-          </article>
-        </div>
-        <p class="mono net__also">Also in the network: oil and gas infrastructure</p>
+<!-- Label, review and deliver -->
+<section class="sec" id="labelling" aria-labelledby="lab-title">
+  <div class="wrap">
+    <div class="split-head rv">
+      <h2 id="lab-title" class="h-lg">Label, review<br>and deliver</h2>
+      <div><p class="p-lg">Annotators briefed by the people who run each process label your data. A second reviewer checks every task before export.</p><a class="more" href="#request">Get a labelled sample <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="review rv">
+      <div class="queue" aria-hidden="true">
+        <div class="qh"><svg><use href="#i-done"/></svg>In review <small>3</small></div>
+        <div class="q on"><small>LBL-2041</small><svg><use href="#i-done"/></svg>Drill and both hands</div>
+        <div class="q"><small>LBL-2038</small><svg><use href="#i-done"/></svg>Bit contact points</div>
+        <div class="q"><small>LBL-2032</small><svg><use href="#i-done"/></svg>Rock face mask</div>
+        <div class="qh"><svg><use href="#i-prog"/></svg>In progress <small>2</small></div>
+        <div class="q"><small>LBL-2027</small><svg><use href="#i-prog"/></svg>Carton sealing steps</div>
+        <div class="q"><small>LBL-2019</small><svg><use href="#i-prog"/></svg>Toothbrush inspection</div>
+        <div class="qh"><svg><use href="#i-todo"/></svg>Todo <small>2</small></div>
+        <div class="q"><small>LBL-2014</small><svg><use href="#i-todo"/></svg>Harvest actions</div>
+        <div class="q"><small>LBL-2010</small><svg><use href="#i-todo"/></svg>Casting sand regions</div>
       </div>
-    </section>
-
-    <!-- Request -->
-    <section class="sec request" id="request" aria-labelledby="req-title">
-      <div class="request__grid">
-        <div class="rv">
-          <p class="mono">Data requests</p>
-          <h2 id="req-title" class="h3">Real sites,<br>ready for training.</h2>
-          <p class="lede">Tell us the tasks, environments and sensors your model needs. We'll reply with a sample and the sites that can produce it.</p>
-          <a class="btn" href="#requestForm">Request a sample <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-          <p class="mono request__alt">Custom capture? <a href="#requestForm">Get in touch</a></p>
+      <figure class="viewer" id="viewer" data-labels="on">
+        <div class="viewer__bar"><span class="tnum">AF-MINE-014 / frame 0414<span class="hide-sm"> · action: drilling</span></span><button class="switch" id="labelToggle" type="button" aria-pressed="true" aria-controls="viewer"><i aria-hidden="true"></i>Labels</button></div>
+        <div class="viewer__img">
+          <img src="assets/mine-drill.webp" alt="Underground drilling frame labelled with the rock drill, both gloved hands, the bit contact point and the wet rock face" width="1672" height="941" loading="lazy">
+          <svg class="ann" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g><polygon class="w" points="0,0 880,0 760,170 590,290 470,520 300,720 0,820"/><rect class="lb w" x="60" y="120" width="220" height="40" rx="6"/><text x="74" y="149">Rock face</text></g>
+            <g><rect class="b" x="660" y="335" width="460" height="365" rx="8"/><rect class="lb b" x="660" y="291" width="170" height="40" rx="6"/><text x="674" y="320">Rock drill</text></g>
+            <g><rect class="g" x="525" y="470" width="245" height="225" rx="8"/><rect class="lb g" x="525" y="426" width="130" height="40" rx="6"/><text x="539" y="455">L hand</text>
+               <rect class="g" x="1110" y="450" width="320" height="265" rx="8"/><rect class="lb g" x="1300" y="406" width="130" height="40" rx="6"/><text x="1314" y="435">R hand</text></g>
+            <g><path class="r" d="M612 296 L 735 380"/><circle cx="612" cy="296" r="10"/><rect class="lb r" x="634" y="228" width="190" height="40" rx="6"/><text x="648" y="257">Bit contact</text></g>
+          </svg>
         </div>
-        <img class="request__img rv" src="assets/foundry-descaling.webp" alt="Helmet-camera view of gloved hands cleaning a raw casting with a needle scaler" width="1672" height="941" loading="lazy">
-      </div>
+        <figcaption class="viewer__bar"><span>4 objects · 2 hands · 1 contact point</span><span>Reviewer: approved</span></figcaption>
+      </figure>
+    </div>
+    <div class="feat-list rv">
+      <span>Label types</span>
+      <ul><li>Objects and tracks</li><li>Hands and contact points</li><li>Regions and masks</li></ul>
+      <ul><li>Actions and steps</li><li>Captions and Q&amp;A</li><li>Your own schema</li></ul>
+    </div>
+  </div>
+</section>
 
-      <form class="form rv" id="requestForm" novalidate>
+<!-- Consent and security -->
+<section class="pair" id="consent" aria-label="Consent and security">
+  <div class="wrap pair__in">
+    <div class="rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+      <h3>Consent first</h3>
+      <p>No recording starts until the owner and every person on camera have agreed. The consent record travels with the data.</p>
+      <ul><li><svg><use href="#i-check"/></svg>Owner and individual consent</li><li><svg><use href="#i-check"/></svg>Visible devices, no hidden cameras</li><li><svg><use href="#i-check"/></svg>Faces and names blurred on request</li></ul>
+    </div>
+    <div class="rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
+      <h3>Secure, all the way</h3>
+      <p>Data moves from site to your storage with access limited to the people who need it.</p>
+      <ul><li><svg><use href="#i-check"/></svg>Delivered to your own bucket or drives</li><li><svg><use href="#i-check"/></svg>Access limited to your team</li><li><svg><use href="#i-check"/></svg>Never resold or reused for other clients</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- Request -->
+<section class="final" id="request" aria-labelledby="final-title">
+  <div class="wrap">
+    <h2 id="final-title" class="h-lg rv">Built for the real world.<br>Available today.</h2>
+    <div class="final__cta rv">
+      <a class="btn btn-white" href="#requestForm">Request data</a>
+      <a class="btn btn-dark" href="#requestForm">Talk to us</a>
+    </div>
+    <div class="formcard rv">
+      <h3>Request a sample</h3>
+      <p>Tell us what your model needs to see. We'll reply with a sample and the sites that can produce it.</p>
+      <form class="form" id="requestForm" novalidate>
         <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
         <label>Company<input name="company" autocomplete="organization" required maxlength="160"></label>
@@ -201,27 +267,26 @@
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="full form__foot">
           <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
-          <button class="btn" type="submit">Send request</button>
+          <button class="btn btn-white" type="submit">Send request <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </form>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- Closing band -->
-    <section class="close" aria-labelledby="close-title">
-      <img src="assets/mine-drill.webp" alt="" width="1672" height="941" loading="lazy">
-      <div class="close__in">
-        <p class="mono">Pulse Data</p>
-        <h2 id="close-title" class="h3">We go where<br>the data is.</h2>
-        <p class="lede">Mines, foundries, factories and farms, through the families that run them.</p>
-        <a class="btn btn--light" href="#requestForm">Request data</a>
-      </div>
-    </section>
+</main>
 
-    <footer class="foot mono">
-      <span>© 2026 Pulse Data</span>
-      <span>Real-world data for physical AI</span>
-    </footer>
-  </main>
-</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <a class="brand brand--foot" href="#main"><img src="assets/pulse-logo.png" alt="Pulse, back to top" width="747" height="261"></a>
+      <div><h5>Product</h5><ul><li><a href="#datasets">Datasets</a></li><li><a href="#network">Network</a></li><li><a href="#labelling">Labelling</a></li></ul></div>
+      <div><h5>Network</h5><ul><li><a href="#network">Africa</a></li><li><a href="#network">India</a></li><li><a href="#network">Asia</a></li><li><a href="#network">Russia</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#consent">Ethics</a></li><li><a href="#consent">Data quality</a></li><li><a href="#request">Contact</a></li></ul></div>
+      <div><h5>Connect</h5><ul><li><a href="labs.html">For lab partners</a></li><li><a href="sellers.html">For data sellers</a></li><li><a href="#request">Request data</a></li></ul></div>
+    </div>
+    <div class="foot__bottom"><span>© <span id="year">2026</span> Pulse Data</span><span>Real-world data for physical AI</span></div>
+  </div>
+</footer>
 </body>
 </html>

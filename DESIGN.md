@@ -172,12 +172,9 @@ The hero app frame (sidebar, session view, properties, floating assistant panel)
 
 ## Version 2 (`v2.html`)
 
-A second landing page the founder asked for, modelled on build.ai, alongside the Linear/Lemni page. It has its own stylesheet (`v2.css`) and does not use the tokens above.
+A second landing page that combines this system with two moments borrowed from build.ai, at the founder's request. It loads `styles.css` and layers `v2.css` on top, so every token and component above still applies.
 
-- **Frame wall.** The hero is a sticky grid of capture tiles that lights up in three scroll steps (Site, Region, Network) to show breadth. The step labels name scope, never volumes: no hour or clip counts until they are real.
-- **Cream page, ink type.** Cream `#F7F6F2`, ink `#161513`, muted `#6E6A62`, soft `#8F8A80` for the second half of two-tone headings, hairlines `#E0DDD5`. Square ink buttons. Inter 400 with -0.04em tracking; JetBrains Mono uppercase for labels, tabs and captions.
-- **Sidebar.** Sticky left column with the logo, section links (current section marked with an ink bar), a boxed "Request data" link and the tagline. On phones it becomes a top bar with a "Request data" button.
-- **Industry tabs.** Four cards per industry: the founder's frames plus detail crops of them, each captioned with what it actually shows.
-- **Process circles.** Six steps from Access to Deliver as growing circles filled with the frame sprite.
-- **Network globe.** Sticky orthographic globe that turns to Africa, India, Asia and Russia as the visitor scrolls. Only regions listed in PRODUCT.md appear; no site-level locations.
-- **Placeholder imagery.** The mosaic sprite and crops are generated from the eight founder frames (see `tools/v2/`); replace with real clip thumbnails as footage arrives.
+- **Frame wall hero.** A sticky grid of capture tiles that lights up in three scroll steps (01 Site, 02 Region, 03 Network), with a violet glow and the Lemni lavender headline, glow "Request data" and ghost button. From step 2, violet labelling boxes with mono class tags ("hands", "drill", "carton") appear on a few tiles to show the wall is labelled data. Step labels name scope, never volumes.
+- **Network globe.** A dark orthographic globe (slate land, violet active region, violet halo) that turns to Africa, India, Asia and Russia as the visitor scrolls, with region pills and a Linear-style property list per region. Only regions listed in PRODUCT.md appear; no site-level locations.
+- **Reused sections.** Nav, purple band, sample dataset cards, label review viewer, consent pair, final CTA, form and footer come straight from `index.html`.
+- **Placeholder imagery.** The mosaic sprite is generated from the eight founder frames (see `tools/v2/`); replace it with real clip thumbnails as footage arrives.
