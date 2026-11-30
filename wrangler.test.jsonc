@@ -1,0 +1,13 @@
+{
+  // Test site: a second Worker that serves the v2 landing page at test.pulsepayments.co.
+  // Separate from the live site (wrangler.jsonc), so deploying here never touches data.pulsepayments.co.
+  // Build with `sh build-test.sh`, deploy with `npx wrangler deploy --config wrangler.test.jsonc`.
+  "name": "pulse-data-test",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./dist-test"
+  },
+  "routes": [
+    { "pattern": "test.pulsepayments.co", "custom_domain": true }
+  ]
+}

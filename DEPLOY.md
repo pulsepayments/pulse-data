@@ -26,3 +26,19 @@ Commit and push to the production branch. Cloudflare rebuilds and the change is 
 ## Optional
 
 - **Analytics:** turn on Cloudflare Web Analytics. It adds a script, so add `https://static.cloudflareinsights.com` to `script-src` and `https://cloudflareinsights.com` to `connect-src` in both the CSP meta tag and `_headers`.
+
+## Test site: test.pulsepayments.co
+
+A second Worker, `pulse-data-test`, serves `v2.html` as the homepage of test.pulsepayments.co. It is separate from the live site, so nothing here touches data.pulsepayments.co. Search engines are told not to index it (`X-Robots-Tag: noindex`).
+
+One-time setup (Cloudflare dashboard → Workers & Pages → Create → Import a repository):
+
+1. Pick `pulsepayments/pulse-data` again.
+2. Fill in:
+   - **Project name:** `pulse-data-test` (must match `name` in `wrangler.test.jsonc`)
+   - **Build command:** `sh build-test.sh`
+   - **Deploy command:** `npx wrangler deploy --config wrangler.test.jsonc`
+   - **Production branch:** `claude/ecstatic-goodall-yyq4t6`
+3. Click **Deploy**. The first deploy creates the `test` DNS record and its HTTPS certificate.
+
+Pushes to that branch then update test.pulsepayments.co in about a minute.
