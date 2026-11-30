@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pulse Data | Real-world data for physical AI</title>
+<meta name="description" content="Pulse Data collects and labels egocentric and sensor data inside mines, foundries, factories and farms across Africa, India, Asia and Russia.">
+<meta name="theme-color" content="#0A0A09">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="v2.css">
+<script src="assets/v2/globe.js" defer></script>
+<script src="main.js" defer></script>
+<script src="v2.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+
+<!-- HERO: a wall of capture frames that fills in as you scroll -->
+<header class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__stage">
+    <div class="mosaic" id="mosaic" data-stage="0" aria-hidden="true"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <a class="hero__brand" href="#top"><img src="assets/pulse-logo.png" alt="Pulse Data" width="747" height="261"></a>
+    <ol class="hero__steps" id="heroSteps" aria-hidden="true">
+      <li class="on">Site</li>
+      <li>Region</li>
+      <li>Network</li>
+    </ol>
+    <h1 id="hero-title" class="hero__title">Real-world data<br>for physical AI.</h1>
+    <a class="hero__cue" href="#overview">Scroll</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Sidebar (sticky on desktop, a top bar on phones) -->
+  <aside class="side" aria-label="Site">
+    <a class="side__brand" href="#top"><img src="assets/v2/pulse-logo-dark.png" alt="Pulse Data, back to top" width="747" height="261"></a>
+    <nav class="side__nav" aria-label="Sections">
+      <ul>
+        <li><a href="#overview" data-spy="overview">Overview</a></li>
+        <li><a href="#datasets" data-spy="datasets">Datasets</a></li>
+        <li><a href="#process" data-spy="process">Process</a></li>
+        <li><a href="#network" data-spy="network">Network</a></li>
+        <li><a class="side__box" href="#request" data-spy="request">Request data</a></li>
+        <li><a href="labs.html">For labs</a></li>
+        <li><a href="sellers.html">For data sellers</a></li>
+      </ul>
+    </nav>
+    <a class="side__cta" href="#request">Request data</a>
+    <div class="side__foot">
+      <p>Real-world data<br>for physical AI.</p>
+      <small>© <span id="year">2026</span> Pulse Data</small>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+
+    <!-- Overview statement -->
+    <section class="sec statement" id="overview" aria-label="Overview">
+      <p class="statement__text rv">Pulse Data collects and labels physical-world data <span>from the industrial sites other vendors can't reach. Through family offices that own operating companies in mines, foundries, factories and farms, we install whatever capture devices your model needs and deliver consented, clean data ready to train on.</span></p>
+    </section>
+
+    <!-- Datasets by industry -->
+    <section class="sec sets" id="datasets" aria-labelledby="sets-title">
+      <div class="sets__head">
+        <h2 id="sets-title" class="h2 rv">Egocentric data<br>built on <span id="setsWord">mining</span></h2>
+        <div class="tabs rv" role="tablist" aria-label="Industries">
+          <button class="tab" role="tab" id="tab-mining" aria-controls="p-mining" aria-selected="true" data-word="mining">Mining</button>
+          <button class="tab" role="tab" id="tab-foundry" aria-controls="p-foundry" aria-selected="false" tabindex="-1" data-word="foundries">Foundries</button>
+          <button class="tab" role="tab" id="tab-mfg" aria-controls="p-mfg" aria-selected="false" tabindex="-1" data-word="manufacturing">Manufacturing</button>
+          <button class="tab" role="tab" id="tab-pack" aria-controls="p-pack" aria-selected="false" tabindex="-1" data-word="packaging">Packaging</button>
+          <button class="tab" role="tab" id="tab-ware" aria-controls="p-ware" aria-selected="false" tabindex="-1" data-word="warehousing">Warehousing</button>
+          <button class="tab" role="tab" id="tab-oil" aria-controls="p-oil" aria-selected="false" tabindex="-1" data-word="oil and gas">Oil and gas</button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-mining" aria-labelledby="tab-mining">
+        <figure class="card"><img src="assets/mine-drill.webp" alt="Helmet-camera view of a miner drilling into a wet underground rock face" width="1672" height="941" loading="lazy"><figcaption>Underground drilling</figcaption></figure>
+        <figure class="card"><img src="assets/v2/mine-drill-drill.webp" alt="Close view of a hand-held rock drill against the rock face" width="800" height="450" loading="lazy"><figcaption>Drill at the rock face</figcaption></figure>
+        <figure class="card"><img src="assets/v2/mine-drill-grip.webp" alt="Close view of a gloved hand gripping the drill" width="800" height="450" loading="lazy"><figcaption>Gloved grip on the drill</figcaption></figure>
+        <figure class="card"><img src="assets/v2/mine-drill-face.webp" alt="Lamp-lit rock face with the drill steel entering it" width="800" height="450" loading="lazy"><figcaption>Lamp-lit rock face</figcaption></figure>
+      </div>
+      <div class="panel" role="tabpanel" id="p-foundry" aria-labelledby="tab-foundry">
+        <figure class="card"><img src="assets/foundry-casting.webp" alt="Helmet-camera view of gloved hands brushing sand off a freshly cast valve body" width="1672" height="941" loading="lazy"><figcaption>Casting finishing</figcaption></figure>
+        <figure class="card"><img src="assets/v2/foundry-casting-brush.webp" alt="Close view of a brush clearing moulding sand from a casting" width="800" height="450" loading="lazy"><figcaption>Sand removal by brush</figcaption></figure>
+        <figure class="card"><img src="assets/foundry-descaling.webp" alt="Helmet-camera view of gloved hands cleaning a raw casting with a needle scaler" width="1672" height="941" loading="lazy"><figcaption>Descaling a raw casting</figcaption></figure>
+        <figure class="card"><img src="assets/v2/foundry-descaling-scaler.webp" alt="Close view of a needle scaler working on raw iron" width="800" height="450" loading="lazy"><figcaption>Needle scaler on iron</figcaption></figure>
+      </div>
+      <div class="panel" role="tabpanel" id="p-mfg" aria-labelledby="tab-mfg">
+        <figure class="card"><img src="assets/manufacturing-inspection.webp" alt="Helmet-camera view of gloved hands inspecting toothbrushes beside an automated line" width="1672" height="941" loading="lazy"><figcaption>Product inspection</figcaption></figure>
+        <figure class="card"><img src="assets/v2/manufacturing-inspection-brush.webp" alt="Close view of a gloved hand holding a toothbrush up for inspection" width="800" height="450" loading="lazy"><figcaption>Item held for inspection</figcaption></figure>
+        <figure class="card"><img src="assets/v2/manufacturing-inspection-tray.webp" alt="Close view of a steel tray of toothbrushes between gloved hands" width="800" height="450" loading="lazy"><figcaption>Inspection tray</figcaption></figure>
+        <figure class="card"><img src="assets/v2/manufacturing-inspection-line.webp" alt="Automated production line carrying toothbrushes" width="800" height="450" loading="lazy"><figcaption>Automated line</figcaption></figure>
+      </div>
+      <div class="panel" role="tabpanel" id="p-pack" aria-labelledby="tab-pack">
+        <figure class="card"><img src="assets/packaging-line.webp" alt="Helmet-camera view of hands squaring a stack of boxed toothbrushes at a wrapping machine" width="1672" height="941" loading="lazy"><figcaption>Stacking at the wrapper</figcaption></figure>
+        <figure class="card"><img src="assets/v2/packaging-line-controls.webp" alt="Close view of the wrapping machine's stop button and green indicator" width="800" height="450" loading="lazy"><figcaption>Wrapper controls</figcaption></figure>
+        <figure class="card"><img src="assets/packaging-sealing.webp" alt="Helmet-camera view of a worker sealing a carton with a tape gun beside a roller conveyor" width="1672" height="941" loading="lazy"><figcaption>Carton sealing</figcaption></figure>
+        <figure class="card"><img src="assets/v2/packaging-sealing-tape.webp" alt="Close view of a tape gun running along a carton seam" width="800" height="450" loading="lazy"><figcaption>Tape gun on the seam</figcaption></figure>
+      </div>
+      <div class="panel" role="tabpanel" id="p-ware" aria-labelledby="tab-ware">
+        <figure class="card"><img src="assets/warehouse-scanning.webp" alt="Helmet-camera view of a hand-held barcode scan of a shipping label" width="1672" height="941" loading="lazy"><figcaption>Dispatch scanning</figcaption></figure>
+        <figure class="card"><img src="assets/v2/warehouse-scanning-scan.webp" alt="Close view of a hand-held scanner reading a shipping label" width="800" height="450" loading="lazy"><figcaption>Scanner on the label</figcaption></figure>
+        <figure class="card"><img src="assets/v2/warehouse-scanning-hand.webp" alt="Close view of a hand steadying a carton at the scan station" width="800" height="450" loading="lazy"><figcaption>Carton at the scan station</figcaption></figure>
+        <figure class="card"><img src="assets/v2/warehouse-scanning-conveyor.webp" alt="Roller conveyor running between warehouse racks" width="800" height="450" loading="lazy"><figcaption>Roller conveyor</figcaption></figure>
+      </div>
+      <div class="panel" role="tabpanel" id="p-oil" aria-labelledby="tab-oil">
+        <figure class="card"><img src="assets/oil-gas-securing.webp" alt="Helmet-camera view of gloved hands ratcheting a strap over drill pipe on a flatbed trailer" width="1672" height="941" loading="lazy"><figcaption>Load securing</figcaption></figure>
+        <figure class="card"><img src="assets/v2/oil-gas-securing-ratchet.webp" alt="Close view of a gloved hand working a ratchet strap" width="800" height="450" loading="lazy"><figcaption>Ratchet strap</figcaption></figure>
+        <figure class="card"><img src="assets/v2/oil-gas-securing-pipe.webp" alt="Drill pipe stacked on a trailer with a strap across it" width="800" height="450" loading="lazy"><figcaption>Drill pipe on the trailer</figcaption></figure>
+        <figure class="card"><img src="assets/v2/oil-gas-securing-yard.webp" alt="Pipe yard with a truck and trailer" width="800" height="450" loading="lazy"><figcaption>Pipe yard</figcaption></figure>
+      </div>
+      <p class="mono sets__note">Farms in Russia: samples on request. <a href="#request">Ask for a set</a></p>
+    </section>
+
+    <!-- Process as growing circles -->
+    <section class="sec process" id="process" aria-labelledby="proc-title">
+      <h2 id="proc-title" class="h2 rv">From the site floor<br>to your training set.</h2>
+      <div class="steps__wrap" id="steps">
+      <svg class="steps__line" id="stepsLine" aria-hidden="true"><polyline points="0,0"/></svg>
+      <ol class="steps">
+        <li class="step s1"><span class="dot" aria-hidden="true"></span><small>01</small><b>Access</b><em>Family-owned operators</em></li>
+        <li class="step s2"><span class="dot" aria-hidden="true"></span><small>02</small><b>Install</b><em>Any device, your spec</em></li>
+        <li class="step s3"><span class="dot" aria-hidden="true"></span><small>03</small><b>Capture</b><em>Real shifts, not demos</em></li>
+        <li class="step s4"><span class="dot" aria-hidden="true"></span><small>04</small><b>Clean</b><em>Consented and checked</em></li>
+        <li class="step s5"><span class="dot" aria-hidden="true"></span><small>05</small><b>Label</b><em>To your label set</em></li>
+        <li class="step s6"><span class="dot" aria-hidden="true"></span><small>06</small><b>Deliver</b><em>Ready to train on</em></li>
+      </ol>
+      </div>
+    </section>
+
+    <!-- Network globe, stepped by scroll -->
+    <section class="net" id="network" aria-labelledby="net-title">
+      <div class="net__stage" id="netStage">
+        <canvas class="net__globe" id="globe" aria-hidden="true"></canvas>
+        <div class="net__head">
+          <h2 id="net-title" class="mono">Where the data comes from</h2>
+          <p class="mono net__count" aria-hidden="true"><span id="netNum">01</span> / 04</p>
+        </div>
+        <div class="net__panels">
+          <article class="region on" data-i="0">
+            <h3>Africa</h3>
+            <p>Mines and foundries</p>
+            <a class="btn" href="#request">Request data from Africa</a>
+          </article>
+          <article class="region" data-i="1">
+            <h3>India</h3>
+            <p>Packaging businesses</p>
+            <a class="btn" href="#request">Request data from India</a>
+          </article>
+          <article class="region" data-i="2">
+            <h3>Asia</h3>
+            <p>Manufacturing businesses</p>
+            <a class="btn" href="#request">Request data from Asia</a>
+          </article>
+          <article class="region" data-i="3">
+            <h3>Russia</h3>
+            <p>Farms</p>
+            <a class="btn" href="#request">Request data from Russia</a>
+          </article>
+        </div>
+        <p class="mono net__also">Also in the network: oil and gas infrastructure</p>
+      </div>
+    </section>
+
+    <!-- Request -->
+    <section class="sec request" id="request" aria-labelledby="req-title">
+      <div class="request__grid">
+        <div class="rv">
+          <p class="mono">Data requests</p>
+          <h2 id="req-title" class="h3">Real sites,<br>ready for training.</h2>
+          <p class="lede">Tell us the tasks, environments and sensors your model needs. We'll reply with a sample and the sites that can produce it.</p>
+          <a class="btn" href="#requestForm">Request a sample <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <p class="mono request__alt">Custom capture? <a href="#requestForm">Get in touch</a></p>
+        </div>
+        <img class="request__img rv" src="assets/foundry-descaling.webp" alt="Helmet-camera view of gloved hands cleaning a raw casting with a needle scaler" width="1672" height="941" loading="lazy">
+      </div>
+
+      <form class="form rv" id="requestForm" novalidate>
+        <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label>Company<input name="company" autocomplete="organization" required maxlength="160"></label>
+        <label>Team
+          <select name="team" required>
+            <option value="">Choose one</option>
+            <option>Robotics or world-model lab</option>
+            <option>Industrial AI or vision team</option>
+            <option>Data platform</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="full">What should your model learn?<textarea name="need" maxlength="2000" placeholder="Tasks, environments, sensors and how much data you need"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="full form__foot">
+          <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit">Send request</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Closing band -->
+    <section class="close" aria-labelledby="close-title">
+      <img src="assets/mine-drill.webp" alt="" width="1672" height="941" loading="lazy">
+      <div class="close__in">
+        <p class="mono">Pulse Data</p>
+        <h2 id="close-title" class="h3">We go where<br>the data is.</h2>
+        <p class="lede">Mines, foundries, factories and farms, through the families that run them.</p>
+        <a class="btn btn--light" href="#requestForm">Request data</a>
+      </div>
+    </section>
+
+    <footer class="foot mono">
+      <span>© 2026 Pulse Data</span>
+      <span>Real-world data for physical AI</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -169,3 +169,15 @@ The hero app frame (sidebar, session view, properties, floating assistant panel)
 ### Don't:
 - Add customer logos, testimonials, prices or volumes until they are real.
 - Use inline styles; the CSP forbids them.
+
+## Version 2 (`v2.html`)
+
+A second landing page the founder asked for, modelled on build.ai, alongside the Linear/Lemni page. It has its own stylesheet (`v2.css`) and does not use the tokens above.
+
+- **Frame wall.** The hero is a sticky grid of capture tiles that lights up in three scroll steps (Site, Region, Network) to show breadth. The step labels name scope, never volumes: no hour or clip counts until they are real.
+- **Cream page, ink type.** Cream `#F7F6F2`, ink `#161513`, muted `#6E6A62`, soft `#8F8A80` for the second half of two-tone headings, hairlines `#E0DDD5`. Square ink buttons. Inter 400 with -0.04em tracking; JetBrains Mono uppercase for labels, tabs and captions.
+- **Sidebar.** Sticky left column with the logo, section links (current section marked with an ink bar), a boxed "Request data" link and the tagline. On phones it becomes a top bar with a "Request data" button.
+- **Industry tabs.** Four cards per industry: the founder's frames plus detail crops of them, each captioned with what it actually shows.
+- **Process circles.** Six steps from Access to Deliver as growing circles filled with the frame sprite.
+- **Network globe.** Sticky orthographic globe that turns to Africa, India, Asia and Russia as the visitor scrolls. Only regions listed in PRODUCT.md appear; no site-level locations.
+- **Placeholder imagery.** The mosaic sprite and crops are generated from the eight founder frames (see `tools/v2/`); replace with real clip thumbnails as footage arrives.
