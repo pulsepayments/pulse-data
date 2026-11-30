@@ -42,3 +42,5 @@ One-time setup (Cloudflare dashboard → Workers & Pages → Create → Import a
 3. Click **Deploy**. The first deploy creates the `test` DNS record and its HTTPS certificate.
 
 Pushes to that branch then update test.pulsepayments.co in about a minute.
+
+If the import page has no branch field, Cloudflare builds the repo's default branch first and that build fails (it has no `build-test.sh`). Set the production branch under Settings → Build → Branch control, then push a commit to that branch: retrying the failed build reuses the old branch's commit.
