@@ -19,6 +19,7 @@ You can also double-click `index.html`, but some browsers block the stylesheet a
 | `index.html` | The main landing page |
 | `v2.html`, `v2.css`, `v2.js` | Version 2 of the landing page: the original design plus a scroll-driven wall of footage and a rotating network globe. Open http://localhost:8000/v2.html |
 | `assets/v2/`, `tools/v2/` | Version 2 imagery and globe bundle, and the scripts that generate them |
+| `wrangler.test.jsonc`, `build-test.sh` | The test site at test.pulsepayments.co, which serves `v2.html` as its homepage. See `DEPLOY.md` |
 | `labs.html` | Landing page for lab partners (data buyers) |
 | `sellers.html` | Landing page for data sellers, with the earnings estimator |
 | `styles.css` | All styles; colours and fonts are variables at the top |
