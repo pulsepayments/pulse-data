@@ -1,10 +1,10 @@
 # Pulse Data website
 
-Static marketing site: `index.html` with `site.css` and `site.js`, plus `assets/`. No build step. `labs.html` and `sellers.html` still use the old look (`styles.css`, `main.js`).
+Static marketing site: `index.html` with `site.css`, `site.js` and `theme.js` (dark/light choice), plus `assets/`. No build step. `labs.html` and `sellers.html` still use the old look (`styles.css`, `main.js`).
 
 ## Sources of truth
 - `PRODUCT.md`: who the site is for and which claims are true. Never invent numbers, prices, customers or locations beyond what it lists.
-- `DESIGN.md`: the visual system: white page, dusk photography, serif headlines, purple label boxes. Follow its named rules.
+- `DESIGN.md`: the visual system: dark and light themes, dusk photography, serif headlines, violet highlights. Follow its named rules.
 - `.impeccable/surfaces/index-html.md`: the landing page's direction contract.
 
 ## How to work here
@@ -15,4 +15,4 @@ Static marketing site: `index.html` with `site.css` and `site.js`, plus `assets/
 - Security: keep the CSP strict (no inline scripts, handlers or style attributes) and follow `SECURITY.md`. Run `/security-review` before shipping changes.
 
 ## Verifying
-Serve locally with `python3 -m http.server 8000`, then check at 1440px and 390px widths. There must be no horizontal page scroll and no console errors.
+Serve locally with `python3 -m http.server 8000`, then check at 1440px and 390px widths in both themes. There must be no horizontal page scroll and no console errors.

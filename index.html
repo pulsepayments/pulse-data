@@ -7,7 +7,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Pulse Data | Real-world data, captured for physical AI</title>
 <meta name="description" content="Pulse Data captures and labels how people work in the physical world, so robots and AI models can learn from it. Consented, synced and ready to train on.">
-<meta name="theme-color" content="#0B2347">
+<meta name="theme-color" content="#071833">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -15,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
 <link rel="preload" as="image" href="assets/hero-port.webp">
 <script src="assets/globe.js" defer></script>
 <script src="site.js" defer></script>
@@ -24,8 +26,11 @@
 
 <nav class="nav" id="nav" aria-label="Main">
   <a class="logo" href="#top"><span class="sr">Pulse, back to top</span></a>
-  <div class="nav__links"><a href="#tools">Tools</a><a href="#fields">Fields</a><a href="#network">Network</a><a href="#how">How it works</a></div>
-  <a class="nav__cta" href="#request">Request data</a>
+  <div class="nav__links"><a href="#record">What we do</a><a href="#datasets">Datasets</a><a href="#tools">Tools</a><a href="#fields">Fields</a><a href="#network">Network</a></div>
+  <div class="nav__end">
+    <button class="theme" id="theme" type="button" aria-label="Switch to light theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+    <a class="nav__cta" href="#request">Request data</a>
+  </div>
 </nav>
 
 <!-- Hero. To use a video later: put <video autoplay muted loop playsinline> in a .scene and add media-src 'self' to the CSP here and in _headers. -->
@@ -58,28 +63,82 @@
     <div class="stage"><img src="assets/hero-mine.webp" alt="" width="2000" height="667" loading="lazy"></div>
   </div>
   <div class="hero__copy">
-    <h1><span class="l">Real-world data,</span> <span class="ann on"><span>captured</span></span> <em>for physical AI</em></h1>
+    <h1><span class="l">Real-world data,</span> <span class="hl on"><span>captured</span></span> <em>for physical AI</em></h1>
     <p>We record and label how people do skilled work, so machines can learn it.</p>
-    <div class="acts"><a class="btn btn--light" href="#request">Request data</a><a class="btn btn--line" href="#tools">See what we do</a></div>
+    <div class="acts"><a class="btn btn--light" href="#request">Request data</a><a class="btn btn--line" href="#record">See what we do</a></div>
   </div>
   <button class="pause" id="pause" type="button" aria-pressed="false">Pause motion</button>
 </header>
 
 <main id="main">
 <section class="labs" aria-labelledby="labs-t">
-  <p id="labs-t">On our reading list: the labs we learn from</p>
+  <p id="labs-t">Following the research at:</p>
   <div class="marq"><ul class="marq__row" id="labRow">
-    <li>University of Oxford</li><li class="s">OpenAI</li><li>University of Cambridge</li><li class="s">Anthropic</li><li>LSE</li><li class="s">Google</li><li>Imperial</li><li class="s">Meta</li><li>Stanford</li><li class="s">xAI</li><li>Harvard</li>
+    <li><img class="lg lg--oxford" src="assets/logos/oxford.svg" alt="University of Oxford" width="100" height="100"></li>
+    <li><img class="lg lg--openai" src="assets/logos/openai.svg" alt="OpenAI" width="470" height="100"></li>
+    <li><img class="lg lg--cambridge" src="assets/logos/cambridge.svg" alt="University of Cambridge" width="481" height="100"></li>
+    <li><img class="lg lg--anthropic" src="assets/logos/anthropic.svg" alt="Anthropic" width="890" height="100"></li>
+    <li><img class="lg lg--lse" src="assets/logos/lse.svg" alt="London School of Economics" width="293" height="100"></li>
+    <li><img class="lg lg--google" src="assets/logos/google.svg" alt="Google" width="304" height="100"></li>
+    <li><img class="lg lg--imperial" src="assets/logos/imperial.svg" alt="Imperial College London" width="909" height="100"></li>
+    <li><img class="lg lg--meta" src="assets/logos/meta.svg" alt="Meta" width="495" height="100"></li>
+    <li><img class="lg lg--stanford" src="assets/logos/stanford.svg" alt="Stanford University" width="803" height="100"></li>
+    <li><img class="lg lg--xai" src="assets/logos/xai.svg" alt="xAI" width="91" height="100"></li>
+    <li><img class="lg lg--harvard" src="assets/logos/harvard.svg" alt="Harvard University" width="383" height="100"></li>
   </ul></div>
 </section>
 
-<section class="say" aria-label="Why Pulse exists">
-  <p class="say__p" id="say">AI has read almost everything. It has never tightened a bolt, moored a ship or steadied a patient. Pulse captures <span class="ann" data-tag="ground_truth"><span>the physical world</span></span> so it can learn by example.</p>
+<section class="say" aria-labelledby="say-t">
+  <h2 id="say-t">The internet taught AI to talk. <span class="hl" id="sayHl"><span>Real work</span></span> will teach it to move.</h2>
+  <p>Pulse goes where skilled people do their jobs, records how they do it, and turns those hours into labelled data your model can train on.</p>
+</section>
+
+<section class="rec" id="record" aria-labelledby="rec-t">
+  <div class="head"><h2 id="rec-t">One recording, <em>five layers deep</em></h2><p>A video shows a model what happened. The layers we add show it how, with what, and why it worked.</p></div>
+  <div class="rec__in">
+    <div class="rec__v" id="recV" data-layer="0">
+      <img src="assets/mine-drill.webp" alt="Helmet camera view of two gloved hands drilling into a rock face" width="1672" height="941" loading="lazy">
+      <svg viewBox="0 0 1672 941" aria-hidden="true">
+        <g class="ly" data-l="1"><path d="M570 505 735 485 740 610 690 640 650 690 530 645 540 560Z"/><path d="M1130 465 1230 470 1310 510 1350 590 1410 640 1290 700 1250 640 1160 610 1130 540Z"/><g class="kp"><path d="M590 660 610 590 640 540 700 500M610 590 680 560 725 545M610 590 690 590 730 590M1340 660 1270 570 1210 500 1150 478M1270 570 1200 560 1150 545M1270 570 1210 600 1165 590"/></g><g class="tg"><rect x="530" y="706" width="132" height="42" rx="4"/><text x="596" y="734">hands</text></g></g>
+        <g class="ly ly--b" data-l="2"><path d="M612 286 760 380 905 345 920 425 1035 482 1088 550 1080 650 975 662 870 580 800 590 765 470 735 405 606 300Z"/><g class="tg"><rect x="930" y="352" width="172" height="42" rx="4"/><text x="1016" y="380">rock_drill</text></g></g>
+        <g class="ly ly--c" data-l="3"><circle cx="612" cy="292" r="16"/><circle cx="612" cy="292" r="38"/><circle cx="735" cy="545" r="16"/><circle cx="1140" cy="508" r="16"/><g class="tg"><rect x="394" y="222" width="172" height="42" rx="4"/><text x="480" y="250">bit_on_rock</text></g></g>
+      </svg>
+      <ol class="steps" data-l="4" aria-hidden="true"><li>Set the bit</li><li>Lean in</li><li class="now">Drill</li><li>Clear and lift</li></ol>
+    </div>
+    <div class="rec__l" id="recL">
+      <button type="button" aria-pressed="true"><b>The view</b><span>First-person video from the worker’s helmet, on a normal shift.</span></button>
+      <button type="button" aria-pressed="false"><b>The hands</b><span>Both hands outlined and tracked joint by joint, gloves included.</span></button>
+      <button type="button" aria-pressed="false"><b>The tool</b><span>Every object in use, named and followed through the clip.</span></button>
+      <button type="button" aria-pressed="false"><b>The contact</b><span>The moments and places where hand, tool and material meet.</span></button>
+      <button type="button" aria-pressed="false"><b>The method</b><span>The job broken into steps, named by people who know the work.</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="datasets" aria-labelledby="wall-t">
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <div class="wall__h"><h2 id="wall-t">Sample datasets</h2><p>Real frames from helmet cameras. Pick one to look closer.</p></div>
+  <article class="feat" id="feat" aria-live="polite">
+    <img id="featImg" src="assets/mine-drill.webp" alt="" width="1672" height="941" loading="lazy">
+    <div><h3 id="featName">Underground drilling</h3><p id="featText">Hand-held rock drilling at the face, with both hands on the tool.</p>
+    <dl><div><dt>Field</dt><dd id="featField">Mining</dd></div><div><dt>Labels</dt><dd id="featLabels">Hands, tool, bit contact</dd></div></dl>
+    <a class="btn btn--vio" id="featAsk" href="#request">Request this sample</a></div>
+  </article>
+  <div class="wall__t" id="wallTabs" role="group" aria-label="Sample datasets">
+      <button type="button" aria-pressed="true" data-img="mine-drill" data-field="Mining" data-text="Hand-held rock drilling at the face, with both hands on the tool." data-labels="Hands, tool, bit contact">Underground drilling</button>
+      <button type="button" aria-pressed="false" data-img="foundry-casting" data-field="Foundry" data-text="Brushing moulding sand from a cast valve body before machining." data-labels="Hands, brush, surface">Casting finishing</button>
+      <button type="button" aria-pressed="false" data-img="foundry-descaling" data-field="Foundry" data-text="Cleaning a raw casting with a needle scaler." data-labels="Hands, tool, surface contact">Casting clean-up</button>
+      <button type="button" aria-pressed="false" data-img="manufacturing-inspection" data-field="Manufacturing" data-text="Gloved visual checks on toothbrushes coming off an automated line." data-labels="Hands, item, pass or fail">Product inspection</button>
+      <button type="button" aria-pressed="false" data-img="packaging-line" data-field="Packaging" data-text="Squaring a stack of boxed product at a wrapping machine." data-labels="Hands, boxes, machine state">Wrapping line</button>
+      <button type="button" aria-pressed="false" data-img="packaging-sealing" data-field="Packaging" data-text="Sealing cartons with a tape gun beside a roller conveyor." data-labels="Hands, tool, step order">Carton sealing</button>
+      <button type="button" aria-pressed="false" data-img="warehouse-scanning" data-field="Logistics" data-text="Scanning a shipping label by hand before a parcel leaves." data-labels="Hands, scanner, label">Dispatch scanning</button>
+      <button type="button" aria-pressed="false" data-img="oil-gas-securing" data-field="Oil and gas" data-text="Ratcheting a strap over drill pipe on a flatbed." data-labels="Hands, strap, tension steps">Load securing</button>
+  </div>
 </section>
 
 <section class="tools" id="tools" aria-labelledby="tools-t">
-  <div class="head"><h2 id="tools-t">Tools for people <em>who train models</em></h2><p>Pulse runs the whole job, from the first question to the final file. These are the three tools we’re building for research teams.</p></div>
-  <div class="cards">
+  <div class="head"><h2 id="tools-t">Tools for people <em>who train models</em></h2><p>Three tools we’re building so your team can find what’s missing, order it and trust what arrives.</p></div>
+  <div class="deck" id="deck"><div class="deck__pin"><div class="cards" id="cards">
     <article class="card card--mine">
       <div class="ui" id="chat">
         <p class="bub">My gripper keeps dropping wet rope. What data would help?</p>
@@ -88,7 +147,7 @@
       <div class="card__t"><h3>Plain-language briefs</h3><p>Describe where your model fails. Get back a capture plan with tasks, sensors and labels.</p></div>
     </article>
     <article class="card card--crane">
-      <div class="ui"><div class="pane"><p class="pane__h">Your dataset <span class="chip">3 thin spots</span></p>
+      <div class="ui"><div class="pane"><p class="pane__h">Your training set <span class="chip">3 thin spots</span></p>
         <div class="heat" id="heat" role="img" aria-label="Example coverage grid. Fastening at night, climbing in rain and carrying in crowds are thin."></div>
         <p class="pane__f"><i class="key"></i>Collect these next</p></div></div>
       <div class="card__t"><h3>Blind-spot maps</h3><p>See which tasks and conditions your training set is missing, then send us to fill them.</p></div>
@@ -105,36 +164,55 @@
       <div class="card__t"><h3>One-clock sync</h3><p>Video, motion, force and sound lined up on one timeline, so cause and effect stay together.</p></div>
     </article>
   </div>
+  </div></div>
   <p class="fine">In development. Screens are previews with example data.</p>
 </section>
 
 <section class="fields" id="fields" aria-labelledby="fields-t">
-  <div class="head"><h2 id="fields-t">Skilled work, <em>wherever it happens</em></h2><p>We started in heavy industry because it’s the hardest place to get a camera into. The same approach now carries into hospitals, harbours and studios.</p></div>
-  <div class="fcols" id="fcols">
-    <div><h3>Collecting now</h3><ul>
-      <li><span class="ann"><span>Mining and metals</span></span><small>Drilling, casting, finishing</small></li>
-      <li><span class="ann"><span>Manufacturing</span></span><small>Inspection, sealing, packing</small></li>
-      <li><span class="ann"><span>Oil and gas</span></span><small>Pipe handling, load securing</small></li>
-      <li><span class="ann"><span>Agriculture</span></span><small>Harvest and field work</small></li></ul></div>
-    <div><h3>Opening next</h3><ul>
-      <li><span class="ann"><span>Healthcare and bio</span></span><small>Lab work, ward tasks, device handling</small></li>
-      <li><span class="ann"><span>Maritime</span></span><small>Mooring, lashing, deck work</small></li>
-      <li><span class="ann"><span>Logistics</span></span><small>Picking, loading, yard moves</small></li>
-      <li><span class="ann"><span>Entertainment</span></span><small>Performance, stagecraft, movement</small></li></ul></div>
+  <div class="head"><h2 id="fields-t">If hands do it, <em>we can capture it</em></h2><p>We’re already working across eight fields. Each one gives a model skills the others can’t.</p></div>
+  <ul class="fgrid" id="fgrid">
+    <li><svg viewBox="0 0 120 114" aria-hidden="true"><g class="sil"><path pathLength="1" d="M14 46 78 46 92 66 92 84 20 84Z"/><path pathLength="1" d="M78 46 104 46 104 66 92 66Z"/><path pathLength="1" d="M44 96 38 102 30 102 24 96 24 88 30 82 38 82 44 88Z"/><path pathLength="1" d="M92 96 86 102 78 102 72 96 72 88 78 82 86 82 92 88Z"/></g><path class="dots" d="M12.5 44.5h3v3h-3zM76.5 44.5h3v3h-3zM90.5 64.5h3v3h-3zM90.5 82.5h3v3h-3zM18.5 82.5h3v3h-3zM102.5 44.5h3v3h-3zM102.5 64.5h3v3h-3zM42.5 94.5h3v3h-3zM36.5 100.5h3v3h-3zM28.5 100.5h3v3h-3zM22.5 94.5h3v3h-3zM22.5 86.5h3v3h-3zM28.5 80.5h3v3h-3zM36.5 80.5h3v3h-3zM42.5 86.5h3v3h-3zM90.5 94.5h3v3h-3zM84.5 100.5h3v3h-3zM76.5 100.5h3v3h-3zM70.5 94.5h3v3h-3zM70.5 86.5h3v3h-3zM76.5 80.5h3v3h-3zM84.5 80.5h3v3h-3zM90.5 86.5h3v3h-3z"/></svg><h3>Mining and metals</h3><p>Drilling, casting, finishing</p></li>
+    <li><svg viewBox="0 0 120 114" aria-hidden="true"><g class="sil"><path pathLength="1" d="M24 104 24 92 58 92 58 104Z"/><path pathLength="1" d="M34 92 30 58 44 54 50 92Z"/><path pathLength="1" d="M30 58 66 24 74 34 44 54Z"/><path pathLength="1" d="M66 24 98 40 94 52 74 34Z"/><path pathLength="1" d="M94 52 104 60 96 72 86 58Z"/></g><path class="dots" d="M22.5 102.5h3v3h-3zM22.5 90.5h3v3h-3zM56.5 90.5h3v3h-3zM56.5 102.5h3v3h-3zM32.5 90.5h3v3h-3zM28.5 56.5h3v3h-3zM42.5 52.5h3v3h-3zM48.5 90.5h3v3h-3zM64.5 22.5h3v3h-3zM72.5 32.5h3v3h-3zM96.5 38.5h3v3h-3zM92.5 50.5h3v3h-3zM102.5 58.5h3v3h-3zM94.5 70.5h3v3h-3zM84.5 56.5h3v3h-3z"/></svg><h3>Manufacturing</h3><p>Inspection, sealing, packing</p></li>
+    <li><svg viewBox="0 0 120 114" aria-hidden="true"><g class="sil"><path pathLength="1" d="M44 104 60 46 76 104Z"/><path pathLength="1" d="M18 48 100 30 102 40 20 58Z"/><path pathLength="1" d="M100 30 112 34 112 56 102 40Z"/><path pathLength="1" d="M20 58 32 56 32 84 20 84Z"/></g><path class="dots" d="M42.5 102.5h3v3h-3zM58.5 44.5h3v3h-3zM74.5 102.5h3v3h-3zM16.5 46.5h3v3h-3zM98.5 28.5h3v3h-3zM100.5 38.5h3v3h-3zM18.5 56.5h3v3h-3zM110.5 32.5h3v3h-3zM110.5 54.5h3v3h-3zM30.5 54.5h3v3h-3zM30.5 82.5h3v3h-3zM18.5 82.5h3v3h-3z"/></svg><h3>Oil and gas</h3><p>Pipe handling, load securing</p></li>
+    <li><svg viewBox="0 0 120 114" aria-hidden="true"><g class="sil"><path pathLength="1" d="M34 56 46 24 78 24 82 56Z"/><path pathLength="1" d="M18 58 82 56 104 62 104 82 18 82Z"/><path pathLength="1" d="M51 93 41 103 27 103 17 93 17 79 27 69 41 69 51 79Z"/><path pathLength="1" d="M100 96 94 102 86 102 80 96 80 88 86 82 94 82 100 88Z"/></g><path class="dots" d="M32.5 54.5h3v3h-3zM44.5 22.5h3v3h-3zM76.5 22.5h3v3h-3zM80.5 54.5h3v3h-3zM16.5 56.5h3v3h-3zM102.5 60.5h3v3h-3zM102.5 80.5h3v3h-3zM16.5 80.5h3v3h-3zM49.5 91.5h3v3h-3zM39.5 101.5h3v3h-3zM25.5 101.5h3v3h-3zM15.5 91.5h3v3h-3zM15.5 77.5h3v3h-3zM25.5 67.5h3v3h-3zM39.5 67.5h3v3h-3zM49.5 77.5h3v3h-3zM98.5 94.5h3v3h-3zM92.5 100.5h3v3h-3zM84.5 100.5h3v3h-3zM78.5 94.5h3v3h-3zM78.5 86.5h3v3h-3zM84.5 80.5h3v3h-3zM92.5 80.5h3v3h-3zM98.5 86.5h3v3h-3z"/></svg><h3>Agriculture</h3><p>Harvest, field repair</p></li>
+    <li><svg viewBox="0 0 120 114" aria-hidden="true"><g class="sil"><path pathLength="1" d="M26 104 26 94 96 94 96 104Z"/><path pathLength="1" d="M50 20 66 14 80 54 64 60Z"/><path pathLength="1" d="M74 40 96 56 96 82 82 94 74 94 84 78 84 62 77 50Z"/><path pathLength="1" d="M40 72 78 72 78 80 40 80Z"/></g><path class="dots" d="M24.5 102.5h3v3h-3zM24.5 92.5h3v3h-3zM94.5 92.5h3v3h-3zM94.5 102.5h3v3h-3zM48.5 18.5h3v3h-3zM64.5 12.5h3v3h-3zM78.5 52.5h3v3h-3zM62.5 58.5h3v3h-3zM72.5 38.5h3v3h-3zM94.5 54.5h3v3h-3zM94.5 80.5h3v3h-3zM80.5 92.5h3v3h-3zM72.5 92.5h3v3h-3zM82.5 76.5h3v3h-3zM82.5 60.5h3v3h-3zM75.5 48.5h3v3h-3zM38.5 70.5h3v3h-3zM76.5 70.5h3v3h-3zM76.5 78.5h3v3h-3zM38.5 78.5h3v3h-3z"/></svg><h3>Healthcare and bio</h3><p>Lab work, ward tasks, device handling</p></li>
+    <li><svg viewBox="0 0 120 114" aria-hidden="true"><g class="sil"><path pathLength="1" d="M10 72 110 66 98 96 24 96Z"/><path pathLength="1" d="M28 71 28 42 46 42 46 70Z"/><path pathLength="1" d="M46 70 46 52 66 51 66 69Z"/><path pathLength="1" d="M66 69 66 52 88 51 88 67Z"/></g><path class="dots" d="M8.5 70.5h3v3h-3zM108.5 64.5h3v3h-3zM96.5 94.5h3v3h-3zM22.5 94.5h3v3h-3zM26.5 69.5h3v3h-3zM26.5 40.5h3v3h-3zM44.5 40.5h3v3h-3zM44.5 68.5h3v3h-3zM44.5 50.5h3v3h-3zM64.5 49.5h3v3h-3zM64.5 67.5h3v3h-3zM64.5 50.5h3v3h-3zM86.5 49.5h3v3h-3zM86.5 65.5h3v3h-3z"/></svg><h3>Maritime</h3><p>Mooring, lashing, deck work</p></li>
+    <li><svg viewBox="0 0 120 114" aria-hidden="true"><g class="sil"><path pathLength="1" d="M20 58 34 30 60 30 66 58 66 88 20 88Z"/><path pathLength="1" d="M72 18 78 18 78 94 108 94 108 99 72 99Z"/><path pathLength="1" d="M82 66 106 66 106 92 82 92Z"/><path pathLength="1" d="M40 96 35 101 29 101 24 96 24 90 29 85 35 85 40 90Z"/><path pathLength="1" d="M66 96 61 101 55 101 50 96 50 90 55 85 61 85 66 90Z"/></g><path class="dots" d="M18.5 56.5h3v3h-3zM32.5 28.5h3v3h-3zM58.5 28.5h3v3h-3zM64.5 56.5h3v3h-3zM64.5 86.5h3v3h-3zM18.5 86.5h3v3h-3zM70.5 16.5h3v3h-3zM76.5 16.5h3v3h-3zM76.5 92.5h3v3h-3zM106.5 92.5h3v3h-3zM106.5 97.5h3v3h-3zM70.5 97.5h3v3h-3zM80.5 64.5h3v3h-3zM104.5 64.5h3v3h-3zM104.5 90.5h3v3h-3zM80.5 90.5h3v3h-3zM38.5 94.5h3v3h-3zM33.5 99.5h3v3h-3zM27.5 99.5h3v3h-3zM22.5 94.5h3v3h-3zM22.5 88.5h3v3h-3zM27.5 83.5h3v3h-3zM33.5 83.5h3v3h-3zM38.5 88.5h3v3h-3zM64.5 94.5h3v3h-3zM59.5 99.5h3v3h-3zM53.5 99.5h3v3h-3zM48.5 94.5h3v3h-3zM48.5 88.5h3v3h-3zM53.5 83.5h3v3h-3zM59.5 83.5h3v3h-3zM64.5 88.5h3v3h-3z"/></svg><h3>Logistics</h3><p>Picking, loading, yard moves</p></li>
+    <li><svg viewBox="0 0 120 114" aria-hidden="true"><g class="sil"><path pathLength="1" d="M18 52 78 52 78 96 18 96Z"/><path pathLength="1" d="M78 64 102 54 102 94 78 84Z"/><path pathLength="1" d="M47 39 39 47 29 47 21 39 21 29 29 21 39 21 47 29Z"/><path pathLength="1" d="M79 38 70 47 58 47 49 38 49 26 58 17 70 17 79 26Z"/></g><path class="dots" d="M16.5 50.5h3v3h-3zM76.5 50.5h3v3h-3zM76.5 94.5h3v3h-3zM16.5 94.5h3v3h-3zM76.5 62.5h3v3h-3zM100.5 52.5h3v3h-3zM100.5 92.5h3v3h-3zM76.5 82.5h3v3h-3zM45.5 37.5h3v3h-3zM37.5 45.5h3v3h-3zM27.5 45.5h3v3h-3zM19.5 37.5h3v3h-3zM19.5 27.5h3v3h-3zM27.5 19.5h3v3h-3zM37.5 19.5h3v3h-3zM45.5 27.5h3v3h-3zM77.5 36.5h3v3h-3zM68.5 45.5h3v3h-3zM56.5 45.5h3v3h-3zM47.5 36.5h3v3h-3zM47.5 24.5h3v3h-3zM56.5 15.5h3v3h-3zM68.5 15.5h3v3h-3zM77.5 24.5h3v3h-3z"/></svg><h3>Entertainment and media</h3><p>Performance, stagecraft, movement</p></li>
+  </ul>
+</section>
+
+<section class="why" id="why" aria-labelledby="why-t">
+  <div class="head"><h2 id="why-t">Why not <em>just scrape video?</em></h2><p>Because a model trained on tidy or borrowed footage meets the real world for the first time on the day you deploy it.</p></div>
+  <div class="why__s"><table>
+    <thead><tr><td></td><th scope="col">Scraped video</th><th scope="col">Staged in a lab</th><th scope="col" class="us">Pulse</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Conditions</th><td>Whatever was uploaded</td><td>Clean and repeatable</td><td class="us">Dust, glare, noise and time pressure</td></tr>
+      <tr><th scope="row">People</th><td>Performing for viewers</td><td>Following a script</td><td class="us">Doing the job they do every day</td></tr>
+      <tr><th scope="row">Sensors</th><td>Video and sound</td><td>What the lab owns</td><td class="us">Chosen for your model, fitted on site</td></tr>
+      <tr><th scope="row">Consent</th><td>Often unclear</td><td>Agreed</td><td class="us">Agreed by the owner and each person</td></tr>
+      <tr><th scope="row">Labels</th><td>Added later, by guesswork</td><td>Limited to the script</td><td class="us">Briefed by people who do the work</td></tr>
+    </tbody></table></div>
+  <div class="uses">
+    <div><h3>For robotics</h3><p>Grasps, tool use and recovery from mistakes, seen from the point of view your robot will have.</p></div>
+    <div><h3>For world models</h3><p>Cause and effect in real materials: what bends, slips, spills or breaks, and what happens next.</p></div>
+    <div><h3>For perception and safety</h3><p>Poor light, protective gear and crowded scenes, so models hold up outside the demo.</p></div>
   </div>
 </section>
 
 <section class="net" id="network" aria-labelledby="net-t">
   <div class="net__pin">
-    <div class="net__copy"><h2 id="net-t">Where the data <em>comes from</em></h2>
-      <p>Family offices that own the operating companies let us in, so access is agreed with the owner.</p>
-      <div class="regs" id="regs">
-        <button type="button" aria-pressed="true"><b>Africa</b><span>Mines and foundries</span></button>
-        <button type="button" aria-pressed="false"><b>India</b><span>Packaging</span></button>
-        <button type="button" aria-pressed="false"><b>Asia</b><span>Manufacturing</span></button>
-        <button type="button" aria-pressed="false"><b>Russia</b><span>Farms</span></button>
-      </div></div>
     <canvas id="globe" role="img" aria-label="Globe highlighting the selected partner region"></canvas>
+    <div class="net__in">
+      <h2 id="net-t">Where the data comes from. <span>Family offices that own operating companies across four regions.</span></h2>
+      <div class="pills" id="regs" role="group" aria-label="Regions"><button type="button" aria-pressed="true">Africa</button><button type="button" aria-pressed="false">India</button><button type="button" aria-pressed="false">Asia</button><button type="button" aria-pressed="false">Russia</button></div>
+      <div class="panels">
+        <article class="region on"><h3>Africa</h3><dl><div><dt>Sites</dt><dd>Mines and foundries</dd></div><div><dt>Access</dt><dd>Family-owned operators</dd></div><div><dt>Capture</dt><dd>Any device, installed to your spec</dd></div></dl><a class="btn btn--main" href="#request">Request data from Africa</a></article>
+        <article class="region"><h3>India</h3><dl><div><dt>Sites</dt><dd>Packaging businesses</dd></div><div><dt>Access</dt><dd>Family-owned operators</dd></div><div><dt>Capture</dt><dd>Any device, installed to your spec</dd></div></dl><a class="btn btn--main" href="#request">Request data from India</a></article>
+        <article class="region"><h3>Asia</h3><dl><div><dt>Sites</dt><dd>Manufacturing businesses</dd></div><div><dt>Access</dt><dd>Family-owned operators</dd></div><div><dt>Capture</dt><dd>Any device, installed to your spec</dd></div></dl><a class="btn btn--main" href="#request">Request data from Asia</a></article>
+        <article class="region"><h3>Russia</h3><dl><div><dt>Sites</dt><dd>Farms</dd></div><div><dt>Access</dt><dd>Family-owned operators</dd></div><div><dt>Capture</dt><dd>Any device, installed to your spec</dd></div></dl><a class="btn btn--main" href="#request">Request data from Russia</a></article>
+      </div>
+    </div>
   </div>
 </section>
 
