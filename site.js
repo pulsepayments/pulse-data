@@ -104,17 +104,21 @@
     seen($('chat'), (v) => { if (!v || begun) return; begun = true; parts.forEach((p, i) => setTimeout(() => p.classList.add('in'), 500 + i * 85)); }, '0px 0px -20% 0px');
   }
 
-  // One recording: each layer adds to the ones before it.
-  const recV = $('recV'), recB = all('#recL button');
-  let layer = 0, recOn = false, recHeld = false;
-  const setLayer = (n) => {
-    layer = n; recV.dataset.layer = String(n);
-    all('[data-l]', recV).forEach((g) => g.classList.toggle('on', Number(g.dataset.l) <= n));
-    recB.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
-  };
-  recB.forEach((b, i) => b.addEventListener('click', () => { recHeld = true; setLayer(i); }));
-  seen(recV, (v) => { recOn = v; }, '-20% 0px');
-  if (!calm) setInterval(() => { if (recOn && !recHeld && !document.hidden) setLayer((layer + 1) % recB.length); }, 2800);
+  // Platform preview: three screens that take turns until the visitor uses one.
+  const app = $('app'), tabs = all('.app__nav button', app), views = all('.view', app);
+  let view = 0, appOn = false, appHeld = false;
+  const showView = (n) => { view = n; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n))); views.forEach((v, i) => v.classList.toggle('on', i === n)); };
+  tabs.forEach((b, i) => b.addEventListener('click', () => showView(i)));
+  ['pointerdown', 'keydown', 'focusin'].forEach((e) => app.addEventListener(e, () => { appHeld = true; }));
+  seen(app, (v) => { appOn = v; }, '-25% 0px');
+  if (!calm) setInterval(() => { if (appOn && !appHeld && !document.hidden) showView((view + 1) % views.length); }, 6000);
+  all('.lay button', app).forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true', k = b.dataset.k;
+    b.setAttribute('aria-pressed', String(on));
+    all('[data-l="' + k + '"], .trk[data-k="' + k + '"]', app).forEach((g) => g.classList.toggle('off', !on));
+  }));
+  const ok = $('okBtn');
+  ok.addEventListener('click', () => { const on = ok.getAttribute('aria-pressed') !== 'true'; ok.setAttribute('aria-pressed', String(on)); ok.textContent = on ? 'Approved' : 'Approve clip'; });
 
   // Fields: silhouettes draw when seen; one is lit at a time, or whichever is pointed at.
   const fgrid = $('fgrid'), cells = all('li', fgrid);
@@ -125,97 +129,17 @@
   seen(fgrid, (v) => { fOn = v; }); light(0);
   if (!calm) setInterval(() => { if (fOn && !fHover && !document.hidden) light((cell + 1) % cells.length); }, 1800);
 
-  // Sample datasets: rows of frames drift behind the chosen one and part around it and the pointer.
-  const sets = all('#wallTabs button'), feat = $('feat'), wall = $('wall'), wx = wall.getContext('2d');
-  let pick = 0, wallOn = false, wallHeld = false, tiles = [], rows = [], WW = 0, WH = 0, hole = [0, 0, 0, 0], ptr = null, px = 0, py = 0, pw = 0, wraf = 0, wlast = 0;
-  const choose = (i, byUser) => {
-    if (byUser) wallHeld = true;
-    if (i === pick) return;
-    pick = i;
-    sets.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    const d = sets[i].dataset, bar = $('wallTabs');
-    bar.scrollTo({ left: sets[i].offsetLeft - (bar.clientWidth - sets[i].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
-    feat.classList.add('swap');
-    setTimeout(() => {
-      if (pick !== i) return;
-      $('featImg').src = 'assets/' + d.img + '.webp'; $('featName').textContent = sets[i].textContent;
-      $('featText').textContent = d.text; $('featField').textContent = d.field; $('featLabels').textContent = d.labels;
-      feat.classList.remove('swap');
-    }, calm ? 0 : 220);
-  };
-  sets.forEach((b, i) => b.addEventListener('click', () => choose(i, true)));
-  $('featAsk').addEventListener('click', () => { $('f-need').value = 'I’d like the sample: ' + sets[pick].textContent + '.'; });
-  if (!calm) setInterval(() => { if (wallOn && !wallHeld && !document.hidden) choose((pick + 1) % sets.length); }, 5000);
-
-  const CROPS = [[0, 0, 1], [0.1, 0.2, 0.62], [0.36, 0.12, 0.6], [0.2, 0.34, 0.56]];
-  const loadTiles = () => sets.forEach((b, i) => {
-    const im = new Image();
-    im.onload = () => {
-      CROPS.forEach((c, k) => {
-        const cv = document.createElement('canvas'); cv.width = 400; cv.height = 225;
-        cv.getContext('2d').drawImage(im, c[0] * im.width, c[1] * im.height, c[2] * im.width, c[2] * im.height, 0, 0, 400, 225);
-        tiles[i + k * sets.length] = cv;
-      });
-      if (calm) paintWall(0);
-    };
-    im.src = 'assets/' + b.dataset.img + '.webp';
+  // Sample datasets: opening one frame closes the last.
+  const slices = all('#slices .slice');
+  let slice = 0, slOn = false, slHeld = false;
+  const open = (n) => { slice = n; slices.forEach((s, i) => { s.classList.toggle('on', i === n); s.querySelector('button').setAttribute('aria-expanded', String(i === n)); }); };
+  slices.forEach((s, i) => {
+    s.querySelector('button').addEventListener('click', () => { slHeld = true; open(i); });
+    s.querySelector('a').addEventListener('click', (e) => { slHeld = true; $('f-need').value = 'I’d like the sample: ' + e.currentTarget.dataset.need + '.'; });
   });
-  const sizeWall = () => {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    WW = wall.clientWidth; WH = wall.clientHeight; wall.width = WW * d; wall.height = WH * d; wx.setTransform(d, 0, 0, d, 0, 0);
-    const h = WW < 760 ? 78 : 112, gap = WW < 760 ? 8 : 12, n = Math.ceil(WH / (h + gap)) + 1;
-    hole = [WW / 2, feat.offsetTop, feat.offsetWidth / 2 + 14, feat.offsetHeight / 2 + 14];
-    rows = Array.from({ length: n }, (_, r) => {
-      const t = []; let x = 0, k = r * 5;
-      while (x < WW + 520 || t.length < 8) { const w = h * [1.78, 1.2, 1.55, 0.9, 1.78, 1.35][(k + r) % 6]; t.push({ x, w, i: (k * 7 + r * 3) % 32 }); x += w + gap; k++; }
-      return { y: r * (h + gap) - h * 0.3, h, t, span: x, v: (r % 2 ? -1 : 1) * (9 + (r * 5) % 8), o: r * 137 };
-    });
-    if (calm) paintWall(0);
-  };
-  // Pushes a point out of a soft rounded box, so nearby frames bunch up around it.
-  const part = (x, y, cx, cy, hw, hh, soft) => {
-    const dx = (x - cx) / hw, dy = (y - cy) / hh, m = Math.pow(dx * dx * dx * dx + dy * dy * dy * dy, 0.25) || 0.001;
-    if (m >= soft) return [0, 0];
-    const to = 1 + (m / soft) * (soft - 1), k = to / m - 1;
-    return [(x - cx) * k, (y - cy) * k];
-  };
-  const paintWall = (dt) => {
-    wx.clearRect(0, 0, WW, WH);
-    pw += ((ptr ? 1 : 0) - pw) * (1 - Math.exp(-dt * 6)); if (ptr) { const k = 1 - Math.exp(-dt * 9); px += (ptr[0] - px) * k; py += (ptr[1] - py) * k; }
-    for (const r of rows) {
-      r.o += r.v * dt;
-      for (const t of r.t) {
-        const x = ((t.x + r.o) % r.span + r.span) % r.span - 260;
-        if (x > WW + 60) continue;
-        let cx = x + t.w / 2, cy = r.y + r.h / 2;
-        const a = part(cx, cy, hole[0], hole[1], hole[2] + t.w * 0.42, hole[3] + r.h * 0.42, 1.5);
-        cx += a[0]; cy += a[1];
-        let near = 0;
-        if (pw > 0.01) { const dx = cx - px, dy = cy - py, dist = Math.hypot(dx, dy) || 1; near = Math.max(0, 1 - dist / 210) * pw; cx += dx / dist * near * 46; cy += dy / dist * near * 46; }
-        const im = tiles[t.i]; if (!im) continue;
-        const s = 1 + near * 0.1, w = t.w * s, h = r.h * s, sw = Math.min(400, 225 * t.w / r.h), sh = sw * r.h / t.w;
-        t.bx = cx - w / 2; t.by = cy - h / 2; t.bw = w; t.bh = h;
-        wx.save(); wx.translate(cx, cy); wx.rotate((a[0] + a[1]) * 0.00035);
-        
-        wx.beginPath(); if (wx.roundRect) wx.roundRect(-w / 2, -h / 2, w, h, 8); else wx.rect(-w / 2, -h / 2, w, h); wx.clip();
-        wx.drawImage(im, (400 - sw) / 2, (225 - sh) / 2, sw, sh, -w / 2, -h / 2, w, h);
-        wx.fillStyle = 'rgba(6,7,9,' + (0.38 * (1 - near)).toFixed(2) + ')'; wx.fillRect(-w / 2, -h / 2, w, h); wx.restore();
-      }
-    }
-  };
-  const runWall = (now) => { const dt = Math.min(0.05, (now - wlast) / 1000 || 0); wlast = now; paintWall(dt); wraf = wallOn ? requestAnimationFrame(runWall) : 0; };
-  let wallReady = false;
-  seen(wall, (v) => { if (v && !wallReady) { wallReady = true; loadTiles(); } }, '900px 0px');
-  seen(wall, (v) => { wallOn = v; if (v && !wraf && !calm) { wlast = performance.now(); wraf = requestAnimationFrame(runWall); } });
-  new ResizeObserver(sizeWall).observe(wall); new ResizeObserver(sizeWall).observe(feat);
-  const at = (e) => { const b = wall.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  wall.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const p = at(e); if (!ptr && pw < 0.05) [px, py] = p; ptr = p; });
-  wall.addEventListener('pointerleave', () => { ptr = null; });
-  wall.addEventListener('click', (e) => {
-    const [x, y] = at(e); let hit = -1;
-    rows.forEach((r) => r.t.forEach((t) => { if (x > t.bx && x < t.bx + t.bw && y > t.by && y < t.by + t.bh) hit = t.i % sets.length; }));
-    if (hit >= 0) choose(hit, true);
-  });
+  seen($('slices'), (v) => { slOn = v; }, '-30% 0px');
+  // Auto-advance only on wide screens: stacked rows would shift the page under the reader.
+  if (!calm) setInterval(() => { if (slOn && !slHeld && !narrow.matches && !document.hidden) open((slice + 1) % slices.length); }, 5000);
 
   // Request form. Set FORM_ENDPOINT to your HTTPS form backend and add its origin to
   // connect-src in index.html and _headers. Until then the form says it is not live.

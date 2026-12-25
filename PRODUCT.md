@@ -21,7 +21,7 @@ Both are evaluating whether a data vendor can reach real industrial environments
 
 ## Product Purpose
 
-Pulse Data collects and labels physical-world data from hard-to-reach industrial sites for AI training. Success is a buyer requesting a sample or a quote.
+Pulse Data collects and labels physical-world data from hard-to-reach sites for AI training. Success is a buyer requesting a sample or a quote.
 
 ## Positioning
 
@@ -29,19 +29,20 @@ Access through a network of family offices that own operating companies in remot
 
 ## Operating Context
 
-Confirmed site types and regions in the partner network:
+Regions, set by the founder (December 2026): Africa, US, LatAm, Asia (marked: Bangladesh, India, Singapore, Thailand), Middle East (marked: Qatar, UAE), Europe (marked: UK).
 
-- Mines and foundries in Africa
-- Packaging businesses in India
-- Manufacturing businesses in Asia
-- Farms in Russia
-- Oil and gas infrastructure (pipe yard frame supplied by the founder)
+- **Russia is out.** The founder wants no tie to it anywhere on the site. The globe never highlights it, nor countries under broad sanctions (Belarus, Iran, Syria, North Korea, Cuba).
+- Confirmed site types: mines and foundries in Africa; manufacturing and packaging in Asia. Site types for the other regions are not confirmed, so the site doesn't name any.
+
+## What we sell
+
+From the investor deck: video footage; sensor streams (depth, motion, force, machine telemetry); operational data (shifts, throughput, maintenance logs); non-confidential site plans; 3D scans. Buyers: frontier AI labs, robotics and humanoid labs, industrial AI teams. Everything is agreed with the owner, consented and anonymised. The deck's prices, market figures and owner revenue share are not for the public site.
 
 ## Fields
 
-The founder wants a broad horizon, not industrial data alone, and confirmed (December 2026) that Pulse already operates in all of these: mining and metals, manufacturing, oil and gas, agriculture, healthcare and bio, maritime, logistics, entertainment and media.
+The founder wants a broad horizon, not industrial data alone, and confirmed (December 2026) that Pulse already operates in all of these: mining and metals, manufacturing, oil and gas, infrastructure, healthcare and bio, maritime, logistics, entertainment and media.
 
-The task examples under each field on the site (for example "Mooring, lashing, deck work") are illustrative wording and still need the founder's check.
+Agriculture was dropped because its only sites were in Russia; infrastructure comes from the deck's network list. The task examples under each field on the site (for example "Mooring, lashing, deck work") are illustrative wording and still need the founder's check.
 
 ## Planned tools (not built yet)
 
@@ -51,9 +52,11 @@ Shown on the site as "in development", with example data. Remove that note only 
 - **Blind-spot maps:** see which tasks and conditions a training set is missing.
 - **One-clock sync:** video, motion, force and audio on one timeline.
 
+- **Platform preview** (Overview, Review, Delivery): a simulated dashboard with invented example figures. Keep the "example data" caption.
+
 ## Lab names
 
-Pulse has no relationship with the organisations in the "Following the research at" strip. The founder asked for "Trusted by researchers at"; it was not used because it isn't true yet. Switch the wording only when researchers at those organisations really use Pulse, and list only those ones. The logos in `assets/logos/` are the official marks in one colour; most of these organisations ask for permission before their logo is used.
+The strip reads "Trusted by researchers at:". The founder confirmed (December 2026) that Pulse works with individual researchers who work at these organisations, not with the organisations themselves. Keep "researchers at"; never shorten it to "trusted by OpenAI" or call them customers. Logos in `assets/logos/` are the official marks in one colour; most of these organisations ask for permission before their logo is used.
 
 ## Capabilities and Constraints
 
@@ -65,12 +68,12 @@ Pulse has no relationship with the organisations in the "Following the research 
 ## Brand Commitments
 
 - Name: Pulse Data.
-- Visual direction from the founder (December 2026): dark page by default and white for devices in light mode, with a toggle; dusk-blue worker photography; serif headlines with italics; solid violet highlights; a glass pill nav that hides on scroll. The Linear/Lemni dark page and the cream, slate and black mockups were all rejected.
+- Visual direction from the founder (December 2026): navy-to-plum dusk gradient by default and white for devices in light mode, with a toggle; dusk-blue worker photography; serif headlines with italics; solid violet highlights; a glass pill nav that hides on scroll. The Linear/Lemni dark page and the cream, slate and black mockups were all rejected.
 
 ## Evidence on Hand
 
 - One underground mining frame: an egocentric view of a hand-held rock drill, hi-vis sleeves and gloves, timestamped 25/11/2026 08:42:17 (`assets/mine-drill.webp`). Provided by the founder for use as a sample dataset frame.
-- Eight helmet-camera frames supplied by the founder and shown in the sample dataset wall: drilling, casting finishing, casting clean-up, product inspection, wrapping line, carton sealing, dispatch scanning, load securing. There are none yet for healthcare, maritime or entertainment; never fill that gap with generated images presented as footage.
+- Eight helmet-camera frames supplied by the founder and shown in the sample datasets section: drilling, casting finishing, casting clean-up, product inspection, wrapping line, carton sealing, dispatch scanning, load securing. There are none yet for healthcare, maritime or entertainment; never fill that gap with generated images presented as footage.
 - No customers, testimonials, case studies, volumes, prices, or benchmarks yet. Do not fabricate them.
 - Seller payout rates and referral/affiliate terms on `sellers.html` are EXAMPLE figures the founder asked for, based on published 2026 market rates for accepted footage ($6–25/h for egocentric recording, $10–50/h on footage marketplaces). They are labelled as examples on the page and must be replaced with real terms before they are relied on. Rates live in `SELLER_RATES` in `main.js` and the rate table in `sellers.html`.
 
