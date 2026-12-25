@@ -5,484 +5,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Pulse Data | Real-world data for physical AI</title>
-<meta name="description" content="Pulse Data collects and labels data inside mines, foundries, factories and farms, installing any sensor your model needs, ethically and cleanly.">
-<meta name="theme-color" content="#08090A">
+<title>Pulse Data | Real-world data, captured for physical AI</title>
+<meta name="description" content="Pulse Data captures and labels how people work in the physical world, so robots and AI models can learn from it. Consented, synced and ready to train on.">
+<meta name="theme-color" content="#0B2347">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
-<script src="main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="preload" as="image" href="assets/hero-port.webp">
+<script src="assets/globe.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" class="sr-only" aria-hidden="true">
-  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#5E6AD2"/></linearGradient></defs>
-  <symbol id="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#lg)"/><path d="M5 13h3l2-5 3 9 2-5h4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
-  <symbol id="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></symbol>
-  <symbol id="i-done" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#5E6AD2"/><path d="M5 8.2l2 2 4-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-prog" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#F2C94C" stroke-width="1.6"/><path d="M8 4a4 4 0 0 1 0 8z" fill="#F2C94C"/></symbol>
-  <symbol id="i-todo" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#8A8F98" stroke-width="1.6"/></symbol>
-  <symbol id="i-sched" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#8A8F98" stroke-width="1.6" stroke-dasharray="2.2 2"/></symbol>
-  <symbol id="i-rec" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#EB5757" stroke-width="1.6"/><circle cx="8" cy="8" r="3" fill="#EB5757"/></symbol>
-  <symbol id="i-inbox" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 9l2-6h8l2 6v4H2z M2 9h3.5l1 2h3l1-2H14"/></symbol>
-  <symbol id="i-video" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="M10.5 7l4-2v6l-4-2"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8z"/><circle cx="8" cy="6" r="1.8"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 2h6l6 6-6 6-6-6z"/><circle cx="5.5" cy="5.5" r="1"/></symbol>
-  <symbol id="i-down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></symbol>
-  <symbol id="i-helmet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h14M4.5 14v-2.5a5.5 5.5 0 0 1 11 0V14M8.5 6V4.5h3V6"/></symbol>
-  <symbol id="i-wrist" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="6" y="5" width="8" height="10" rx="2"/><path d="M7.5 5V2.5h5V5M7.5 15v2.5h5V15"/></symbol>
-  <symbol id="i-cam" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="5" width="12" height="10" rx="2"/><path d="M14 9l4-2v6l-4-2"/></symbol>
-  <symbol id="i-thermo" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11.5 12.2V4a1.5 1.5 0 0 0-3 0v8.2a3.2 3.2 0 1 0 3 0z"/></symbol>
-  <symbol id="i-lidar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="1.6"/><path d="M10 3a7 7 0 0 1 7 7M10 6a4 4 0 0 1 4 4M3 10a7 7 0 0 0 7 7"/></symbol>
-  <symbol id="i-imu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h3l2-5 3 10 2-5h6"/></symbol>
-  <symbol id="i-chip" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="10" height="10" rx="1.5"/><path d="M8 2v3M12 2v3M8 15v3M12 15v3M2 8h3M2 12h3M15 8h3M15 12h3"/></symbol>
-  <symbol id="i-drone" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4.5" cy="4.5" r="2.3"/><circle cx="15.5" cy="4.5" r="2.3"/><circle cx="4.5" cy="15.5" r="2.3"/><circle cx="15.5" cy="15.5" r="2.3"/><rect x="7.5" y="7.5" width="5" height="5" rx="1"/></symbol>
-  <symbol id="i-mic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></symbol>
-  <symbol id="i-mine" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 17l6-9 3 4 2-3 5 8z"/><path d="M13 3l4 4M15 3l-2 2"/></symbol>
-  <symbol id="i-flame" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 2c1 3 5 5 5 9.5a5 5 0 0 1-10 0C5 9 7 8 7 5c1.5 1 2 2 2.5 3C10 6.5 10 4 10 2z"/></symbol>
-  <symbol id="i-box" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5z M3 6.5 10 10l7-3.5M10 10v7"/></symbol>
-  <symbol id="i-factory" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 17V9l5 3V9l5 3V4h4v13z"/></symbol>
-  <symbol id="i-leaf" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16C4 8 9 4 17 4c0 8-4 12-12 12z M4 16l7-7"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 30 30"><path d="M15 3 5 7v7c0 6.5 4.3 10.8 10 13 5.7-2.2 10-6.5 10-13V7z" fill="url(#lg)"/><path d="m10.5 15 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 30 30"><rect x="6" y="13" width="18" height="14" rx="3" fill="url(#lg)"/><path d="M10 13V9.5a5 5 0 0 1 10 0V13" fill="none" stroke="#A78BFA" stroke-width="2.4"/></symbol>
-  <symbol id="i-users" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14a4.5 4.5 0 0 1 9 0M11 3.2a2.5 2.5 0 0 1 0 4.6M12.5 14a4.5 4.5 0 0 0-1.6-3.4"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></symbol>
-  <symbol id="i-file" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M9 1.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 14.5h8a1.5 1.5 0 0 0 1.5-1.5V6z M9 1.5V6h4.5"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.3 2.8 6.5S10 12.5 8 14.5C6 12.5 5.2 10.2 5.2 8S6 3.5 8 1.5z"/></symbol>
-  <symbol id="i-x2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
-</svg>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="#top"><span class="sr">Pulse, back to top</span></a>
+  <div class="nav__links"><a href="#tools">Tools</a><a href="#fields">Fields</a><a href="#network">Network</a><a href="#how">How it works</a></div>
+  <a class="nav__cta" href="#request">Request data</a>
+</nav>
 
-<header class="nav" id="nav">
-  <div class="wrap nav__in">
-    <a class="brand" href="#main"><img src="assets/pulse-logo.png" alt="Pulse, back to top" width="747" height="261"></a>
-    <div class="nav__right">
-      <nav aria-label="Primary">
-        <ul class="nav__links">
-          <li><a href="#datasets">Datasets</a></li>
-          <li><a href="#collection">Collection</a></li>
-          <li><a href="#labelling">Labelling</a></li>
-          <li><a href="labs.html">For labs</a></li>
-          <li><a href="sellers.html">For data sellers</a></li>
-        </ul>
-      </nav>
-      <span class="nav__sep" aria-hidden="true"></span>
-      <a class="nav__login" href="#request">Get a sample</a>
-      <a class="btn btn-white" href="#request">Request data</a>
+<!-- Hero. To use a video later: put <video autoplay muted loop playsinline> in a .scene and add media-src 'self' to the CSP here and in _headers. -->
+<header class="hero" id="top">
+  <div class="scene scene--port on">
+    <div class="stage">
+      <img src="assets/hero-port.webp" alt="A port worker in a hard hat with a stereo camera mounted on it, looking up at dusk" width="2000" height="667" fetchpriority="high">
+      <svg class="labels" viewBox="0 0 2000 667" aria-hidden="true">
+        <g class="lab lab--1">
+          <path class="lab__s" pathLength="1" d="M874 350 878 318 896 288 918 268 940 254 965 245 985 246 1000 254 1011 262 1012 282 1040 296 1010 299 975 306 940 320 905 342 880 368Z"/>
+          <g class="lab__d"><path d="M896 285h6v6h-6zM937 251h6v6h-6zM982 243h6v6h-6zM1037 293h6v6h-6zM937 317h6v6h-6zM877 365h6v6h-6z"/></g>
+          <path class="lab__l" pathLength="1" d="M918 268 872 214H846"/>
+          <g class="lab__t"><rect x="738" y="199" width="108" height="30" rx="3"/><text x="792" y="219">hard_hat</text></g>
+        </g>
+        <g class="lab lab--2">
+          <path class="lab__s" pathLength="1" d="M1007 240H1098V296H1007Z"/>
+          <g class="lab__d"><path d="M1004 237h6v6h-6zM1095 237h6v6h-6zM1095 293h6v6h-6zM1004 293h6v6h-6z"/></g>
+          <path class="lab__l" pathLength="1" d="M1098 240 1128 212H1150"/>
+          <g class="lab__t"><rect x="1150" y="197" width="150" height="30" rx="3"/><text x="1225" y="217">stereo_camera</text></g>
+        </g>
+        <g class="lab lab--3">
+          <path class="lab__s" pathLength="1" d="M1630 200H1880V368H1630Z"/>
+          <g class="lab__d"><path d="M1627 197h6v6h-6zM1877 197h6v6h-6zM1877 365h6v6h-6zM1627 365h6v6h-6z"/></g>
+          <g class="lab__t"><rect x="1630" y="376" width="140" height="30" rx="3"/><text x="1700" y="396">hanging_load</text></g>
+        </g>
+      </svg>
     </div>
   </div>
+  <div class="scene scene--mine" aria-hidden="true">
+    <div class="stage"><img src="assets/hero-mine.webp" alt="" width="2000" height="667" loading="lazy"></div>
+  </div>
+  <div class="hero__copy">
+    <h1><span class="l">Real-world data,</span> <span class="ann on"><span>captured</span></span> <em>for physical AI</em></h1>
+    <p>We record and label how people do skilled work, so machines can learn it.</p>
+    <div class="acts"><a class="btn btn--light" href="#request">Request data</a><a class="btn btn--line" href="#tools">See what we do</a></div>
+  </div>
+  <button class="pause" id="pause" type="button" aria-pressed="false">Pause motion</button>
 </header>
 
 <main id="main">
+<section class="labs" aria-labelledby="labs-t">
+  <p id="labs-t">On our reading list: the labs we learn from</p>
+  <div class="marq"><ul class="marq__row" id="labRow">
+    <li>University of Oxford</li><li class="s">OpenAI</li><li>University of Cambridge</li><li class="s">Anthropic</li><li>LSE</li><li class="s">Google</li><li>Imperial</li><li class="s">Meta</li><li>Stanford</li><li class="s">xAI</li><li>Harvard</li>
+  </ul></div>
+</section>
 
-<!-- HERO: Lemni centred headline over a Linear product frame -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__ghost" aria-hidden="true"><div>Helmet cam · underground drilling<span>Thermal · furnace tapping · casting line</span>Line cam · carton folding<span>Drone · harvest operations · field rows</span></div></div>
-  <div class="wrap hero__in">
-    <a class="hero__new rv" href="#datasets"><b>New</b>Sample datasets from four industries <svg width="12" height="12" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <h1 id="hero-title" class="h-xl rv">Real-world data for physical AI</h1>
-    <p class="p-lg rv">Pulse Data collects and labels data inside mines, foundries, factories and farms through family-owned operators, installing whatever sensors your model needs, ethically and cleanly.</p>
-    <div class="hero__cta rv">
-      <a class="btn btn-glow" href="#request">Request data <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-ghost" href="#datasets">View samples <svg aria-hidden="true"><use href="#i-play"/></svg></a>
-    </div>
-  </div>
+<section class="say" aria-label="Why Pulse exists">
+  <p class="say__p" id="say">AI has read almost everything. It has never tightened a bolt, moored a ship or steadied a patient. Pulse captures <span class="ann" data-tag="ground_truth"><span>the physical world</span></span> so it can learn by example.</p>
+</section>
 
-  <div class="stage rv" aria-label="Illustrative view of a capture session">
-    <div class="app">
-      <aside class="app__side" aria-hidden="true">
-        <div class="ws"><img src="assets/pulse-logo.png" alt="Pulse" width="747" height="261"></div>
-        <div class="nav-i"><svg><use href="#i-inbox"/></svg>Inbox</div>
-        <div class="nav-i on"><svg><use href="#i-video"/></svg>Sessions</div>
-        <div class="nav-i"><svg><use href="#i-pin"/></svg>Sites</div>
-        <div class="nav-i"><svg><use href="#i-tag"/></svg>Labels</div>
-        <div class="nav-i"><svg><use href="#i-down"/></svg>Exports</div>
-        <div class="side-h">Network</div>
-        <div class="nav-i"><span class="dot d1"></span>Africa · Mines</div>
-        <div class="nav-i"><span class="dot d2"></span>Africa · Foundries</div>
-        <div class="nav-i"><span class="dot d3"></span>India · Packaging</div>
-        <div class="nav-i"><span class="dot d4"></span>Asia · Manufacturing</div>
-        <div class="nav-i"><span class="dot d5"></span>Russia · Farms</div>
-      </aside>
-      <div class="app__main">
-        <div class="app__bar">
-          <div class="crumb"><svg width="14" height="14" aria-hidden="true"><use href="#i-rec"/></svg><b class="tnum">AF-MINE-014</b><span>Underground drilling</span></div>
-          <span class="pill">Recording</span>
-        </div>
-        <div class="app__body">
-          <div class="doc">
-            <p class="doc__t">Underground drilling, helmet cam</p>
-            <p class="p">Egocentric capture of hand-held rock drilling. Helmet camera, wrist IMU and audio, synced to one clock.</p>
-            <div class="video"><img src="assets/mine-drill.webp" alt="Helmet-camera view of a miner in hi-vis sleeves and gloves drilling into a wet underground rock face" width="1672" height="941"><span class="rec tnum">REC 08:42:17</span></div>
-            <div class="act">
-              <p class="act__t">Activity</p>
-              <ul>
-                <li><svg><use href="#i-done"/></svg><span><b>Site owner</b> approved recording on this level</span></li>
-                <li><svg><use href="#i-done"/></svg><span><b>Operators</b> signed individual consent</span></li>
-                <li><svg><use href="#i-done"/></svg><span><b>Field team</b> installed helmet cam and wrist IMU</span></li>
-                <li><svg><use href="#i-prog"/></svg><span><b>QA</b> checking sync and dropped frames</span></li>
-              </ul>
-            </div>
-          </div>
-          <dl class="props">
-            <dt>Status</dt><dd><svg width="14" height="14"><use href="#i-rec"/></svg>Recording</dd>
-            <dt>Site</dt><dd>Africa · Mine</dd>
-            <dt>Sensors</dt><dd>Helmet cam, IMU, audio</dd>
-            <dt>Consent</dt><dd><svg width="14" height="14"><use href="#i-done"/></svg>Signed</dd>
-            <dt>Labels</dt><dd><svg width="14" height="14"><use href="#i-todo"/></svg>Queued</dd>
-            <dt>Export</dt><dd>COCO, JSONL</dd>
-          </dl>
-        </div>
-        <div class="chat" aria-hidden="true">
-          <div class="chat__top"><span><svg width="16" height="16"><use href="#logo"/></svg>Pulse</span><span>— ×</span></div>
-          <p class="chat__msg">Label the drill, both hands and the bit contact point. Export as COCO.</p>
-          <p class="chat__ctx">AF-MINE-014 added to context</p>
-          <ul class="chat__out">
-            <li><svg><use href="#i-check"/></svg>Labelling task created</li>
-            <li><svg><use href="#i-check"/></svg>Assigned to mining-trained annotators</li>
-            <li><svg><use href="#i-check"/></svg>Export set to COCO + JSONL</li>
-          </ul>
-        </div>
+<section class="tools" id="tools" aria-labelledby="tools-t">
+  <div class="head"><h2 id="tools-t">Tools for people <em>who train models</em></h2><p>Pulse runs the whole job, from the first question to the final file. These are the three tools we’re building for research teams.</p></div>
+  <div class="cards">
+    <article class="card card--mine">
+      <div class="ui" id="chat">
+        <p class="bub">My gripper keeps dropping wet rope. What data would help?</p>
+        <div class="pane"><p class="pane__h">Pulse Brief</p><p><b>You’re short on wet, load-bearing grasps.</b></p><p class="type" id="type">Capture mooring crews on wet decks. Helmet and wrist cameras, plus glove force. Label grip type, slip and release.</p></div>
       </div>
-    </div>
+      <div class="card__t"><h3>Plain-language briefs</h3><p>Describe where your model fails. Get back a capture plan with tasks, sensors and labels.</p></div>
+    </article>
+    <article class="card card--crane">
+      <div class="ui"><div class="pane"><p class="pane__h">Your dataset <span class="chip">3 thin spots</span></p>
+        <div class="heat" id="heat" role="img" aria-label="Example coverage grid. Fastening at night, climbing in rain and carrying in crowds are thin."></div>
+        <p class="pane__f"><i class="key"></i>Collect these next</p></div></div>
+      <div class="card__t"><h3>Blind-spot maps</h3><p>See which tasks and conditions your training set is missing, then send us to fill them.</p></div>
+    </article>
+    <article class="card card--box">
+      <div class="ui"><div class="pane sync"><p class="pane__h">One session <span class="chip">In sync</span></p>
+        <div class="lanes" aria-hidden="true">
+          <div class="lane"><span>Video</span><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path class="fr" d="M1 3h22v20H1zM26 3h22v20H26zM51 3h22v20H51zM76 3h22v20H76zM101 3h22v20h-22zM126 3h22v20h-22zM151 3h22v20h-22zM176 3h22v20h-22z"/></svg></div>
+          <div class="lane"><span>Motion</span><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 13C8 2 14 24 22 13S36 5 44 13 58 25 66 12 80 2 90 13 106 22 114 13 130 1 138 14 154 23 162 12 180 6 200 13"/></svg></div>
+          <div class="lane"><span>Force</span><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 23H40C48 23 50 6 60 6H98C106 6 106 23 116 23H136C142 23 144 10 152 10H176C184 10 184 23 200 23"/></svg></div>
+          <div class="lane"><span>Audio</span><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M4 10v6M12 7v12M20 11v4M28 5v16M36 9v8M44 3v20M52 8v10M60 11v4M68 6v14M76 10v6M84 2v22M92 7v12M100 10v6M108 5v16M116 9v8M124 11v4M132 4v18M140 8v10M148 10v6M156 6v14M164 3v20M172 9v8M180 11v4M188 7v12M196 10v6"/></svg></div>
+          <i class="play"></i>
+        </div></div></div>
+      <div class="card__t"><h3>One-clock sync</h3><p>Video, motion, force and sound lined up on one timeline, so cause and effect stay together.</p></div>
+    </article>
+  </div>
+  <p class="fine">In development. Screens are previews with example data.</p>
+</section>
+
+<section class="fields" id="fields" aria-labelledby="fields-t">
+  <div class="head"><h2 id="fields-t">Skilled work, <em>wherever it happens</em></h2><p>We started in heavy industry because it’s the hardest place to get a camera into. The same approach now carries into hospitals, harbours and studios.</p></div>
+  <div class="fcols" id="fcols">
+    <div><h3>Collecting now</h3><ul>
+      <li><span class="ann"><span>Mining and metals</span></span><small>Drilling, casting, finishing</small></li>
+      <li><span class="ann"><span>Manufacturing</span></span><small>Inspection, sealing, packing</small></li>
+      <li><span class="ann"><span>Oil and gas</span></span><small>Pipe handling, load securing</small></li>
+      <li><span class="ann"><span>Agriculture</span></span><small>Harvest and field work</small></li></ul></div>
+    <div><h3>Opening next</h3><ul>
+      <li><span class="ann"><span>Healthcare and bio</span></span><small>Lab work, ward tasks, device handling</small></li>
+      <li><span class="ann"><span>Maritime</span></span><small>Mooring, lashing, deck work</small></li>
+      <li><span class="ann"><span>Logistics</span></span><small>Picking, loading, yard moves</small></li>
+      <li><span class="ann"><span>Entertainment</span></span><small>Performance, stagecraft, movement</small></li></ul></div>
   </div>
 </section>
 
-<!-- Linear logo row, as industries -->
-<section class="logos" aria-label="Industries we collect in">
-  <div class="wrap">
-    <div class="logos__row">
-      <span><svg aria-hidden="true"><use href="#i-mine"/></svg>Mining</span>
-      <span><svg aria-hidden="true"><use href="#i-flame"/></svg>Foundries</span>
-      <span><svg aria-hidden="true"><use href="#i-box"/></svg>Packaging</span>
-      <span><svg aria-hidden="true"><use href="#i-factory"/></svg>Manufacturing</span>
-      <span><svg aria-hidden="true"><use href="#i-leaf"/></svg>Agriculture</span>
-    </div>
-    <p class="fig">Collecting across Africa, India, Asia and Russia</p>
+<section class="net" id="network" aria-labelledby="net-t">
+  <div class="net__pin">
+    <div class="net__copy"><h2 id="net-t">Where the data <em>comes from</em></h2>
+      <p>Family offices that own the operating companies let us in, so access is agreed with the owner.</p>
+      <div class="regs" id="regs">
+        <button type="button" aria-pressed="true"><b>Africa</b><span>Mines and foundries</span></button>
+        <button type="button" aria-pressed="false"><b>India</b><span>Packaging</span></button>
+        <button type="button" aria-pressed="false"><b>Asia</b><span>Manufacturing</span></button>
+        <button type="button" aria-pressed="false"><b>Russia</b><span>Farms</span></button>
+      </div></div>
+    <canvas id="globe" role="img" aria-label="Globe highlighting the selected partner region"></canvas>
   </div>
 </section>
 
-<!-- Sample datasets -->
-<section class="sec sets" id="datasets" aria-labelledby="sets-title">
-  <div class="wrap">
-    <div class="split-head rv">
-      <h2 id="sets-title" class="h-lg">Sample datasets</h2>
-      <div><p class="p-lg">Real footage from partner sites, recorded on helmet cameras during normal shifts and ready for labelling.</p><a class="more" href="#request">Request the full sets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-    <div class="sets__grid">
-      <figure class="set rv"><div class="set__img"><img src="assets/mine-drill.webp" alt="Helmet-camera view of a miner drilling into a wet underground rock face" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 08:42:17</span></div><figcaption class="set__body"><small>Mine</small><b>Underground drilling</b><p>Hand-held rock drilling at the rock face, with both hands on the tool.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Tool contact</span></div></figcaption></figure>
-      <figure class="set rv"><div class="set__img"><img src="assets/foundry-casting.webp" alt="Helmet-camera view of gloved hands brushing sand off a freshly cast valve body on a foundry floor" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 10:26:38</span></div><figcaption class="set__body"><small>Foundry</small><b>Casting finishing</b><p>Brushing moulding sand from a cast valve body before machining.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Surface</span></div></figcaption></figure>
-      <figure class="set rv"><div class="set__img"><img src="assets/packaging-sealing.webp" alt="Helmet-camera view of a worker sealing a cardboard carton with a tape gun next to a roller conveyor" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 11:07:26</span></div><figcaption class="set__body"><small>Packaging</small><b>Carton sealing</b><p>Sealing cartons with a tape gun beside a roller conveyor.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Steps</span></div></figcaption></figure>
-      <figure class="set rv"><div class="set__img"><img src="assets/manufacturing-inspection.webp" alt="Helmet-camera view of gloved hands inspecting toothbrushes on a steel tray beside an automated production line" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 12:18:43</span></div><figcaption class="set__body"><small>Manufacturing</small><b>Product inspection</b><p>Gloved visual inspection of toothbrushes coming off an automated line.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Quality check</span></div></figcaption></figure>
-      <figure class="set rv"><div class="set__img"><img src="assets/oil-gas-securing.webp" alt="Helmet-camera view of gloved hands ratcheting a cargo strap over drill pipe loaded on a flatbed trailer in a pipe yard" width="1672" height="941" loading="lazy"><span class="rec tnum">REC 16:08:51</span></div><figcaption class="set__body"><small>Oil and gas infrastructure</small><b>Load securing</b><p>Ratcheting a strap over drill pipe on a flatbed before it leaves the yard.</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Hands</span><span class="tag">Tool use</span></div></figcaption></figure>
-      <a class="set set--more rv" href="#request"><div class="set--more__in"><span class="set--more__plus" aria-hidden="true">+</span><b>Many more datasets</b><p>Farms, logistics, heavy industry and new sites as the network grows.</p><span class="btn btn-white">Request full datasets <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
-    </div>
-  </div>
+<section class="how" id="how" aria-labelledby="how-t">
+  <h2 id="how-t">From a question <em>to a training set</em></h2>
+  <ol>
+    <li><h3>You tell us the gap</h3><p>The task your model gets wrong, the setting it happens in, and the format you train on.</p></li>
+    <li><h3>Everyone agrees first</h3><p>The site owner and each person on camera give consent, in their own language. Anyone can opt out.</p></li>
+    <li><h3>We capture the real thing</h3><p>Our teams fit the sensors and record normal shifts, checking quality while still on site.</p></li>
+    <li><h3>You get data you can use</h3><p>Labelled, reviewed by a second person, documented, and sent to your own storage.</p></li>
+  </ol>
 </section>
 
-<!-- Two audiences -->
-<section class="paths" id="paths" aria-labelledby="paths-title">
-  <div class="wrap">
-    <h2 id="paths-title" class="h-two rv">Two ways to work with Pulse. <span>Buy real-world data for your models, or earn from the work your sites already do.</span></h2>
-    <div class="paths__grid">
-      <a class="path rv" href="labs.html">
-        <div class="path__img"><img src="assets/packaging-line.webp" alt="" width="1672" height="941" loading="lazy"></div>
-        <div class="path__body">
-          <small>For lab partners</small>
-          <h3>Data your models have never seen</h3>
-          <p>Egocentric and multi-sensor data from mines, foundries, packaging lines and factories, labelled to your schema.</p>
-          <span class="btn btn-white">Explore for labs <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </div>
-      </a>
-      <a class="path rv" href="sellers.html">
-        <div class="path__img"><img src="assets/warehouse-scanning.webp" alt="" width="1672" height="941" loading="lazy"></div>
-        <div class="path__body">
-          <small>For data sellers</small>
-          <h3>Get paid for the work you already do</h3>
-          <p>Site owners, operators and footage archives earn per accepted hour, with equipment and consent handled for you.</p>
-          <span class="btn btn-dark">Explore for sellers <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </div>
-      </a>
-    </div>
+<section class="ask" id="request" aria-labelledby="ask-t">
+  <div class="ask__in">
+    <div class="ask__c"><h2 id="ask-t">What should your model <em>learn next?</em></h2><p>Tell us what it needs to see. We’ll reply with a sample and where we can capture more.</p></div>
+    <form id="requestForm" novalidate>
+      <label>Name<input id="f-name" name="name" autocomplete="name" required maxlength="120"></label>
+      <label>Work email<input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label>Company or lab<input id="f-company" name="company" autocomplete="organization" required maxlength="160"></label>
+      <label>Field<select id="f-field" name="field" required><option value="">Choose one</option><option>Robotics</option><option>World models</option><option>Computer vision</option><option>Healthcare or bio</option><option>Entertainment</option><option>Other</option></select></label>
+      <label class="full">What are you trying to teach it?<textarea id="f-need" name="need" maxlength="2000" rows="3"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="msg full" id="formMsg" role="status" aria-live="polite"></p>
+      <button class="btn btn--vio full" type="submit">Request data</button>
+    </form>
   </div>
 </section>
-
-<div class="wrap">
-  <p class="statement rv">A new kind of data partner. <span>Pulse Data works through the owners of real industrial businesses, so your models learn from real shifts, real tools and real conditions, not staged footage.</span></p>
-
-  <!-- Linear FIG 0.1 / 0.2 / 0.3 -->
-  <div class="figs">
-    <div class="rv"><p class="fig">Fig 0.1</p><svg viewBox="0 0 320 300" aria-hidden="true"><polygon points="295.3,196.9 160.0,275.0 160.0,268.3 295.3,190.2" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="24.7,196.9 160.0,275.0 160.0,268.3 24.7,190.2" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="160.0,112.1 295.3,190.2 160.0,268.3 24.7,190.2" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="179.3,138.8 163.9,147.8 163.9,136.6 179.3,127.7" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="142.6,135.5 163.9,147.8 163.9,136.6 142.6,124.3" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="158.1,115.4 179.3,127.7 163.9,136.6 142.6,124.3" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><line x1="181.3" y1="144.4" x2="181.3" y2="99.8" stroke="#5A5E66" stroke-width="1"/><line x1="196.7" y1="153.3" x2="181.3" y2="99.8" stroke="#5A5E66" stroke-width="1"/><line x1="173.5" y1="157.8" x2="181.3" y2="99.8" stroke="#5A5E66" stroke-width="1"/><ellipse cx="181.3" cy="97.5" rx="5.5" ry="3.2" stroke="#5A5E66" stroke-width="1" fill="none"/><polygon points="270.2,189.1 248.9,201.3 248.9,181.2 270.2,169.0" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="219.9,184.6 248.9,201.3 248.9,181.2 219.9,164.5" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="241.2,152.2 270.2,169.0 248.9,181.2 219.9,164.5" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="260.5,167.9 254.7,171.2 254.7,142.2 260.5,138.8" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="248.9,167.9 254.7,171.2 254.7,142.2 248.9,138.8" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="254.7,135.5 260.5,138.8 254.7,142.2 248.9,138.8" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="109.7,190.2 84.6,204.7 84.6,189.1 109.7,174.6" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="53.7,186.8 84.6,204.7 84.6,189.1 53.7,171.2" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="78.8,156.7 109.7,174.6 84.6,189.1 53.7,171.2" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><line x1="78.8" y1="156.7" x2="86.5" y2="153.3" stroke="#3A3D44" stroke-width="1"/><line x1="86.5" y1="153.3" x2="86.5" y2="161.2" stroke="#3A3D44" stroke-width="1"/><line x1="86.5" y1="161.2" x2="94.3" y2="157.8" stroke="#3A3D44" stroke-width="1"/><line x1="94.3" y1="157.8" x2="94.3" y2="165.6" stroke="#3A3D44" stroke-width="1"/><line x1="94.3" y1="165.6" x2="102.0" y2="162.3" stroke="#3A3D44" stroke-width="1"/><line x1="102.0" y1="162.3" x2="102.0" y2="170.1" stroke="#3A3D44" stroke-width="1"/><line x1="102.0" y1="170.1" x2="109.7" y2="166.7" stroke="#3A3D44" stroke-width="1"/><line x1="109.7" y1="166.7" x2="109.7" y2="174.6" stroke="#3A3D44" stroke-width="1"/><line x1="152.3" y1="210.3" x2="198.7" y2="237.1" stroke="#3A3D44" stroke-width="1"/><line x1="145.5" y1="214.2" x2="191.9" y2="241.0" stroke="#3A3D44" stroke-width="1"/><line x1="138.7" y1="218.1" x2="185.1" y2="244.9" stroke="#3A3D44" stroke-width="1"/><line x1="132.0" y1="222.0" x2="178.4" y2="248.8" stroke="#3A3D44" stroke-width="1"/><line x1="125.2" y1="225.9" x2="171.6" y2="252.7" stroke="#3A3D44" stroke-width="1"/><line x1="118.4" y1="229.8" x2="164.8" y2="256.6" stroke="#3A3D44" stroke-width="1"/><polygon points="171.6,243.8 160.0,250.4 160.0,217.0 171.6,210.3" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="148.4,243.8 160.0,250.4 160.0,217.0 148.4,210.3" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="160.0,203.6 171.6,210.3 160.0,217.0 148.4,210.3" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="148.4,210.3 160.0,217.0 160.0,199.1" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="171.6,210.3 160.0,217.0 160.0,199.1" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><line x1="160.0" y1="56.2" x2="181.3" y2="93.1" stroke="#8A8F98" stroke-width="1" stroke-dasharray="3 3"/><line x1="160.0" y1="56.2" x2="254.7" y2="138.8" stroke="#8A8F98" stroke-width="1" stroke-dasharray="3 3"/><line x1="160.0" y1="56.2" x2="81.7" y2="166.2" stroke="#8A8F98" stroke-width="1" stroke-dasharray="3 3"/><line x1="160.0" y1="56.2" x2="160.0" y2="199.1" stroke="#8A8F98" stroke-width="1" stroke-dasharray="3 3"/><polygon points="179.3,56.2 160.0,67.4 160.0,47.3 179.3,36.2" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><polygon points="140.7,56.2 160.0,67.4 160.0,47.3 140.7,36.2" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><polygon points="160.0,25.0 179.3,36.2 160.0,47.3 140.7,36.2" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><text x="169.7" y="20.6" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="middle">FAMILY OFFICE</text><text x="169.3" y="91.1" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="end">MINE</text><text x="271.1" y="188.8" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="start">FOUNDRY</text><text x="47.7" y="198.5" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="end">FACTORY</text><text x="186.0" y="249.8" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="start">FARM</text></svg><h2 class="fig__t">Direct site access</h2><p>Family offices own the sites, so access is agreed at the top, not negotiated at the gate.</p></div>
-    <div class="rv"><p class="fig">Fig 0.2</p><svg viewBox="0 0 320 300" aria-hidden="true"><polygon points="303.6,192.1 160.0,275.0 160.0,267.3 303.6,184.4" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="16.4,192.1 160.0,275.0 160.0,267.3 16.4,184.4" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="160.0,101.5 303.6,184.4 160.0,267.3 16.4,184.4" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><ellipse cx="252.8" cy="185.7" rx="21.9" ry="12.6" stroke="#3A3D44" stroke-width="1" fill="none" stroke-dasharray="2 3"/><ellipse cx="252.8" cy="185.7" rx="40.6" ry="23.4" stroke="#3A3D44" stroke-width="1" fill="none" stroke-dasharray="2 3"/><line x1="252.8" y1="185.7" x2="252.8" y2="134.7" stroke="#5A5E66" stroke-width="1"/><polygon points="261.6,134.7 252.8,139.8 252.8,132.1 261.6,127.0" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><polygon points="243.9,134.7 252.8,139.8 252.8,132.1 243.9,127.0" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><polygon points="252.8,121.9 261.6,127.0 252.8,132.1 243.9,127.0" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><line x1="160.0" y1="121.9" x2="160.0" y2="37.8" stroke="#5A5E66" stroke-width="1"/><polygon points="168.8,40.3 162.2,44.1 162.2,35.2 168.8,31.4" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><polygon points="151.2,37.8 162.2,44.1 162.2,35.2 151.2,28.8" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><polygon points="157.8,25.0 168.8,31.4 162.2,35.2 151.2,28.8" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><line x1="160.0" y1="40.3" x2="133.5" y2="139.8" stroke="#5A5E66" stroke-width="1" stroke-dasharray="3 3"/><line x1="160.0" y1="40.3" x2="210.8" y2="184.4" stroke="#5A5E66" stroke-width="1" stroke-dasharray="3 3"/><line x1="160.0" y1="40.3" x2="113.6" y2="151.3" stroke="#5A5E66" stroke-width="1" stroke-dasharray="3 3"/><line x1="160.0" y1="40.3" x2="190.9" y2="195.9" stroke="#5A5E66" stroke-width="1" stroke-dasharray="3 3"/><polygon points="215.2,204.8 195.3,216.3 195.3,198.5 215.2,187.0" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="109.2,166.6 195.3,216.3 195.3,198.5 109.2,148.7" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="129.1,137.2 215.2,187.0 195.3,198.5 109.2,148.7" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><line x1="133.5" y1="139.8" x2="113.6" y2="151.3" stroke="#3A3D44" stroke-width="1"/><line x1="143.4" y1="145.5" x2="123.5" y2="157.0" stroke="#3A3D44" stroke-width="1"/><line x1="153.4" y1="151.3" x2="133.5" y2="162.8" stroke="#3A3D44" stroke-width="1"/><line x1="163.3" y1="157.0" x2="143.4" y2="168.5" stroke="#3A3D44" stroke-width="1"/><line x1="173.3" y1="162.8" x2="153.4" y2="174.2" stroke="#3A3D44" stroke-width="1"/><line x1="183.2" y1="168.5" x2="163.3" y2="180.0" stroke="#3A3D44" stroke-width="1"/><line x1="193.1" y1="174.2" x2="173.3" y2="185.7" stroke="#3A3D44" stroke-width="1"/><line x1="203.1" y1="180.0" x2="183.2" y2="191.5" stroke="#3A3D44" stroke-width="1"/><line x1="213.0" y1="185.7" x2="193.1" y2="197.2" stroke="#3A3D44" stroke-width="1"/><polygon points="175.5,169.1 164.4,175.5 164.4,162.8 175.5,156.4" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="149.0,166.6 164.4,175.5 164.4,162.8 149.0,153.8" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="160.0,147.4 175.5,156.4 164.4,162.8 149.0,153.8" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="183.2,204.2 179.9,206.1 179.9,197.2 183.2,195.3" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><polygon points="169.9,200.4 179.9,206.1 179.9,197.2 169.9,191.5" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><polygon points="173.3,189.5 183.2,195.3 179.9,197.2 169.9,191.5" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><polygon points="76.1,185.7 60.6,194.6 60.6,176.8 76.1,167.9" stroke="#5A5E66" stroke-width="1" fill="#08090A"/><polygon points="40.7,183.2 60.6,194.6 60.6,176.8 40.7,165.3" stroke="#5A5E66" stroke-width="1" fill="#08090A"/><polygon points="56.2,156.4 76.1,167.9 60.6,176.8 40.7,165.3" stroke="#5A5E66" stroke-width="1" fill="#08090A"/><line x1="62.8" y1="193.4" x2="131.3" y2="232.9" stroke="#3A3D44" stroke-width="1" stroke-dasharray="3 3"/><line x1="131.3" y1="232.9" x2="174.4" y2="202.9" stroke="#3A3D44" stroke-width="1" stroke-dasharray="3 3"/><line x1="69.4" y1="189.5" x2="166.6" y2="245.7" stroke="#3A3D44" stroke-width="1" stroke-dasharray="3 3"/><line x1="166.6" y1="245.7" x2="261.6" y2="190.8" stroke="#3A3D44" stroke-width="1" stroke-dasharray="3 3"/><line x1="60.6" y1="176.8" x2="153.4" y2="123.2" stroke="#3A3D44" stroke-width="1" stroke-dasharray="3 3"/><text x="160.0" y="20.1" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="middle">CAMERA</text><text x="252.8" y="117.0" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="middle">LIDAR</text><text x="187.5" y="187.4" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="start">MACHINE TAP</text><text x="58.4" y="140.6" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="middle">FIELD HUB</text></svg><h2 class="fig__t">Any sensor, installed</h2><p>Cameras, thermal, LiDAR, machine signals or your own rig, mounted and run by our field teams.</p></div>
-    <div class="rv"><p class="fig">Fig 0.3</p><svg viewBox="0 0 320 300" aria-hidden="true"><polygon points="65.3,92.7 21.4,118.0 21.4,52.5 65.3,27.2" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="58.8,118.7 15.0,144.0 15.0,78.6 58.8,53.3" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><line x1="47.2" y1="80.8" x2="36.9" y2="98.7" stroke="#3A3D44" stroke-width="1"/><line x1="36.9" y1="86.7" x2="47.2" y2="92.7" stroke="#3A3D44" stroke-width="1"/><polygon points="76.9,99.4 33.0,124.7 33.0,59.2 76.9,33.9" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="71.7,120.2 27.9,145.5 27.9,80.0 71.7,54.7" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><line x1="60.1" y1="82.3" x2="49.8" y2="100.1" stroke="#3A3D44" stroke-width="1"/><line x1="49.8" y1="88.2" x2="60.1" y2="94.2" stroke="#3A3D44" stroke-width="1"/><polygon points="97.5,124.7 53.7,150.0 53.7,84.5 97.5,59.2" stroke="#3A3D44" stroke-width="1" fill="#08090A"/><polygon points="134.9,146.3 70.4,183.5 70.4,94.2 134.9,57.0" stroke="#5A5E66" stroke-width="1" fill="none"/><polygon points="178.7,171.6 114.2,208.8 114.2,119.5 178.7,82.3" stroke="#5A5E66" stroke-width="1" fill="none"/><polygon points="222.5,196.9 158.1,234.1 158.1,144.8 222.5,107.6" stroke="#5A5E66" stroke-width="1" fill="none"/><polygon points="266.3,222.2 201.9,259.4 201.9,170.1 266.3,132.9" stroke="#5A5E66" stroke-width="1" fill="none"/><polygon points="284.4,235.6 240.6,260.9 240.6,195.4 284.4,170.1" stroke="#5A5E66" stroke-width="1" fill="#08090A"/><polygon points="289.5,238.6 245.7,263.9 245.7,198.4 289.5,173.1" stroke="#5A5E66" stroke-width="1" fill="#08090A"/><polygon points="294.7,241.5 250.9,266.8 250.9,201.3 294.7,176.0" stroke="#5A5E66" stroke-width="1" fill="#08090A"/><polygon points="299.8,244.5 256.0,269.8 256.0,204.3 299.8,179.0" stroke="#5A5E66" stroke-width="1" fill="#08090A"/><polygon points="305.0,247.5 261.2,272.8 261.2,207.3 305.0,182.0" stroke="#8A8F98" stroke-width="1" fill="#08090A"/><line x1="276.6" y1="228.1" x2="281.8" y2="234.1" stroke="#8A8F98" stroke-width="1"/><line x1="281.8" y1="234.1" x2="292.1" y2="210.3" stroke="#8A8F98" stroke-width="1"/><text x="0.0" y="0.0" transform="matrix(0.866 -0.5 0 1 73.0 86.7)" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="start">CONSENT</text><text x="0.0" y="0.0" transform="matrix(0.866 -0.5 0 1 116.8 112.0)" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="start">SYNC</text><text x="0.0" y="0.0" transform="matrix(0.866 -0.5 0 1 160.6 137.3)" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="start">QA</text><text x="0.0" y="0.0" transform="matrix(0.866 -0.5 0 1 204.5 162.6)" fill="#5A5E66" stroke="#08090A" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing=".08em" text-anchor="start">DOCS</text></svg><h2 class="fig__t">Clean by default</h2><p>Consented, synced, checked and documented before a single file reaches you.</p></div>
-  </div>
-</div>
-
-<!-- Linear feature section: Collection -->
-<section class="sec" id="collection" aria-labelledby="col-title">
-  <div class="wrap">
-    <div class="split-head rv">
-      <h2 id="col-title" class="h-lg">Collection</h2>
-      <div><p class="p-lg">Scope a dataset in a single thread. We turn it into sessions on real sites, from install to delivery.</p><a class="more" href="#request">Request data <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-    <div class="board rv" aria-label="Illustrative collection board">
-      <div class="thread">
-        <div class="thread__h"><b>Thread</b><span>#robotics-data</span></div>
-        <div class="msg"><span class="av a1">YO</span><div><b>You</b><small>9:12 AM</small><p>We need egocentric data of skilled hands on heavy tools. Both hands and tool contact.</p></div></div>
-        <div class="msg"><span class="av a2">FL</span><div><b>Field lead</b><small>9:20 AM</small><p>We can run that at a mine and a foundry in Africa. Helmet cams plus wrist IMUs, owner sign-off in place.</p></div></div>
-        <div class="msg"><span class="av a3">QA</span><div><b>Data QA</b><small>9:24 AM</small><p>We'll sync to one clock and deliver COCO with hand keypoints.</p></div></div>
-        <div class="compose"><em>@Pulse</em> create sessions for both sites</div>
-      </div>
-      <div class="cols">
-        <div>
-          <div class="col__h"><svg><use href="#i-sched"/></svg>Scheduled</div>
-          <div class="card"><small>RU-FARM-002</small><p>Harvest operations</p><div class="tags"><span class="tag">Drone</span><span class="tag">Vehicle cam</span></div></div>
-          <div class="card"><small>AS-MFG-007</small><p>Product inspection</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Quality check</span></div></div>
-        </div>
-        <div>
-          <div class="col__h"><svg><use href="#i-prog"/></svg>Installing</div>
-          <div class="card"><small>AF-FDRY-003</small><p>Casting finishing</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Thermal</span></div></div>
-        </div>
-        <div>
-          <div class="col__h"><svg><use href="#i-rec"/></svg>Recording</div>
-          <div class="card"><small>AF-MINE-014</small><p>Underground drilling</p><div class="tags"><span class="tag">Helmet cam</span><span class="tag">IMU</span></div></div>
-          <div class="card"><small>IN-PACK-011</small><p>Carton sealing</p><div class="tags"><span class="tag">Line cam</span><span class="tag">Hands</span></div></div>
-        </div>
-        <div>
-          <div class="col__h"><svg><use href="#i-done"/></svg>Delivered</div>
-          <div class="card"><small>IN-PACK-004</small><p>Palletising</p><div class="tags"><span class="tag">COCO</span><span class="tag">QA passed</span></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="feat-list rv">
-      <span>Features</span>
-      <ul><li>Site matching</li><li>Device install</li><li>Field operations</li></ul>
-      <ul><li>Daily QA</li><li>Rolling delivery</li><li>Your formats</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- Lemni dark: tilted cards -->
-<section class="lemni" id="network" aria-label="Installation and capture">
-  <div class="wrap tilt-sec">
-    <div class="rv">
-      <h2 class="h-two">Install any device, <span>on sites outside vendors never reach</span></h2>
-      <div class="tilt" aria-hidden="true">
-        <div class="tilt__in">
-          <div class="tcard"><small>Helmet camera × 6</small><div class="row">Underground level, drilling crew<span class="st">Installed</span></div></div>
-          <div class="tcard"><small>Thermal camera</small><div class="row">Furnace line, foundry<span class="st wait">Awaiting sign-off</span></div></div>
-          <div class="tcard"><small>PLC tap</small><div class="row">Conveyor 2, packaging<span class="st cal">Calibrating</span></div></div>
-          <div class="tcard"><small>Your rig</small><div class="row">Wrist force sensors<span class="st">Installed</span></div></div>
-        </div>
-        <span class="tnote">Approved by the site safety officer</span>
-      </div>
-    </div>
-    <div class="rv">
-      <h2 class="h-two">Record real shifts, <span>not staged demos in a lab</span></h2>
-      <div class="wave" aria-hidden="true">
-        <div class="wave__h"><span>Helmet IMU · underground drilling</span><span class="tnum">08:42:17</span></div>
-        <svg viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 35 C 20 10, 35 60, 55 35 S 90 15, 110 35 S 140 62, 160 30 S 190 8, 215 38 S 245 64, 270 34 S 300 12, 325 36 S 360 58, 380 32 L 400 34" fill="none" stroke="#A78BFA" stroke-width="2"/><path d="M0 40 C 25 30, 45 50, 70 40 S 115 28, 140 42 S 185 52, 210 40 S 255 28, 280 42 S 330 50, 355 40 L 400 41" fill="none" stroke="#3E3F56" stroke-width="1.5"/></svg>
-        <div class="wave__f"><span>Camera, IMU and audio on one clock</span><b>Synced</b></div>
-      </div>
-      <p class="p mt">Capture runs during normal work, with daily checks so problems are fixed on site, not in your pipeline.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Lemni purple band -->
-<section class="band" aria-labelledby="band-title">
-  <div class="wrap band__in">
-    <h2 id="band-title" class="h-md rv">AI deserves more than lab benches and stock footage</h2>
-    <p class="rv">Robots and industrial models are trained on kitchens, labs and staged demos, then deployed into mines, foundries and factories. <b>It's time to train on the real world.</b></p>
-  </div>
-</section>
-
-<!-- Lemni light: new approach -->
-<section class="light" aria-labelledby="approach-title">
-  <div class="wrap center rv">
-    <h2 id="approach-title" class="h-md">A new approach to physical-world data</h2>
-    <p class="p">We work through family offices that own operating companies serving major clients. You choose the task and the sensors. We handle access, consent, installation, capture and labelling.</p>
-    <div class="icons">
-      <span><i><svg aria-hidden="true"><use href="#i-helmet"/></svg></i>Helmet cam</span>
-      <span><i><svg aria-hidden="true"><use href="#i-wrist"/></svg></i>Wrist cam</span>
-      <span><i><svg aria-hidden="true"><use href="#i-cam"/></svg></i>Fixed cam</span>
-      <span><i><svg aria-hidden="true"><use href="#i-thermo"/></svg></i>Thermal</span>
-      <span><i><svg aria-hidden="true"><use href="#i-lidar"/></svg></i>LiDAR</span>
-      <span><i><svg aria-hidden="true"><use href="#i-imu"/></svg></i>IMU</span>
-      <span><i><svg aria-hidden="true"><use href="#i-chip"/></svg></i>Machine data</span>
-      <span><i><svg aria-hidden="true"><use href="#i-drone"/></svg></i>Drone</span>
-      <span><i><svg aria-hidden="true"><use href="#i-mic"/></svg></i>Audio</span>
-      <span class="soon"><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i>Your rig</span>
-    </div>
-  </div>
-  <div class="lshot" aria-hidden="true">
-    <div class="lshot__in">
-      <div class="lshot__side"><div>Pulse Data</div><small>Workspace</small><div>Sessions</div><div class="on">Labels</div><div>Exports</div><small>Sites</small><div>Mines</div><div>Foundries</div><div>Packaging</div><div>Manufacturing</div><div>Farms</div></div>
-      <div class="lshot__img"><img src="assets/foundry-descaling.webp" alt="" width="1672" height="941" loading="lazy"></div>
-      <div class="lshot__list"><b>Labels</b><div>Casting · box</div><div>Needle scaler · tool</div><div>Left hand · keypoints</div><div>Right hand · keypoints</div><div>Scaler tip · contact</div><div>Action · descaling</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Lemni light duo -->
-<section class="light2" id="ethics" aria-label="Ethics and data quality">
-  <div class="wrap">
-    <div class="duo">
-      <div class="rv">
-        <h3>Ethical by design</h3>
-        <p>Every recording is agreed with the site owner and with each person on camera, in their own language. Devices are visible and anyone can opt out.</p>
-        <div class="minis"><span><svg aria-hidden="true"><use href="#i-check"/></svg>Owner sign-off</span><span><svg aria-hidden="true"><use href="#i-users"/></svg>Individual consent</span><span><svg aria-hidden="true"><use href="#i-eye"/></svg>Blurring on request</span></div>
-      </div>
-      <div class="rv">
-        <h3>Clean by default</h3>
-        <p>Streams are synced to one clock, checked for dropped frames and sensor faults, filtered for unusable footage and documented file by file.</p>
-        <div class="minis"><span><svg aria-hidden="true"><use href="#i-clock"/></svg>Synced streams</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>QA on every session</span><span><svg aria-hidden="true"><use href="#i-file"/></svg>Full provenance</span></div>
-      </div>
-    </div>
-    <div class="notes rv">
-      <div><svg aria-hidden="true"><use href="#i-globe"/></svg><span><b>Mines and foundries</b> across Africa</span></div>
-      <div><svg aria-hidden="true"><use href="#i-globe"/></svg><span><b>Packaging</b> in India and <b>manufacturing</b> across Asia</span></div>
-      <div><svg aria-hidden="true"><use href="#i-globe"/></svg><span><b>Farms</b> in Russia, through the seasons</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- Linear feature: labelling review -->
-<section class="sec" id="labelling" aria-labelledby="lab-title">
-  <div class="wrap">
-    <div class="split-head rv">
-      <h2 id="lab-title" class="h-lg">Label, review<br>and deliver</h2>
-      <div><p class="p-lg">Annotators briefed by the people who run each process label your data. A second reviewer checks every task before export.</p><a class="more" href="#request">Get a labelled sample <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-    <div class="review rv">
-      <div class="queue" aria-hidden="true">
-        <div class="qh"><svg><use href="#i-done"/></svg>In review <small>3</small></div>
-        <div class="q on"><small>LBL-2041</small><svg><use href="#i-done"/></svg>Drill and both hands</div>
-        <div class="q"><small>LBL-2038</small><svg><use href="#i-done"/></svg>Bit contact points</div>
-        <div class="q"><small>LBL-2032</small><svg><use href="#i-done"/></svg>Rock face mask</div>
-        <div class="qh"><svg><use href="#i-prog"/></svg>In progress <small>2</small></div>
-        <div class="q"><small>LBL-2027</small><svg><use href="#i-prog"/></svg>Carton sealing steps</div>
-        <div class="q"><small>LBL-2019</small><svg><use href="#i-prog"/></svg>Toothbrush inspection</div>
-        <div class="qh"><svg><use href="#i-todo"/></svg>Todo <small>2</small></div>
-        <div class="q"><small>LBL-2014</small><svg><use href="#i-todo"/></svg>Harvest actions</div>
-        <div class="q"><small>LBL-2010</small><svg><use href="#i-todo"/></svg>Casting sand regions</div>
-      </div>
-      <figure class="viewer" id="viewer" data-labels="on">
-        <div class="viewer__bar"><span class="tnum">AF-MINE-014 / frame 0414<span class="hide-sm"> · action: drilling</span></span><button class="switch" id="labelToggle" type="button" aria-pressed="true" aria-controls="viewer"><i aria-hidden="true"></i>Labels</button></div>
-        <div class="viewer__img">
-          <img src="assets/mine-drill.webp" alt="Underground drilling frame labelled with the rock drill, both gloved hands, the bit contact point and the wet rock face" width="1672" height="941" loading="lazy">
-          <svg class="ann" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <g><polygon class="w" points="0,0 880,0 760,170 590,290 470,520 300,720 0,820"/><rect class="lb w" x="60" y="120" width="220" height="40" rx="6"/><text x="74" y="149">Rock face</text></g>
-            <g><rect class="b" x="660" y="335" width="460" height="365" rx="8"/><rect class="lb b" x="660" y="291" width="170" height="40" rx="6"/><text x="674" y="320">Rock drill</text></g>
-            <g><rect class="g" x="525" y="470" width="245" height="225" rx="8"/><rect class="lb g" x="525" y="426" width="130" height="40" rx="6"/><text x="539" y="455">L hand</text>
-               <rect class="g" x="1110" y="450" width="320" height="265" rx="8"/><rect class="lb g" x="1300" y="406" width="130" height="40" rx="6"/><text x="1314" y="435">R hand</text></g>
-            <g><path class="r" d="M612 296 L 735 380"/><circle cx="612" cy="296" r="10"/><rect class="lb r" x="634" y="228" width="190" height="40" rx="6"/><text x="648" y="257">Bit contact</text></g>
-          </svg>
-        </div>
-        <figcaption class="viewer__bar"><span>4 objects · 2 hands · 1 contact point</span><span>Reviewer: approved</span></figcaption>
-      </figure>
-    </div>
-    <div class="feat-list rv">
-      <span>Label types</span>
-      <ul><li>Objects and tracks</li><li>Hands and contact points</li><li>Regions and masks</li></ul>
-      <ul><li>Actions and steps</li><li>Captions and Q&amp;A</li><li>Your own schema</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- Lemni dark purple pair -->
-<section class="pair" aria-label="Consent and security">
-  <div class="wrap pair__in">
-    <div class="rv">
-      <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
-      <h3>Consent first</h3>
-      <p>No recording starts until the owner and every person on camera have agreed. The consent record travels with the data.</p>
-      <ul><li><svg><use href="#i-check"/></svg>Owner and individual consent</li><li><svg><use href="#i-check"/></svg>Visible devices, no hidden cameras</li><li><svg><use href="#i-check"/></svg>Faces and names blurred on request</li></ul>
-    </div>
-    <div class="rv">
-      <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
-      <h3>Secure, all the way</h3>
-      <p>Data moves from site to your storage with access limited to the people who need it.</p>
-      <ul><li><svg><use href="#i-check"/></svg>Delivered to your own bucket or drives</li><li><svg><use href="#i-check"/></svg>Access limited to your team</li><li><svg><use href="#i-check"/></svg>Never resold or reused for other clients</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- Lemni templates -->
-<section class="sec lemni" id="use-cases" aria-labelledby="tpl-title">
-  <div class="wrap">
-    <div class="tpl-head rv">
-      <h2 id="tpl-title" class="h-md">Start from a proven dataset shape</h2>
-      <p class="p-lg">Pick a starting point and we'll tailor sites, sensors and labels to your model.</p>
-      <a class="btn btn-glow" href="#request">Request data <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="tpls">
-      <div class="tpl rv"><i><svg aria-hidden="true"><use href="#i-wrist"/></svg></i><b>Egocentric manipulation</b><div class="tags"><span class="tag">Helmet cam</span><span class="tag">Wrist cam</span><span class="tag">Hand keypoints</span></div></div>
-      <div class="tpl rv"><i><svg aria-hidden="true"><use href="#i-mine"/></svg></i><b>Heavy tool use</b><div class="tags"><span class="tag">Helmet cam</span><span class="tag">IMU</span><span class="tag">Contact points</span></div></div>
-      <div class="tpl rv"><i><svg aria-hidden="true"><use href="#i-eye"/></svg></i><b>PPE and safety</b><div class="tags"><span class="tag">Fixed cams</span><span class="tag">People tracks</span><span class="tag">Events</span></div></div>
-      <div class="tpl rv"><i><svg aria-hidden="true"><use href="#i-box"/></svg></i><b>Line inspection</b><div class="tags"><span class="tag">Line cam</span><span class="tag">Defects</span><span class="tag">Masks</span></div></div>
-      <div class="tpl rv"><i><svg aria-hidden="true"><use href="#i-chip"/></svg></i><b>Machine tending</b><div class="tags"><span class="tag">Fixed cam</span><span class="tag">PLC data</span><span class="tag">Actions</span></div></div>
-      <div class="tpl rv"><i><svg aria-hidden="true"><use href="#i-leaf"/></svg></i><b>Field operations</b><div class="tags"><span class="tag">Drone</span><span class="tag">Vehicle cam</span><span class="tag">Multispectral</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Linear final CTA + form -->
-<section class="final" id="request" aria-labelledby="final-title">
-  <div class="wrap">
-    <h2 id="final-title" class="h-lg rv">Built for the real world.<br>Available today.</h2>
-    <div class="final__cta rv">
-      <a class="btn btn-white" href="#requestForm">Request data</a>
-      <a class="btn btn-dark" href="#requestForm">Talk to us</a>
-    </div>
-    <div class="formcard rv">
-      <h3>Request a sample</h3>
-      <p>Tell us what your model needs to see. We'll reply with a sample and the sites that can produce it.</p>
-      <form class="form" id="requestForm" novalidate>
-        <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
-        <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-        <label>Company<input name="company" autocomplete="organization" required maxlength="160"></label>
-        <label>Team
-          <select name="team" required>
-            <option value="">Choose one</option>
-            <option>Robotics or world-model lab</option>
-            <option>Industrial AI or vision team</option>
-            <option>Data platform</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label class="full">What should your model learn?<textarea name="need" maxlength="2000" placeholder="Tasks, environments, sensors and how much data you need"></textarea></label>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="full form__foot">
-          <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
-          <button class="btn btn-white" type="submit">Send request <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot__grid">
-      <a class="brand brand--foot" href="#main"><img src="assets/pulse-logo.png" alt="Pulse, back to top" width="747" height="261"></a>
-      <div><h5>Product</h5><ul><li><a href="#datasets">Datasets</a></li><li><a href="#collection">Collection</a></li><li><a href="#labelling">Labelling</a></li><li><a href="#network">Sensors</a></li><li><a href="#use-cases">Use cases</a></li></ul></div>
-      <div><h5>Network</h5><ul><li><a href="#ethics">Africa</a></li><li><a href="#ethics">India</a></li><li><a href="#ethics">Asia</a></li><li><a href="#ethics">Russia</a></li></ul></div>
-      <div><h5>Company</h5><ul><li><a href="#ethics">Ethics</a></li><li><a href="#ethics">Data quality</a></li><li><a href="#request">Contact</a></li></ul></div>
-      <div><h5>Connect</h5><ul><li><a href="labs.html">For lab partners</a></li><li><a href="sellers.html">For data sellers</a></li><li><a href="#request">Request data</a></li></ul></div>
-    </div>
-    <div class="foot__bottom"><span>© <span id="year">2026</span> Pulse Data</span><span>Real-world data for physical AI</span></div>
-  </div>
-</footer>
+<footer class="foot"><a class="logo" href="#top"><span class="sr">Pulse, back to top</span></a><div><a href="labs.html">For labs</a><a href="sellers.html">For data sellers</a><a href="#request">Contact</a></div><span>© <span id="year">2026</span> Pulse Data</span></footer>
 </body>
 </html>

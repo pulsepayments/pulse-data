@@ -19,9 +19,10 @@ You can also double-click `index.html`, but some browsers block the stylesheet a
 | `index.html` | The main landing page |
 | `labs.html` | Landing page for lab partners (data buyers) |
 | `sellers.html` | Landing page for data sellers, with the earnings estimator |
-| `styles.css` | All styles; colours and fonts are variables at the top |
-| `main.js` | Nav blur on scroll, reveal-on-scroll, the labels toggle and form checks |
-| `assets/mine-drill.webp` | The sample dataset frame |
+| `site.css`, `site.js` | Styles and behaviour for the main landing page |
+| `assets/globe.js` | The network globe, built from `tools/globe/` |
+| `styles.css` | Styles for `labs.html` and `sellers.html` |
+| `main.js` | Behaviour for `labs.html` and `sellers.html` |
 | `_headers` | Security headers for Netlify or Cloudflare Pages |
 | `PRODUCT.md`, `DESIGN.md` | Product facts and the design system |
 | `SECURITY.md` | Security measures and the checklist for connecting the form |
@@ -29,13 +30,10 @@ You can also double-click `index.html`, but some browsers block the stylesheet a
 
 ## Before launch
 
-- **Connect the form.** See the `TODO` in `main.js` and the checklist in `SECURITY.md`.
+- **Connect the form.** Set `FORM_ENDPOINT` in `site.js` (it tells visitors nothing was sent until then), see the `TODO` in `main.js` for the other pages, and the checklist in `SECURITY.md`.
 - **Add real proof as it arrives.** The page deliberately has no stats, prices or customer names. Add them only when they're real.
-- **More footage.** Every product mock uses the one mining frame. Add frames from packaging, manufacturing and farm sites as you get them.
-- **Product mocks are illustrative.** The session view, board and label review show how a project runs; they aren't a live product. Adjust them if you build a real client portal.
+- **Bigger hero images or a video.** The two hero scenes are 2000px wide or less.
+- **Build the tools.** The three tool cards are previews, marked as in development.
 
-The design follows linear.app and lemni.com closely, at the founder's request. See `DESIGN.md`.
+See `DESIGN.md` for the design system.
 
-## Preview
-
-![Desktop first viewport](docs/preview-desktop.png)

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS in a single `index.html`, no build step. Deploy target undecided.
+Static HTML/CSS/JS with no build step, served by Cloudflare (see DEPLOY.md).
 
 ## Users
 
@@ -37,6 +37,25 @@ Confirmed site types and regions in the partner network:
 - Farms in Russia
 - Oil and gas infrastructure (pipe yard frame supplied by the founder)
 
+## Fields
+
+The founder wants a broad horizon, not industrial data alone. The site splits fields into two honest groups:
+
+- **Collecting now:** mining and metals, manufacturing and packaging, oil and gas, agriculture.
+- **Opening next:** healthcare and bio, maritime, logistics, entertainment. Move a field up only when collection has started.
+
+## Planned tools (not built yet)
+
+Shown on the site as "in development", with example data. Remove that note only when each one ships.
+
+- **Plain-language briefs:** describe where a model fails, get a capture plan.
+- **Blind-spot maps:** see which tasks and conditions a training set is missing.
+- **One-clock sync:** video, motion, force and audio on one timeline.
+
+## Lab names
+
+Pulse has no relationship with the labs in the "On our reading list" strip. The wording must stay about whose research we read. Do not change it to "backed by", "trusted by", "working with" or similar, or add official logos, without permission from each organisation.
+
 ## Capabilities and Constraints
 
 - Data collection on partner sites, with any type of capture device installed to the buyer's spec.
@@ -47,7 +66,7 @@ Confirmed site types and regions in the partner network:
 ## Brand Commitments
 
 - Name: Pulse Data.
-- Visual direction pinned by the founder: model the site closely on linear.app and lemni.com (dark product-site layout, Inter, Lemni's centred thin headlines, glow buttons, tilted UI cards and purple gradient band). The earlier physicaldata.ai-style page and the contact-sheet redesign were both rejected.
+- Visual direction from the founder (December 2026): white page, dusk-blue worker photography, serif headlines with italics, purple data-label boxes, a glass pill nav that hides on scroll. The Linear/Lemni dark page and the cream, slate and black mockups were all rejected.
 
 ## Evidence on Hand
 

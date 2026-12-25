@@ -21,7 +21,7 @@ Commit and push to the production branch. Cloudflare rebuilds and the change is 
 
 ## What gets published
 
-`build.sh` copies only `index.html`, `styles.css`, `main.js`, `_headers` and the images in `assets/` into `dist/`, which `wrangler.jsonc` serves. Repo internals (`.claude/`, `PRODUCT.md`, `DESIGN.md`, `docs/`, `.impeccable/`) are never published. `_headers` applies the security headers (CSP, HSTS, anti-clickjacking).
+`build.sh` copies only the HTML, CSS and JS files, `_headers`, and the images and scripts in `assets/` into `dist/`, which `wrangler.jsonc` serves. Repo internals (`.claude/`, `PRODUCT.md`, `DESIGN.md`, `docs/`, `.impeccable/`) are never published. `_headers` applies the security headers (CSP, HSTS, anti-clickjacking).
 
 ## Optional
 
