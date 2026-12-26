@@ -25,9 +25,13 @@ Pulse Data collects and labels physical-world data from hard-to-reach sites for 
 
 ## Positioning
 
+The site's story, in the founder's words (December 2026): Pulse has **exclusive access to datasets from the hardest-to-reach sites and companies in the world**. It licenses that data, and it also **trains its own models**.
+
 Access through a network of family offices that own operating companies in remote, industrial locations, all of which already serve large clients. Because Pulse Data is that close to the sites and their owners, it can install whatever capture devices a buyer needs on site, while keeping collection ethical and the resulting data clean and ready to train on.
 
 ## Operating Context
+
+Pulse works across each region. The marked places are examples the founder wants emphasised, never the full list, and the site says so.
 
 Regions, set by the founder (December 2026): Africa, US, LatAm, Asia (marked: Bangladesh, India, Singapore, Thailand), Middle East (marked: Qatar, UAE), Europe (marked: UK).
 
@@ -37,6 +41,10 @@ Regions, set by the founder (December 2026): Africa, US, LatAm, Asia (marked: Ba
 ## What we sell
 
 From the investor deck: video footage; sensor streams (depth, motion, force, machine telemetry); operational data (shifts, throughput, maintenance logs); non-confidential site plans; 3D scans. Buyers: frontier AI labs, robotics and humanoid labs, industrial AI teams. Everything is agreed with the owner, consented and anonymised. The deck's prices, market figures and owner revenue share are not for the public site.
+
+## Own models and research
+
+The founder confirmed (December 2026) that Pulse trains its own models as well as selling data. Nothing else is confirmed: no model names, results, papers, team or compute. The four themes in the research section (skills from hands, what happens next, seeing in bad conditions, which hour matters) are proposed wording and need the founder's check.
 
 ## Fields
 
@@ -52,7 +60,9 @@ Shown on the site as "in development", with example data. Remove that note only 
 - **Blind-spot maps:** see which tasks and conditions a training set is missing.
 - **One-clock sync:** video, motion, force and audio on one timeline.
 
-- **Platform preview** (Overview, Review, Delivery): a simulated dashboard with invented example figures. Keep the "example data" caption.
+## Labelling tool preview
+
+Four kinds of data (video, medical scan, 3D space, sound) shown raw and labelled. The drilling frame is real; the scan, the yard and the sound are drawn in code. Keep the caption that says so. There is no patient data on the site.
 
 ## Lab names
 
@@ -68,12 +78,12 @@ The strip reads "Trusted by researchers at:". The founder confirmed (December 20
 ## Brand Commitments
 
 - Name: Pulse Data.
-- Visual direction from the founder (December 2026): navy-to-plum dusk gradient by default and white for devices in light mode, with a toggle; dusk-blue worker photography; serif headlines with italics; solid violet highlights; a glass pill nav that hides on scroll. The Linear/Lemni dark page and the cream, slate and black mockups were all rejected.
+- Visual direction from the founder (December 2026): a dark colour with depth that is not pure black, chosen by the designer (deep petrol), and white for devices in light mode, with a toggle; dusk-blue worker photography; serif headlines with italics; solid violet highlights; a glass pill nav that hides on scroll. The Linear/Lemni dark page and the cream, slate and black mockups, a plain black page and the navy-to-plum gradient were all rejected.
 
 ## Evidence on Hand
 
 - One underground mining frame: an egocentric view of a hand-held rock drill, hi-vis sleeves and gloves, timestamped 25/11/2026 08:42:17 (`assets/mine-drill.webp`). Provided by the founder for use as a sample dataset frame.
-- Eight helmet-camera frames supplied by the founder and shown in the sample datasets section: drilling, casting finishing, casting clean-up, product inspection, wrapping line, carton sealing, dispatch scanning, load securing. There are none yet for healthcare, maritime or entertainment; never fill that gap with generated images presented as footage.
+- Eight helmet-camera frames supplied by the founder and supplied for the samples section (seven are shown; the wrapping line frame has no timestamp, so it is left out): drilling, casting finishing, casting clean-up, product inspection, wrapping line, carton sealing, dispatch scanning, load securing. There are none yet for healthcare, maritime or entertainment; never fill that gap with generated images presented as footage.
 - No customers, testimonials, case studies, volumes, prices, or benchmarks yet. Do not fabricate them.
 - Seller payout rates and referral/affiliate terms on `sellers.html` are EXAMPLE figures the founder asked for, based on published 2026 market rates for accepted footage ($6–25/h for egocentric recording, $10–50/h on footage marketplaces). They are labelled as examples on the page and must be replaced with real terms before they are relied on. Rates live in `SELLER_RATES` in `main.js` and the rate table in `sellers.html`.
 

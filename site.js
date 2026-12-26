@@ -104,22 +104,6 @@
     seen($('chat'), (v) => { if (!v || begun) return; begun = true; parts.forEach((p, i) => setTimeout(() => p.classList.add('in'), 500 + i * 85)); }, '0px 0px -20% 0px');
   }
 
-  // Platform preview: three screens that take turns until the visitor uses one.
-  const app = $('app'), tabs = all('.app__nav button', app), views = all('.view', app);
-  let view = 0, appOn = false, appHeld = false;
-  const showView = (n) => { view = n; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n))); views.forEach((v, i) => v.classList.toggle('on', i === n)); };
-  tabs.forEach((b, i) => b.addEventListener('click', () => showView(i)));
-  ['pointerdown', 'keydown', 'focusin'].forEach((e) => app.addEventListener(e, () => { appHeld = true; }));
-  seen(app, (v) => { appOn = v; }, '-25% 0px');
-  if (!calm) setInterval(() => { if (appOn && !appHeld && !document.hidden) showView((view + 1) % views.length); }, 6000);
-  all('.lay button', app).forEach((b) => b.addEventListener('click', () => {
-    const on = b.getAttribute('aria-pressed') !== 'true', k = b.dataset.k;
-    b.setAttribute('aria-pressed', String(on));
-    all('[data-l="' + k + '"], .trk[data-k="' + k + '"]', app).forEach((g) => g.classList.toggle('off', !on));
-  }));
-  const ok = $('okBtn');
-  ok.addEventListener('click', () => { const on = ok.getAttribute('aria-pressed') !== 'true'; ok.setAttribute('aria-pressed', String(on)); ok.textContent = on ? 'Approved' : 'Approve clip'; });
-
   // Fields: silhouettes draw when seen; one is lit at a time, or whichever is pointed at.
   const fgrid = $('fgrid'), cells = all('li', fgrid);
   let cell = 0, fOn = false, fHover = false;
@@ -129,17 +113,53 @@
   seen(fgrid, (v) => { fOn = v; }); light(0);
   if (!calm) setInterval(() => { if (fOn && !fHover && !document.hidden) light((cell + 1) % cells.length); }, 1800);
 
-  // Sample datasets: opening one frame closes the last.
-  const slices = all('#slices .slice');
-  let slice = 0, slOn = false, slHeld = false;
-  const open = (n) => { slice = n; slices.forEach((s, i) => { s.classList.toggle('on', i === n); s.querySelector('button').setAttribute('aria-expanded', String(i === n)); }); };
-  slices.forEach((s, i) => {
-    s.querySelector('button').addEventListener('click', () => { slHeld = true; open(i); });
-    s.querySelector('a').addEventListener('click', (e) => { slHeld = true; $('f-need').value = 'I’d like the sample: ' + e.currentTarget.dataset.need + '.'; });
-  });
-  seen($('slices'), (v) => { slOn = v; }, '-30% 0px');
-  // Auto-advance only on wide screens: stacked rows would shift the page under the reader.
-  if (!calm) setInterval(() => { if (slOn && !slHeld && !narrow.matches && !document.hidden) open((slice + 1) % slices.length); }, 5000);
+  // One day: frames sit behind each other in time order; the clock position decides which is in front.
+  const dayF = all('#dayS img'), dayA = all('#dayI article'), dayB = all('#dayT button'), dayT = $('dayT'), dayK = $('dayK');
+  const T0 = Number(dayB[0].dataset.t), T1 = Number(dayB[dayB.length - 1].dataset.t);
+  const spot = dayB.map((b) => (Number(b.dataset.t) - T0) / (T1 - T0));
+  let dayN = 0, dayPos = 0, dayOn = false, dayHeld = false, dayRaf = 0, dayLast = 0;
+  dayB.forEach((b, i) => { b.style.left = spot[i] * 100 + '%'; });
+  const drawDay = () => {
+    dayF.forEach((f, i) => {
+      const d = i - dayPos, back = Math.max(0, d), gone = Math.max(0, -d);
+      f.style.transform = 'translateY(' + (-back * 7.6 + gone * 5).toFixed(2) + '%) scale(' + (1 - back * 0.075 + gone * 0.09).toFixed(4) + ')';
+      f.style.opacity = clamp(gone ? 1 - gone * 1.5 : 4 - back).toFixed(3);
+      f.style.filter = 'brightness(' + (1 - Math.min(back, 3) * 0.24).toFixed(3) + ')';
+      f.style.zIndex = String(dayF.length - i);
+      f.style.visibility = gone > 0.7 || back > 4 ? 'hidden' : 'visible';
+    });
+    const lo = Math.floor(dayPos), hi = Math.min(spot.length - 1, lo + 1);
+    dayK.style.left = (spot[lo] + (spot[hi] - spot[lo]) * (dayPos - lo)) * 100 + '%';
+  };
+  const stepDay = (now) => {
+    const dt = Math.min(0.05, (now - dayLast) / 1000 || 0.016); dayLast = now;
+    dayPos += (dayN - dayPos) * (1 - Math.exp(-dt * 6));
+    if (Math.abs(dayN - dayPos) < 0.002) dayPos = dayN;
+    drawDay(); dayRaf = dayPos === dayN ? 0 : requestAnimationFrame(stepDay);
+  };
+  const goDay = (n) => {
+    dayN = Math.max(0, Math.min(dayF.length - 1, n));
+    dayB.forEach((b, i) => b.setAttribute('aria-pressed', String(i === dayN)));
+    dayA.forEach((a, i) => a.classList.toggle('on', i === dayN));
+    $('dayP').disabled = dayN === 0; $('dayN').disabled = dayN === dayF.length - 1;
+    if (calm) { dayPos = dayN; drawDay(); } else if (!dayRaf) { dayLast = performance.now(); dayRaf = requestAnimationFrame(stepDay); }
+  };
+  const pickDay = (n) => { dayHeld = true; goDay(n); };
+  dayB.forEach((b, i) => b.addEventListener('click', () => pickDay(i)));
+  $('dayP').addEventListener('click', () => pickDay(dayN - 1)); $('dayN').addEventListener('click', () => pickDay(dayN + 1));
+  $('dayS').addEventListener('click', () => pickDay((dayN + 1) % dayF.length));
+  const nearDay = (e) => {
+    const r = dayT.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width);
+    pickDay(spot.reduce((m, s, i) => (Math.abs(s - x) < Math.abs(spot[m] - x) ? i : m), 0));
+  };
+  let dayDrag = false;
+  dayT.addEventListener('pointerdown', (e) => { dayDrag = true; nearDay(e); });
+  addEventListener('pointermove', (e) => { if (dayDrag) nearDay(e); });
+  ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { dayDrag = false; }));
+  all('#dayI a').forEach((a) => a.addEventListener('click', () => { $('f-need').value = 'I’d like the sample: ' + a.dataset.need + '.'; }));
+  seen($('dayS'), (v) => { dayOn = v; }, '-30% 0px');
+  goDay(0); drawDay();
+  if (!calm) setInterval(() => { if (dayOn && !dayHeld && !document.hidden) goDay((dayN + 1) % dayF.length); }, 4200);
 
   // Request form. Set FORM_ENDPOINT to your HTTPS form backend and add its origin to
   // connect-src in index.html and _headers. Until then the form says it is not live.

@@ -15,8 +15,8 @@ const STOPS = [
 const feats = world.map((f) => ({ g: f.g, geo: { type: 'Feature', geometry: { type: f.t, coordinates: f.c } } }));
 // Colours per theme: active region, partner regions, other land, borders, sea (centre, edge), rim, halo.
 const THEMES = {
-  dark: { on: [130, 98, 255], net: [54, 86, 138], land: [35, 66, 114], edge: 'rgba(12,32,66,.9)', hot: 'rgba(226,218,255,.45)', sea: ['#1B3F76', '#0B2148'], rim: 'rgba(200,212,245,.4)', halo: '140,124,230,.30', text: '#FFFFFF', tag: 'rgba(7,24,51,.82)' },
-  light: { on: [106, 53, 242], net: [186, 190, 210], land: [224, 227, 237], edge: '#FFFFFF', hot: 'rgba(255,255,255,.7)', sea: ['#FFFFFF', '#ECEEF6'], rim: 'rgba(106,53,242,.28)', halo: '106,53,242,.16', text: '#FFFFFF', tag: 'rgba(14,21,38,.86)' },
+  dark: { on: [128, 98, 250], net: [52, 94, 98], land: [34, 70, 74], edge: 'rgba(15,41,45,.95)', hot: 'rgba(226,218,255,.4)', sea: ['#1A3E43', '#102B2F'], rim: 'rgba(220,212,240,.28)', halo: '128,98,250,.20', text: '#FFFFFF', tag: 'rgba(15,41,45,.88)' },
+  light: { on: [106, 53, 242], net: [188, 200, 199], land: [216, 224, 223], edge: '#FFFFFF', hot: 'rgba(255,255,255,.7)', sea: ['#FFFFFF', '#EDF2F1'], rim: 'rgba(106,53,242,.28)', halo: '106,53,242,.16', text: '#FFFFFF', tag: 'rgba(14,21,38,.86)' },
 };
 const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
 

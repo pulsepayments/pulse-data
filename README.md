@@ -20,6 +20,7 @@ You can also double-click `index.html`, but some browsers block the stylesheet a
 | `labs.html` | Landing page for lab partners (data buyers) |
 | `sellers.html` | Landing page for data sellers, with the earnings estimator |
 | `site.css`, `site.js` | Styles and behaviour for the main landing page |
+| `lab.js` | The labelling tool and research figure, drawn on canvas |
 | `theme.js` | Applies the visitor's saved dark or light choice before the page paints |
 | `assets/logos/` | Logos for the research strip, in one colour |
 | `assets/globe.js` | The network globe, built from `tools/globe/` |

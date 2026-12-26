@@ -1,6 +1,6 @@
 # Pulse Data website
 
-Static marketing site: `index.html` with `site.css`, `site.js` and `theme.js` (dark/light choice), plus `assets/`. No build step. `labs.html` and `sellers.html` still use the old look (`styles.css`, `main.js`).
+Static marketing site: `index.html` with `site.css`, `site.js`, `lab.js` (canvas figures) and `theme.js` (dark/light choice), plus `assets/`. No build step. `labs.html` and `sellers.html` still use the old look (`styles.css`, `main.js`).
 
 ## Sources of truth
 - `PRODUCT.md`: who the site is for and which claims are true. Never invent numbers, prices, customers or locations beyond what it lists.
