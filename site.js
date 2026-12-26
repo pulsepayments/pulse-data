@@ -33,7 +33,7 @@
 
   // Network: the page scroll picks the region; the globe glides to it.
   const net = $('network'), regs = all('#regs button'), panels = all('.region');
-  const globe = window.PulseGlobe ? window.PulseGlobe($('globe'), calm, theme()) : null;
+  const globe = window.PulseGlobe ? window.PulseGlobe($('globe'), calm, 'dark') : null;
   let region = 0;
   regs.forEach((b, i) => b.addEventListener('click', () => {
     scrollTo({ top: net.offsetTop + (net.offsetHeight - innerHeight) * (i + 0.5) / regs.length, behavior: calm ? 'auto' : 'smooth' });
@@ -43,7 +43,6 @@
     const light = theme() === 'light';
     themeBtn.classList.toggle('is-light', light);
     themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-    if (globe) globe.theme(theme());
   };
   themeBtn.addEventListener('click', () => {
     root.dataset.theme = theme() === 'light' ? 'dark' : 'light';
@@ -51,9 +50,6 @@
     showTheme();
   });
   lightMq.addEventListener('change', showTheme); showTheme();
-
-  // Statement: the highlight wipes in once the line is on screen.
-  seen($('sayHl'), (v) => { if (v) $('sayHl').classList.add('on'); }, '0px 0px -28% 0px');
 
   // Tool cards: when three don't fit side by side, scrolling down moves them across.
   const deck = $('deck'), cards = $('cards'), narrow = matchMedia('(max-width: 1100px)');
@@ -68,6 +64,8 @@
   };
   fitDeck();
 
+  const vis = $('vision'), beats = all('.beat', vis), bays = all('.bay', $('bays'));
+  let beat = 0;
   const nav = $('nav');
   let lastY = scrollY, queued = false;
   const onScroll = () => {
@@ -80,6 +78,18 @@
       const d = deck.getBoundingClientRect();
       cards.style.transform = 'translate3d(' + (-slide * clamp(((vh - pinH) / 2 - d.top) / (d.height - pinH))).toFixed(1) + 'px,0,0)';
     }
+    // Vision: scrolling moves through three beats; lab.js redraws the points for each.
+    const v = vis.getBoundingClientRect();
+    if (v.top < vh && v.bottom > 0) {
+      const b = Math.min(beats.length - 1, Math.floor(clamp(-v.top / (v.height - vh)) * beats.length));
+      if (b !== beat) { beat = b; beats.forEach((e, k) => e.classList.toggle('on', k === b)); vis.dispatchEvent(new CustomEvent('beat', { detail: b })); }
+    }
+    // Access: each shutter rolls up a little after the last.
+    const r = bays[0].parentNode.getBoundingClientRect();
+    if (!calm && r.top < vh && r.bottom > 0) bays.forEach((e, k) => {
+      const top = e.getBoundingClientRect().top, own = narrow.matches ? 0 : k * 0.09, p = clamp((vh * 0.86 - top) / (vh * 0.42) - own);
+      e.style.setProperty('--open', (1 - Math.pow(1 - p, 3)).toFixed(3));
+    });
     const q = net.getBoundingClientRect();
     if (q.top < vh && q.bottom > 0) {
       const i = Math.min(regs.length - 1, Math.floor(clamp(-q.top / (q.height - vh)) * regs.length));
@@ -113,53 +123,33 @@
   seen(fgrid, (v) => { fOn = v; }); light(0);
   if (!calm) setInterval(() => { if (fOn && !fHover && !document.hidden) light((cell + 1) % cells.length); }, 1800);
 
-  // One day: frames sit behind each other in time order; the clock position decides which is in front.
-  const dayF = all('#dayS img'), dayA = all('#dayI article'), dayB = all('#dayT button'), dayT = $('dayT'), dayK = $('dayK');
-  const T0 = Number(dayB[0].dataset.t), T1 = Number(dayB[dayB.length - 1].dataset.t);
-  const spot = dayB.map((b) => (Number(b.dataset.t) - T0) / (T1 - T0));
-  let dayN = 0, dayPos = 0, dayOn = false, dayHeld = false, dayRaf = 0, dayLast = 0;
-  dayB.forEach((b, i) => { b.style.left = spot[i] * 100 + '%'; });
-  const drawDay = () => {
-    dayF.forEach((f, i) => {
-      const d = i - dayPos, back = Math.max(0, d), gone = Math.max(0, -d);
-      f.style.transform = 'translateY(' + (-back * 7.6 + gone * 5).toFixed(2) + '%) scale(' + (1 - back * 0.075 + gone * 0.09).toFixed(4) + ')';
-      f.style.opacity = clamp(gone ? 1 - gone * 1.5 : 4 - back).toFixed(3);
-      f.style.filter = 'brightness(' + (1 - Math.min(back, 3) * 0.24).toFixed(3) + ')';
-      f.style.zIndex = String(dayF.length - i);
-      f.style.visibility = gone > 0.7 || back > 4 ? 'hidden' : 'visible';
-    });
-    const lo = Math.floor(dayPos), hi = Math.min(spot.length - 1, lo + 1);
-    dayK.style.left = (spot[lo] + (spot[hi] - spot[lo]) * (dayPos - lo)) * 100 + '%';
+  // Samples: five straight rows cut from the eight real frames. Tiles from the open set stay bright.
+  const FR = ['mine-drill', 'oil-gas-securing', 'foundry-casting', 'manufacturing-inspection', 'foundry-descaling', 'warehouse-scanning', 'packaging-line', 'packaging-sealing'];
+  const CUT = [[1, 0.5, 0.5, 1.78], [2.1, 0.3, 0.55, 1.1], [1.7, 0.75, 0.5, 1.4], [2.4, 0.5, 0.35, 0.95], [1.35, 0.5, 0.7, 1.6]];
+  const wallR = $('wallR'), wallM = wallR.parentNode, sets = all('#wallF article'), wallB = all('#wallT button'), tiles = [];
+  for (let r = 0; r < 5; r++) {
+    const line = document.createElement('div'); line.className = 'row'; line.style.setProperty('--t', 130 + r * 17 + 's');
+    for (let k = 0; k < 20; k++) {
+      const n = k % 10, f = (n * 3 + r * 5 + (n > 7 ? 2 : 0)) % 8, [z, x, y, ar] = CUT[(n + r * 2) % 5], t = document.createElement('span');
+      t.className = 'tile'; t.style.aspectRatio = String(ar); t.style.backgroundImage = 'url(assets/' + FR[f] + '.webp)';
+      t.style.backgroundSize = 'auto ' + z * 100 + '%'; t.style.backgroundPosition = x * 100 + '% ' + y * 100 + '%';
+      t.addEventListener('click', () => pickSet(f)); tiles.push([t, f]); line.append(t);
+    }
+    wallR.append(line);
+  }
+  let set = 0, setOn = false, setHeld = false;
+  const openSet = (n) => {
+    set = n; sets.forEach((a, i) => a.classList.toggle('on', i === n)); wallB.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    tiles.forEach(([t, f]) => t.classList.toggle('on', f === n));
   };
-  const stepDay = (now) => {
-    const dt = Math.min(0.05, (now - dayLast) / 1000 || 0.016); dayLast = now;
-    dayPos += (dayN - dayPos) * (1 - Math.exp(-dt * 6));
-    if (Math.abs(dayN - dayPos) < 0.002) dayPos = dayN;
-    drawDay(); dayRaf = dayPos === dayN ? 0 : requestAnimationFrame(stepDay);
-  };
-  const goDay = (n) => {
-    dayN = Math.max(0, Math.min(dayF.length - 1, n));
-    dayB.forEach((b, i) => b.setAttribute('aria-pressed', String(i === dayN)));
-    dayA.forEach((a, i) => a.classList.toggle('on', i === dayN));
-    $('dayP').disabled = dayN === 0; $('dayN').disabled = dayN === dayF.length - 1;
-    if (calm) { dayPos = dayN; drawDay(); } else if (!dayRaf) { dayLast = performance.now(); dayRaf = requestAnimationFrame(stepDay); }
-  };
-  const pickDay = (n) => { dayHeld = true; goDay(n); };
-  dayB.forEach((b, i) => b.addEventListener('click', () => pickDay(i)));
-  $('dayP').addEventListener('click', () => pickDay(dayN - 1)); $('dayN').addEventListener('click', () => pickDay(dayN + 1));
-  $('dayS').addEventListener('click', () => pickDay((dayN + 1) % dayF.length));
-  const nearDay = (e) => {
-    const r = dayT.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width);
-    pickDay(spot.reduce((m, s, i) => (Math.abs(s - x) < Math.abs(spot[m] - x) ? i : m), 0));
-  };
-  let dayDrag = false;
-  dayT.addEventListener('pointerdown', (e) => { dayDrag = true; nearDay(e); });
-  addEventListener('pointermove', (e) => { if (dayDrag) nearDay(e); });
-  ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { dayDrag = false; }));
-  all('#dayI a').forEach((a) => a.addEventListener('click', () => { $('f-need').value = 'I’d like the sample: ' + a.dataset.need + '.'; }));
-  seen($('dayS'), (v) => { dayOn = v; }, '-30% 0px');
-  goDay(0); drawDay();
-  if (!calm) setInterval(() => { if (dayOn && !dayHeld && !document.hidden) goDay((dayN + 1) % dayF.length); }, 4200);
+  function pickSet(n) { setHeld = true; openSet(n); }
+  wallB.forEach((b, i) => b.addEventListener('click', () => pickSet(i)));
+  seen(wallM, (v) => { setOn = v; wallM.classList.toggle('play-on', v && !calm); });
+  openSet(0);
+  if (!calm) setInterval(() => { if (setOn && !setHeld && !document.hidden) openSet((set + 1) % sets.length); }, 5000);
+
+  // Links that carry a starting line for the form.
+  all('a[data-need]').forEach((a) => a.addEventListener('click', () => { $('f-need').value = a.dataset.need; }));
 
   // Request form. Set FORM_ENDPOINT to your HTTPS form backend and add its origin to
   // connect-src in index.html and _headers. Until then the form says it is not live.
