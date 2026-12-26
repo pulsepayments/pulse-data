@@ -48,7 +48,13 @@ Frame research as serving clients: study what a client's model can't do, run exp
 
 The three articles in `research.html` were drafted for the founder at their request. They are opinion pieces with no data, results or named authors. The founder still has to approve them; add no claims of findings until there are some.
 
+## The library
+
+Eight real frames are public. The founder says Pulse holds far more, so the page shows sealed tiles for the fields and data types confirmed in this file and says most of it never goes online. Never put a number on it, and never invent dataset names.
+
 ## Fields
+
+Each field is shown as a "What if" question about what its data could make possible. They are ambitions, not claims.
 
 The founder wants a broad horizon, not industrial data alone, and confirmed (December 2026) that Pulse already operates in all of these: mining and metals, manufacturing, oil and gas, infrastructure, healthcare and bio, maritime, logistics, entertainment and media.
 
@@ -64,11 +70,11 @@ Shown on the site as "in development", with example data. Remove that note only 
 
 ## The film (internal tool preview)
 
-A short film inside a tool called Studio shows raw data becoming training data in five chapters: raw, rebuilt in depth, taken apart, explained, ready to learn from. It runs on site video, a medical scan and sound. The drilling frame is real; its depth, signals and labels are illustrated, and the scan and sound are drawn in code. Keep the caption that says so. There is no patient data on the site.
+A short film inside a tool called Studio shows raw data becoming training data in five chapters: raw, rebuilt in depth, taken apart, explained, ready to learn from. It runs on site video, a medical scan and film footage. **The entertainment data is video, not sound.** The drilling frame is real; its depth, signals and labels are illustrated, and the scan and the dancer are drawn in code. Keep the caption that says so. Under the film, "What it could lead to" names a hope for each kind of data. Keep those lines as "could": they are not results. There is no patient data on the site.
 
 ## Lab names
 
-The strip reads "Trusted by researchers at:". The founder confirmed (December 2026) that Pulse works with individual researchers who work at these organisations, not with the organisations themselves. Keep "researchers at"; never shorten it to "trusted by OpenAI" or call them customers. Logos in `assets/logos/` are the official marks in one colour; most of these organisations ask for permission before their logo is used.
+The strip reads "Made for researchers at:" (the founder's wording, December 2026). The founder confirmed (December 2026) that Pulse works with individual researchers who work at these organisations, not with the organisations themselves. Keep "researchers at"; never shorten it to "trusted by OpenAI" or call them customers. Logos in `assets/logos/` are the official marks in one colour; most of these organisations ask for permission before their logo is used.
 
 ## Capabilities and Constraints
 

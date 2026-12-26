@@ -8,21 +8,16 @@
   const seen = (el, fn, margin) => new IntersectionObserver((es) => es.forEach((e) => fn(e.isIntersecting)), { rootMargin: margin || '0px' }).observe(el);
 
   // Hero: two scenes take turns. A scene's labels redraw each time it returns.
-  const hero = $('top'), scenes = all('.scene'), pause = $('pause');
-  let scene = 0, paused = false, heroOn = true, held = 0;
+  const hero = $('top'), scenes = all('.scene');
+  let scene = 0, heroOn = true, held = 0;
   if (!calm) setInterval(() => {
-    if (paused || !heroOn || document.hidden || ++held < 10) return;
+    if (!heroOn || document.hidden || ++held < 10) return;
     held = 0;
     const from = scenes[scene]; scene = (scene + 1) % scenes.length;
     from.classList.add('was'); from.classList.remove('on'); scenes[scene].classList.add('on');
     setTimeout(() => from.classList.remove('was'), 1900);
   }, 1000);
-  seen(hero, (v) => { heroOn = v; hero.classList.toggle('still', paused || !v); });
-  pause.addEventListener('click', () => {
-    paused = !paused; hero.classList.toggle('still', paused);
-    pause.setAttribute('aria-pressed', String(paused)); pause.textContent = paused ? 'Play motion' : 'Pause motion';
-  });
-
+  seen(hero, (v) => { heroOn = v; hero.classList.toggle('still', !v); });
   // Lab names: a second copy makes the loop seamless.
   const row = $('labRow');
   if (!calm) all('li', row).forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); row.append(c); });
@@ -78,7 +73,7 @@
       const d = deck.getBoundingClientRect();
       cards.style.transform = 'translate3d(' + (-slide * clamp(((vh - pinH) / 2 - d.top) / (d.height - pinH))).toFixed(1) + 'px,0,0)';
     }
-    // Vision: scrolling moves through three beats; lab.js redraws the points for each.
+    // Vision: scrolling moves through the beats; lab.js redraws the points for each.
     const v = vis.getBoundingClientRect();
     if (v.top < vh && v.bottom > 0) {
       const b = Math.min(beats.length - 1, Math.floor(clamp(-v.top / (v.height - vh)) * beats.length));
@@ -108,14 +103,6 @@
     seen($('chat'), (v) => { if (!v || begun) return; begun = true; parts.forEach((p, i) => setTimeout(() => p.classList.add('in'), 500 + i * 85)); }, '0px 0px -20% 0px');
   }
 
-  // Access: one photo, four promises. The picture changes to show what each one means.
-  const promB = all('#promL button'), prom = $('prom');
-  let promN = 0, promOn = false, promHeld = false;
-  const setProm = (n) => { promN = n; prom.dataset.step = String(n); promB.forEach((b, i) => b.setAttribute('aria-expanded', String(i === n))); };
-  promB.forEach((b, i) => b.addEventListener('click', () => { promHeld = true; prom.classList.add('held'); setProm(i); }));
-  seen(prom, (v) => { promOn = v; }, '-25% 0px');
-  if (!calm) setInterval(() => { if (promOn && !promHeld && !document.hidden) setProm((promN + 1) % promB.length); }, 5000);
-
   // Samples: a still grid. Opening a tile grows it in place and the others make room.
   const bento = $('bento'), cells = all('li', bento), sets = all('.cell', bento);
   const openCell = (n) => {
@@ -136,12 +123,6 @@
     c.addEventListener('pointerleave', () => { im.style.setProperty('--x', '0%'); im.style.setProperty('--y', '0%'); });
   });
   openCell(0);
-
-  // Bespoke brief: the finished sentence is carried into the request form.
-  const brief = $('brief'), picks = all('select', brief), briefText = () => 'We’re building ' + picks[0].value + '. It struggles with ' + picks[1].value + '. We’d like data from ' + picks[2].value + '.';
-  const fitPick = (s) => { const m = document.createElement('span'); m.className = 'brief__m'; m.textContent = s.value; brief.append(m); s.style.width = Math.ceil(m.getBoundingClientRect().width) + 34 + 'px'; m.remove(); };
-  picks.forEach((s) => s.addEventListener('change', () => fitPick(s))); const fitAll = () => picks.forEach(fitPick); fitAll(); addEventListener('resize', fitAll); if (document.fonts) document.fonts.ready.then(fitAll);
-  $('briefA').addEventListener('click', () => { $('f-need').value = briefText(); });
 
   // Links that carry a starting line for the form.
   all('a[data-need]').forEach((a) => a.addEventListener('click', () => { $('f-need').value = a.dataset.need; }));

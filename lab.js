@@ -81,28 +81,61 @@
     rc.putImageData(ri, 0, 0);
     return { raw, cls, N };
   };
-  // ---------- Sound: a drawn spectrogram ----------
-  let spec = null;
-  const SEG = [['speech', V, 0.05, 0.3, 0.12, 0.74, '“Hold it there.”'], ['speech', V, 0.55, 0.83, 0.12, 0.74, '“Quieter, and once more.”'], ['footsteps', A, 0.33, 0.52, 0.2, 0.95, ''], ['music', T, 0.6, 0.98, 0.76, 0.93, ''], ['generator', R, 0, 1, 0.01, 0.1, '']];
-  const makeSpec = () => {
-    const w = 900, h = 260; spec = document.createElement('canvas'); spec.width = w; spec.height = h;
-    const c = spec.getContext('2d'), im = c.createImageData(w, h);
-    for (let i = 0; i < w; i++) {
-      const x = i / w, sp = x > 0.05 && x < 0.3 ? (x - 0.05) / 0.25 : x > 0.55 && x < 0.83 ? (x - 0.55) / 0.28 : -1;
-      const env = sp < 0 ? 0 : smooth(0.18, 0.5, Math.abs(Math.sin(sp * Math.PI * (x < 0.4 ? 3 : 6)))) * smooth(0, 0.05, sp) * (1 - smooth(0.94, 1, sp)), pitch = 0.052 + Math.sin(x * 46) * 0.006 + Math.sin(x * 17) * 0.005;
-      for (let j = 0; j < h; j++) {
-        const f = 1 - j / h, q = (j * w + i) * 4;
-        let e = fbm(x * 60, f * 26) * 0.2 * (1.1 - f);
-        if (env) { const har = Math.abs(((f / pitch) % 1) - 0.5) * 2; e += env * smooth(0.45, 0.95, har) * (0.35 + 0.75 * Math.exp(-(((f - 0.2 - Math.sin(x * 31) * 0.05) / 0.09) ** 2)) + 0.5 * Math.exp(-(((f - 0.46 + Math.sin(x * 23) * 0.06) / 0.08) ** 2))) * (f < 0.74 ? 1 : 0.15); }
-        if (x > 0.33 && x < 0.52) { const s = ((x - 0.33) / 0.19 * 5) % 1; e += Math.exp(-s * 9) * (0.95 - f * 0.55) * (0.6 + noise(i, j * 0.4) * 0.5); }
-        if (x > 0.6 && x < 0.98) [0.79, 0.84, 0.9].forEach((n, k) => { const on = noise(Math.floor(x * 34) + k * 9, 3) > 0.42 ? 1 : 0.12; e += on * Math.exp(-(((f - n - Math.floor(noise(Math.floor(x * 34), k) * 3) * 0.012) / 0.007) ** 2)) * 0.8; });
-        e += Math.exp(-(((f - 0.045) / 0.02) ** 2)) * (0.6 + noise(i * 0.3, 2) * 0.25) + Math.exp(-(((f - 0.085) / 0.009) ** 2)) * 0.35;
-        const v = Math.min(1, e);
-        im.data[q] = 10 + v * 240; im.data[q + 1] = 7 + v * v * 235; im.data[q + 2] = 16 + Math.sin(v * 2.1) * 130 + v * v * 90; im.data[q + 3] = 255;
-      }
-    }
-    c.putImageData(im, 0, 0);
+  // ---------- Film set: a drawn dancer, leaping across a stage in seven poses ----------
+  // Angles are degrees from straight down, forward positive: lean, front arm (2), back arm (2), front leg (2), back leg (2), lift.
+  const POSE = [[8, 45, 80, -35, -10, 35, 6, -25, -62, 0], [14, 30, 60, -50, -30, 32, -24, -22, -78, 0], [6, 105, 112, -78, -88, 72, 44, -26, -32, 48], [-4, 128, 138, -102, -108, 86, 88, -82, -90, 104], [2, 112, 118, -100, -112, 60, 48, -78, -100, 58], [15, 82, 70, -74, -62, 26, -22, -58, -112, 0], [-3, 120, 158, -118, -152, 10, -2, -16, -24, 0]];
+  const SW = 1200, SH = 675, FLOOR = 560;
+  const poseAt = (q) => { const i = Math.min(5, Math.floor(q)), k = smooth(0, 1, q - i); return POSE[i].map((v, n) => v + (POSE[i + 1][n] - v) * k); };
+  const bones = (q) => {
+    const a = poseAt(q), go = (p, deg, len) => [p[0] + Math.sin(deg * Math.PI / 180) * len, p[1] + Math.cos(deg * Math.PI / 180) * len];
+    const at = (h) => { const sh = go(h, 180 - a[0], 92), k1 = go(h, a[5], 76), f1 = go(k1, a[6], 80), k2 = go(h, a[7], 76), f2 = go(k2, a[8], 80), e1 = go(sh, a[1], 52), h1 = go(e1, a[2], 52), e2 = go(sh, a[3], 52), h2 = go(e2, a[4], 52); return { h, sh, k1, f1, k2, f2, e1, h1, e2, h2, t1: go(f1, a[6] + 38, 22), t2: go(f2, a[8] - 12, 22), hd: go(sh, 180 - a[0] * 1.4, 34) }; };
+    const b = at([0, 0]); return at([130 + q / 6 * 930, FLOOR - 8 - a[9] - Math.max(b.f1[1], b.f2[1], b.t1[1], b.t2[1])]);
   };
+  const limb = (c, a, b, r1, r2) => { const g = Math.atan2(b[1] - a[1], b[0] - a[0]); c.beginPath(); c.arc(a[0], a[1], r1, g + Math.PI / 2, g - Math.PI / 2); c.arc(b[0], b[1], r2, g - Math.PI / 2, g + Math.PI / 2); c.closePath(); c.fill(); };
+  const dancer = (c, b, flat) => {
+    const body = (d, k) => {
+      const m = (p) => [p[0] + d, p[1] - d * 1.1], L = (x, y, r, s) => limb(c, m(b[x]), m(b[y]), r * k, s * k);
+      L('h', 'k2', 16, 9); L('k2', 'f2', 9.5, 4.5); L('f2', 't2', 5, 1.5); L('sh', 'e2', 7, 5); L('e2', 'h2', 5, 2);
+      L('h', 'sh', 14, 17); L('sh', 'hd', 6, 6); c.beginPath(); c.ellipse(...m(b.hd), 12.5 * k, 15.5 * k, 0, 0, 7); c.fill(); c.beginPath(); c.arc(m(b.hd)[0] - 13, m(b.hd)[1] - 9, 7 * k, 0, 7); c.fill();
+      L('h', 'k1', 16, 9); L('k1', 'f1', 9.5, 4.5); L('f1', 't1', 5, 1.5); L('sh', 'e1', 7, 5); L('e1', 'h1', 5, 2);
+    };
+    if (flat) { c.fillStyle = flat; body(0, 1.08); return; }
+    c.fillStyle = '#ffb59a'; body(1.5, 0.98); c.fillStyle = '#120a26'; body(0, 0.96);
+  };
+  const silk = (c, to, col) => {
+    const top = [], low = []; for (let q = Math.max(0, to - 3.4); q <= to; q += 0.06) { const b = bones(q), k = to - q, w = 5 + Math.min(1, k * 0.8) * 30; top.push([b.h2[0], b.h2[1] + k * 9 + Math.sin(q * 5) * 12]); low.push([b.h2[0] + 5, b.h2[1] + k * 9 + w + Math.sin(q * 5 + 1.1) * 15]); }
+    c.beginPath(); top.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); low.reverse().forEach((p) => c.lineTo(...p)); c.closePath(); c.fillStyle = col; c.fill();
+  };
+  // Drawn solid on its own sheet first, so a faint figure doesn't show its joints.
+  let sheet = null;
+  const figure = (c, b) => { sheet = sheet || board(); const o = sheet.getContext('2d'); o.clearRect(0, 0, SW, SH); dancer(o, b); c.drawImage(sheet, 0, 0); };
+  const BEAMS = [[250, 210, 330], [610, 470, 760], [980, 850, 1120]];
+  const shaft = (c, [x, a, b], col) => { c.beginPath(); c.moveTo(x - 9, -10); c.lineTo(x + 9, -10); c.lineTo(b, FLOOR + 40); c.lineTo(a, FLOOR + 40); c.closePath(); c.fillStyle = col; c.fill(); };
+  const scene = (c, to) => {
+    // Backlit: a glowing backdrop, haze from above and a wet black floor.
+    let g = c.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#160d3a'); g.addColorStop(0.45, '#4a2aa8'); g.addColorStop(0.8, '#b062b4'); g.addColorStop(1, '#ffb183'); c.fillStyle = g; c.fillRect(0, 0, SW, FLOOR);
+    g = c.createRadialGradient(610, FLOOR - 90, 20, 610, FLOOR - 90, 520); g.addColorStop(0, '#ffe3bdd0'); g.addColorStop(0.35, '#ff9f8a70'); g.addColorStop(1, '#ff9f8a00'); c.fillStyle = g; c.fillRect(0, 0, SW, FLOOR);
+    g = c.createLinearGradient(0, FLOOR, 0, SH); g.addColorStop(0, '#7a3f78'); g.addColorStop(0.25, '#2c1648'); g.addColorStop(1, '#07050c'); c.fillStyle = g; c.fillRect(0, FLOOR, SW, SH);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.filter = 'blur(12px)';
+    BEAMS.forEach((s) => { g = c.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#d8c8ff80'); g.addColorStop(1, '#d8c8ff00'); shaft(c, s, g); }); c.restore();
+    g = c.createLinearGradient(0, 0, SW, 0); g.addColorStop(0, '#00000099'); g.addColorStop(0.22, '#00000000'); g.addColorStop(0.8, '#00000000'); g.addColorStop(1, '#00000099'); c.fillStyle = g; c.fillRect(0, 0, SW, SH);
+    // Earlier poses stay as faint after-images, like a long exposure; the top of the leap stays clear.
+    const past = []; for (let i = 0; i < to - 0.3; i++) past.push(i); const now = to >= 5.99 ? 3 : to, show = (q) => (q === now ? 1 : q === 3 ? 0.55 : 0.26);
+    const all7 = to >= 5.99 ? [0, 1, 2, 4, 5, 6, 3] : [...past, to];
+    c.save(); c.beginPath(); c.rect(0, FLOOR, SW, SH); c.clip(); c.translate(0, FLOOR * 2 - 2); c.scale(1, -1); all7.forEach((q) => { c.globalAlpha = show(q) * 0.5; figure(c, bones(q)); }); c.restore();
+    g = c.createLinearGradient(0, 0, SW, 0); g.addColorStop(0, '#5a1f8f'); g.addColorStop(0.5, '#e0366f'); g.addColorStop(1, '#ff7a4d'); c.globalAlpha = 0.86; silk(c, to, g);
+    all7.forEach((q) => { c.globalAlpha = show(q); figure(c, bones(q)); }); c.globalAlpha = 1;
+  };
+  const board = () => { const o = document.createElement('canvas'); o.width = SW; o.height = SH; return o; };
+  let still = null, moving = null, ids = null;
+  const stagePic = () => {
+    if (!still) {
+      still = board(); scene(still.getContext('2d'), 6); moving = board();
+      const o = board(), c = o.getContext('2d', { willReadFrequently: true }); BEAMS.forEach((s) => shaft(c, s, '#0000ff')); silk(c, 6, '#00ff00'); for (const i of [0, 2, 3, 4, 6]) dancer(c, bones(i), '#ff0000'); ids = c.getImageData(0, 0, SW, SH).data;
+    }
+    return still;
+  };
+
   // ---------- The film: raw data becomes something a model can learn from ----------
   // The picture is sampled into points; one clock (f, 0 to 5) moves them through five chapters.
   const PARTS = [[DRILL, 1], [HANDS[0], 2], [HANDS[1], 3]];
@@ -112,21 +145,22 @@
       depth: (u, v, n, b) => (n === 1 ? 0.34 : n ? 0.42 : 0.3 * (1 - u) * (1 - v * 0.4) + b * 0.1 - 0.12), cols: [null, A, V, V],
       push: [[0, 0], [0, -0.05], [-0.13, 0.03], [0.13, 0.03]], tags: [['drill', 1, 0.55, 0.36], ['left hand', 2, 0.33, 0.8], ['right hand', 3, 0.79, 0.52]],
       lanes: [['Grip', V], ['Vibration', A], ['Sound', T]], steps: ['Set the bit', 'Lean in', 'Hold steady', 'Ease off'],
-      say: ['A dark tunnel, a helmet camera and someone who knows the job.', 'We rebuild the scene in depth, so a model learns space and not just pictures.', 'Then we take it apart. Hands, tool and rock, each followed on its own.', 'We add what the camera can’t see: how hard, how long, and why it was done that way.', 'What’s left is a set of small, clear lessons a model can learn from.'] },
+      lead: 'Robots that take on the most dangerous jobs on Earth, so people don’t have to.', say: ['A helmet camera, deep underground.', 'Rebuilt in depth, so a model learns space.', 'Hands, tool and rock, each on its own.', 'Plus what a camera can’t see: grip, vibration, intent.', 'Small, clear lessons a model can learn from.'] },
     { file: 'Brain scan, simulated', aspect: 1, img: () => (scans.length ? scans : (scans.push(makeScan(0)), scans))[0].raw,
       part: (u, v) => { const s = scans[0]; return s.cls[Math.floor(v * s.N) * s.N + Math.floor(u * s.N)]; },
       depth: (u, v, n, b) => b * 0.3 + (n === 1 ? 0.2 : 0) - 0.1, cols: [null, A, T, V],
       push: [[0, 0], [0.2, -0.08], [0, 0], [0, 0]], tags: [['finding', 1, 0.68, 0.36], ['fluid', 2, 0.42, 0.5], ['grey matter', 3, 0.16, 0.24]],
       lanes: [['Grey matter', V], ['Fluid', T], ['Finding', A]], steps: ['Find the edges', 'Separate tissue', 'Flag the unusual', 'Ask a clinician'],
-      say: ['A scan holds far more than a quick look can take in.', 'We give it depth, so its shape matters as much as its shade.', 'Tissue, fluid and anything unusual come apart cleanly.', 'Clinical judgement goes in too: what stands out, and what needs a second look.', 'The result teaches a model to notice what matters, with no patient named.'] },
-    { file: 'Film set, simulated', aspect: 900 / 260, img: () => { if (!spec) makeSpec(); return spec; },
-      part: (u, v) => { for (let i = 0; i < SEG.length; i++) { const g = SEG[i]; if (u > g[2] && u < g[3] && 1 - v > g[4] && 1 - v < g[5]) return { speech: 1, footsteps: 2, music: 3, generator: 4 }[g[0]]; } return 0; },
-      depth: (u, v, n, b) => b * 0.42 - 0.1, cols: [null, V, A, T, R], tilt: 0.75,
-      push: [[0, 0], [0, 0], [0, 0.12], [0, -0.16], [0, 0.1]], tags: [['voice', 1, 0.12, 0.3], ['footsteps', 2, 0.42, 0.1], ['music', 3, 0.85, 0.02], ['generator', 4, 0.55, 1.05]],
-      lanes: [['Voice', V], ['Footsteps', A], ['Music', T]], steps: ['Listen', 'Split the sources', 'Write the words', 'Match the picture'],
-      say: ['One microphone, and everything on set talking over everything else.', 'We lay the sound out like a landscape, so every layer has a place.', 'Voices, footsteps, music and a humming generator come apart.', 'Each sound is tied to who made it, when, and what was happening.', 'Now a model can learn to listen the way a crew does.'] },
+      lead: 'Models that help a doctor catch the thing that’s easy to miss, while there’s still time.', say: ['One scan, and more in it than a glance can hold.', 'Rebuilt in depth, so shape matters too.', 'Tissue, fluid and anything unusual come apart.', 'Plus the judgement: what stands out, and why.', 'Now a model can learn what to look for.'] },
+    { file: 'Film set, simulated', aspect: SW / SH, cover: true, img: stagePic,
+      live: (n) => { scene(moving.getContext('2d'), Math.min(6, n * 6.6)); return moving; },
+      part: (u, v) => { const q = (Math.floor(v * SH) * SW + Math.floor(u * SW)) * 4; return ids[q + 3] < 90 ? 0 : ids[q] > 120 ? 1 : ids[q + 1] > 120 ? 2 : 3; },
+      depth: (u, v, n, b) => (n === 1 ? 0.34 : n === 2 ? 0.16 + Math.sin(u * 16) * 0.07 : v > 0.83 ? (v - 0.83) * 2.2 - 0.1 : n === 3 ? -0.06 : -0.2), cols: [null, V, A, '#4b6f8f'],
+      push: [[0, 0], [0, 0], [0, -0.13], [0, 0]], tags: [['dancer', 1, 0.5, 0.36], ['silk', 2, 0.34, 0.3], ['light', 3, 0.82, 0.12]],
+      lanes: [['Balance', V], ['Cloth', A], ['Footfall', T]], steps: ['Run', 'Take off', 'Hang', 'Land'], lead: 'Video models that move like life. And the same feel for movement could notice an illness in the way someone walks, long before they do.',
+      say: ['One leap, caught on camera.', 'Rebuilt in depth, to be seen from anywhere.', 'Dancer, silk and light, each on its own.', 'Where the weight goes, and what the cloth does next.', 'Now a model can learn how bodies really move.'] },
   ];
-  const cv = $('benchC'), chap = all('#filmC button'), srcB = all('#filmT button'), sub = $('filmS'), playB = $('filmP'), CH = 5.6;
+  const cv = $('benchC'), chap = all('#filmC button'), srcB = all('#filmT button'), sub = $('filmS'), playB = $('filmP'), DUR = [2.3, 2.5, 2.7, 3.1, 3];
   let kind = 0, f = 0, playing = !calm, cloud = null, mx = 0, my = 0, yaw = 0, pitch = 0, was = 0, shown = -1;
   const mix = (a, b, k) => a + (b - a) * k;
   const makeCloud = (k, few) => {
@@ -143,17 +177,17 @@
   const wave = (n, x) => (n === 0 ? smooth(0.12, 0.3, x) * (1 - smooth(0.78, 0.92, x)) * (0.75 + noise(x * 14, 3) * 0.25) : n === 1 ? smooth(0.28, 0.36, x) * (1 - smooth(0.74, 0.8, x)) * Math.abs(Math.sin(x * 260)) * (0.5 + noise(x * 40, 8) * 0.5) : noise(x * 34, 20 + n) * (0.35 + smooth(0.28, 0.4, x) * 0.6));
   const film = stage(cv, (c, W, H, t) => {
     const k = KINDS[kind], few = W < 700, dt = Math.min(0.05, t - was); was = t;
-    if (playing) f = (f + dt / CH) % 5;
+    if (playing) f = (f + dt / DUR[Math.floor(f)]) % 5;
     if (!cloud || cloud.few !== few) cloud = makeCloud(k, few);
     c.globalAlpha = 1; c.fillStyle = '#07050c'; c.fillRect(0, 0, W, H); if (!cloud) return;
-    const ch = Math.floor(f); if (ch !== shown) { shown = ch; chap.forEach((b, i) => b.setAttribute('aria-pressed', String(i === ch))); sub.classList.remove('in'); setTimeout(() => { sub.textContent = KINDS[kind].say[shown]; sub.classList.add('in'); }, calm ? 0 : 220); }
+    const ch = Math.floor(f); if (ch !== shown) { shown = ch; chap.forEach((b, i) => b.setAttribute('aria-pressed', String(i === ch))); sub.classList.remove('in'); setTimeout(() => { sub.textContent = KINDS[kind].say[shown]; sub.classList.add('in'); }, calm ? 0 : 110); }
     chap.forEach((b, i) => b.style.setProperty('--p', (i < ch ? 1 : i > ch ? 0 : f - ch).toFixed(3)));
     const a = k.aspect, ease = 1 - Math.exp(-dt * 4); yaw += (mx - yaw) * ease; pitch += (my - pitch) * ease;
     const e = smooth(1, 1.5, f) * (1 - smooth(3.95, 4.25, f)), lab = smooth(2, 2.6, f) * 1.05, sep = smooth(2.35, 2.95, f) * (1 - smooth(3.95, 4.25, f)), quiet = smooth(2.2, 2.8, f) * (1 - smooth(3.95, 4.4, f)), notes = smooth(2.95, 3.25, f) * (1 - smooth(3.9, 4.05, f)), cut = smooth(4.42, 4.75, f), end = smooth(4.93, 5, f), begin = smooth(0, 0.06, f);
     const full = k.cover ? Math.max(W / a, H) : Math.min(H * 0.86, W * 0.9 / a), fit = Math.min(W * 0.86 / a, H * 0.72), s = mix(full * (1 + f * 0.04), fit, smooth(0.95, 1.5, f)) * mix(1, 0.66, notes), cx = W / 2, cy = H * mix(0.5, 0.45, smooth(1, 1.5, f)) - H * 0.13 * notes;
     // The untouched picture
     const pic = (1 - smooth(1.02, 1.3, f)) * begin;
-    if (pic > 0) { const j = k.cover && !calm ? 1.2 : 0; c.globalAlpha = pic; c.drawImage(cloud.img, cx - a * s / 2 + Math.sin(t * 31) * j, cy - s / 2 + Math.cos(t * 27) * j, a * s, s); }
+    if (pic > 0) { const j = k.cover && !calm ? 1.2 : 0; c.globalAlpha = pic; c.drawImage(k.live && !calm && f < 0.92 ? k.live(f / 0.9) : cloud.img, cx - a * s / 2 + Math.sin(t * 31) * j, cy - s / 2 + Math.cos(t * 27) * j, a * s, s); }
     const ya = e * (Math.sin(t * 0.45) * 0.34 + yaw * 0.5), pa = e * ((k.tilt || 0.1) * (1 - lab * 0.35) + pitch * 0.25), sy = Math.sin(ya), cyw = Math.cos(ya), sp = Math.sin(pa), cp = Math.cos(pa);
     const PC = few ? 8 : 12, PR = Math.max(2, Math.round(PC / a)), gap = 0.028 * a;
     const place = (u, v, z, n) => {
@@ -201,7 +235,7 @@
   const setPlay = (v) => { playing = v && !calm; playB.setAttribute('aria-label', playing ? 'Pause the film' : 'Play the film'); playB.classList.toggle('is-on', playing); };
   const jump = (n) => { f = n + (calm ? 0.8 : 0.001); if (calm && n === 0) f = 0.5; film.paint(); };
   chap.forEach((b, i) => b.addEventListener('click', () => jump(i)));
-  srcB.forEach((b, i) => b.addEventListener('click', () => { kind = i; cloud = null; shown = -1; srcB.forEach((o, n) => o.setAttribute('aria-pressed', String(n === i))); $('filmN').textContent = KINDS[i].file; jump(0); }));
+  srcB.forEach((b, i) => b.addEventListener('click', () => { kind = i; cloud = null; shown = -1; srcB.forEach((o, n) => o.setAttribute('aria-pressed', String(n === i))); $('filmN').textContent = KINDS[i].file; $('filmU').textContent = KINDS[i].lead; jump(0); }));
   playB.addEventListener('click', () => setPlay(!playing)); setPlay(true); if (calm) { playB.hidden = true; f = 0.5; }
   cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; });
   cv.addEventListener('pointerleave', () => { mx = my = 0; });
@@ -273,10 +307,10 @@
     };
   };
   const fb = all('#fieldL button'), fig = points('fieldC', FN, all('#fieldS svg').map(outline), (c, W, H) => { c.clearRect(0, 0, W, H); return { x: W / 2, y: H / 2, s: Math.min(W, H) * 0.42 }; });
-  let fNow = 0, fHeld = false;
-  const setField = (n) => { if (n === fNow) return; fNow = n; fig.set(n); fb.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n))); $('fieldP').textContent = fb[n].dataset.say; };
-  fb.forEach((b, i) => { b.addEventListener('click', () => { fHeld = true; setField(i); }); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { fHeld = true; setField(i); } }); });
-  if (!calm) setInterval(() => { if (fig.visible() && !fHeld && !document.hidden) setField((fNow + 1) % fb.length); }, 3200);
+  const qs = all('#fieldQ > div'); let fNow = 0, fHeld = false;
+  const setField = (n) => { if (n === fNow) return; fNow = n; fig.set(n); fb.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n))); qs.forEach((q, i) => q.classList.toggle('on', i === n)); };
+  fb.forEach((b, i) => { b.addEventListener('click', () => { fHeld = true; setField(i); }); });
+  if (!calm) setInterval(() => { if (fig.visible() && !fHeld && !document.hidden) setField((fNow + 1) % fb.length); }, 4200);
 
   // Research: a gap in the data, an experiment, a hand, the gap filled.
   const RN = 1764, G = 42, cell = (i) => [((i % G) - 20.5) * 0.041, (Math.floor(i / G) - 20.5) * 0.041], hole = (x, y) => Math.hypot(x - 0.2, y + 0.12) + Math.sin(Math.atan2(y + 0.12, x - 0.2) * 3) * 0.05;

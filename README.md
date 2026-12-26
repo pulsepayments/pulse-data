@@ -21,6 +21,7 @@ You can also double-click `index.html`, but some browsers block the stylesheet a
 | `sellers.html` | Landing page for data sellers, with the earnings estimator |
 | `site.css`, `site.js` | Styles and behaviour for the main landing page |
 | `lab.js` | The vision, film, research and field figures, drawn on canvas |
+| `tunnel.js` | The tunnel in the access section, drawn with WebGL |
 | `research.html` | Three articles, linked from the landing page |
 | `theme.js` | Applies the visitor's saved dark or light choice before the page paints |
 | `assets/logos/` | Logos for the research strip, in one colour |

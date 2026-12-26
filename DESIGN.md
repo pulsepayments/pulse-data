@@ -79,13 +79,13 @@ The founder's brand banner sets the world: a worker at dusk, a serif headline, a
 
 ## Motion
 
-- Hero: two scenes crossfade every 10 seconds with a slow push in; labels draw themselves. A pause button is always available.
+- Hero: two scenes crossfade every 10 seconds with a slow push in; labels draw themselves. The founder removed the pause button; devices set to reduce motion get still scenes.
 - Lab names scroll on their own and stop on hover.
 - Vision: pinned; scrolling moves through three beats while one set of points becomes lines of text, a hand, then a sunrise.
-- Access: one photo pans, outlines, blurs and dims as each promise opens; it steps by itself until someone picks one.
-- The film: a five-chapter loop with a pause button and chapter buttons. Moving the pointer tilts the scene.
+- Access: scrolling walks down a rock tunnel (WebGL, `tunnel.js`), past one ring of light per promise, and out into a real frame. Reduced motion jumps between stops; without WebGL the frame shows full size.
+- The film: a five-chapter loop of about 14 seconds with a pause button and chapter buttons. Moving the pointer tilts the scene.
 - Samples: a still grid. An opened tile grows in place and the others slide to make room. Nothing drifts.
-- Fields: points redraw the outline of the chosen field.
+- Fields: one big question at a time; points redraw the outline of its field. It moves on every 4 seconds until someone picks.
 - Research figure: one set of points shows a gap, an experiment, a hand, then the gap filled.
 - Field silhouettes draw once, then light up one at a time.
 - Tool cards: below 1100px, scrolling down moves the pinned row sideways.
