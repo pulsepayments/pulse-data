@@ -25,7 +25,7 @@ Pulse Data collects and labels physical-world data from hard-to-reach sites for 
 
 ## Positioning
 
-The site's story, in the founder's words (December 2026): Pulse has **exclusive access to datasets from the hardest-to-reach sites and companies in the world**. Pulse carries out its own research to build **bespoke solutions for institutional clients**. The page opens with a vision: the internet taught AI to talk, real work will teach it to move, and Pulse is recording it.
+The site's story, in the founder's words (December 2026): Pulse has **exclusive access to datasets from the hardest-to-reach sites and companies in the world**. Pulse carries out its own research to build **bespoke solutions for institutional clients**. The page opens with a vision: humanity's hardest problems are waiting on data; the most valuable data is trapped in places that don't know what it's worth; Pulse builds the bridge between them and the models that could solve those problems. Never write "built for one client": Pulse does its own research into what models need next, and offers bespoke projects on top.
 
 Access through a network of family offices that own operating companies in remote, industrial locations, all of which already serve large clients. Because Pulse Data is that close to the sites and their owners, it can install whatever capture devices a buyer needs on site, while keeping collection ethical and the resulting data clean and ready to train on.
 
@@ -52,19 +52,19 @@ The three articles in `research.html` were drafted for the founder at their requ
 
 The founder wants a broad horizon, not industrial data alone, and confirmed (December 2026) that Pulse already operates in all of these: mining and metals, manufacturing, oil and gas, infrastructure, healthcare and bio, maritime, logistics, entertainment and media.
 
-Agriculture was dropped because its only sites were in Russia; infrastructure comes from the deck's network list. The task examples under each field on the site (for example "Mooring, lashing, deck work") are illustrative wording and still need the founder's check.
+Agriculture was dropped because its only sites were in Russia; infrastructure comes from the deck's network list. The task examples under each field on the site (for example "Wet decks, moving loads") are illustrative wording and still need the founder's check.
 
 ## Planned tools (not built yet)
 
 Shown on the site as "in development", with example data. Remove that note only when each one ships.
 
-- **Plain-language briefs:** describe where a model fails, get a capture plan.
-- **Blind-spot maps:** see which tasks and conditions a training set is missing.
-- **One-clock sync:** video, motion, force and audio on one timeline.
+- **Site scout:** describe a moment a model should have seen, and it searches the network for the place where it happens.
+- **Breaking point:** run a model against conditions it has never met and see where it fails.
+- **Second take:** turn a real shift into a scene a model can practise in, with light, tool or load changed.
 
-## Labelling tool preview
+## The film (internal tool preview)
 
-Four kinds of data (site video, medical scan, 3D space, sound). Pointing at an item shows what it is, what it's doing and what it's good for. All facts shown are examples. The drilling frame is real; the scan, the yard and the sound are drawn in code. Keep the caption that says so. There is no patient data on the site.
+A short film inside a tool called Studio shows raw data becoming training data in five chapters: raw, rebuilt in depth, taken apart, explained, ready to learn from. It runs on site video, a medical scan and sound. The drilling frame is real; its depth, signals and labels are illustrated, and the scan and sound are drawn in code. Keep the caption that says so. There is no patient data on the site.
 
 ## Lab names
 

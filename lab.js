@@ -1,4 +1,4 @@
-// Two drawn figures: the labelling preview (#bench) and the research figure (#resC).
+// Drawn figures: the vision, the film, the research figure and the field outlines.
 // Everything except the drilling frame is simulated here, and the page says so.
 (() => {
   'use strict';
@@ -33,9 +33,6 @@
     new IntersectionObserver((es) => { on = es[0].isIntersecting && !calm; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(cv);
     return { paint, visible: () => on };
   };
-  // What can be pointed at right now, refilled on every draw.
-  const hits = [], area = (name, x, y, w, h) => hits.push({ name, size: w * h, at: (a, b) => a >= x && a <= x + w && b >= y && b <= y + h });
-  const probe = document.createElement('canvas').getContext('2d');
   const tag = (c, x, y, text, color) => {
     c.font = '500 14px "Geist Mono", ui-monospace, monospace';
     const w = c.measureText(text).width + 16; x = Math.max(8, Math.min(x, c.canvas.clientWidth - w - 8)); y = Math.max(32, y);
@@ -43,33 +40,11 @@
     c.fillStyle = '#0a0810'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(text, x + 8, y - 11.5);
   };
 
-  // ---------- Video ----------
+  // ---------- The drilling frame, and where its parts are ----------
   const photo = new Image(); photo.src = 'assets/mine-drill.webp';
   const HANDS = [new Path2D('M570 505 735 485 740 610 690 640 650 690 530 645 540 560Z'), new Path2D('M1130 465 1230 470 1310 510 1350 590 1410 640 1290 700 1250 640 1160 610 1130 540Z')];
-  const BONES = new Path2D('M590 660 610 590 640 540 700 500M610 590 680 560 725 545M610 590 690 590 730 590M1340 660 1270 570 1210 500 1150 478M1270 570 1200 560 1150 545M1270 570 1210 600 1165 590');
   const DRILL = new Path2D('M612 286 760 380 905 345 920 425 1035 482 1088 550 1080 650 975 662 870 580 800 590 765 470 735 405 606 300Z');
-  const SHAPE = { rock_drill: [DRILL, A, 930, 340], right_hand: [HANDS[1], V, 1300, 500], left_hand: [HANDS[0], V, 530, 745] }, TOUCH = [[612, 292], [735, 545], [1140, 508]];
-  const video = (c, W, H, t, on) => {
-    if (!photo.complete || !photo.naturalWidth) return;
-    const s = Math.max(W / 1672, H / 941), fx = W < 700 ? 0.56 : 0.5, ox = W / 2 - 1672 * s * fx, oy = (H - 941 * s) * 0.5, sx = Math.sin(t * 31) * 1.2, sy = Math.cos(t * 27) * 1.2;
-    hits.length = 0;
-    c.save(); c.translate(ox, oy); c.scale(s, s); c.translate(sx, sy); c.drawImage(photo, -4, -4, 1680, 949);
-    if (on) {
-      c.fillStyle = 'rgba(7,5,12,.3)'; c.fillRect(-20, -20, 1720, 990); c.lineJoin = 'round'; c.lineCap = 'round';
-      Object.entries(SHAPE).forEach(([n, [p, k]]) => {
-        hits.push({ name: n, size: n === 'rock_drill' ? 9e4 : 5e4, at: (x, y) => probe.isPointInPath(p, (x - ox) / s, (y - oy) / s) });
-        c.fillStyle = k + (n === on ? '8c' : '1f'); c.fill(p); c.strokeStyle = k; c.lineWidth = n === on ? 5 : 2.5; c.stroke(p);
-      });
-      if (on.endsWith('hand')) { c.save(); c.clip(SHAPE[on][0]); c.strokeStyle = I; c.lineWidth = 3; c.stroke(BONES); c.restore(); }
-      TOUCH.forEach(([x, y], i) => {
-        const p = (t * 0.7 + i * 0.33) % 1; hits.push({ name: 'contact', size: 1e3, at: (a, b) => Math.hypot((a - ox) / s - x, (b - oy) / s - y) < 34 });
-        c.beginPath(); c.arc(x, y, on === 'contact' ? 15 : 9, 0, 7); c.fillStyle = '#fff'; c.fill();
-        if (on === 'contact') { c.beginPath(); c.arc(x, y, 18 + p * 40, 0, 7); c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,' + (1 - p).toFixed(2) + ')'; c.stroke(); }
-      });
-    }
-    c.restore();
-    if (on) { const [, k, x, y] = SHAPE[on] || [0, '#ffffff', 640, 262]; tag(c, ox + x * s, oy + y * s, on, k); }
-  };
+  const probe = document.createElement('canvas').getContext('2d');
 
   // ---------- Medical scan: a made-up brain, built from distance fields and noise ----------
   const scans = [];
@@ -104,82 +79,8 @@
       cls[j * N + i] = r < 1 ? (m === ca ? 1 : m === ct ? 2 : m === cv ? 3 : 0) : 0;
     }
     rc.putImageData(ri, 0, 0);
-    const tint = [[0, ca, 'finding'], [1, ct, 'fluid'], [2, cv, 'grey_matter']].reduce((all, [n, col, name]) => {
-      const p = document.createElement('canvas'); p.width = p.height = N; const x = p.getContext('2d'), im = x.createImageData(N, N);
-      for (let q = 0; q < N * N; q++) if (cls[q] === n + 1) { im.data[q * 4] = col[0]; im.data[q * 4 + 1] = col[1]; im.data[q * 4 + 2] = col[2]; im.data[q * 4 + 3] = 255; }
-      x.putImageData(im, 0, 0); all[name] = p; return all;
-    }, {});
-    return { raw, tint, cls, N };
+    return { raw, cls, N };
   };
-  const scan = (c, W, H, t, on) => {
-    if (!scans.length) scans.push(makeScan(0), makeScan(1));
-    c.fillStyle = '#07050c'; c.fillRect(0, 0, W, H); hits.length = 0;
-    const two = W > 600, S = Math.min(H * 0.9, W * (two ? 0.47 : 0.92)), y = (H - S) / 2;
-    (two ? [W * 0.27, W * 0.73] : [W / 2]).forEach((x, i) => {
-      const s = scans[i]; c.drawImage(s.raw, x - S / 2, y, S, S); if (!on) return;
-      Object.entries(s.tint).forEach(([n, p]) => { c.globalAlpha = n === on ? 0.72 : 0.13; c.drawImage(p, x - S / 2, y, S, S); }); c.globalAlpha = 1;
-      const look = (a, b) => { const u = Math.floor((a - x + S / 2) / S * s.N), v = Math.floor((b - y) / S * s.N); return u >= 0 && v >= 0 && u < s.N && v < s.N ? s.cls[v * s.N + u] : 0; };
-      ['finding', 'fluid', 'grey_matter'].forEach((n, q) => hits.push({ name: n, size: q + 1, at: (a, b) => look(a, b) === q + 1 }));
-      const k = 1 - i * 0.12, at = (u, v) => [x + u * k * S / 2, y + S / 2 + v * k * S / 2];
-      if (on === 'finding') {
-        const [lx, ly] = at(0.36, -0.25), rr = (0.17 - i * 0.02) * k * S / 2;
-        c.beginPath(); c.arc(lx, ly, rr + Math.sin(t * 2) * 2, 0, 7); c.strokeStyle = A; c.lineWidth = 2; c.stroke(); tag(c, lx + rr * 0.7, ly - rr, on, A);
-      } else if (i === 0) { const [lx, ly] = on === 'fluid' ? at(0.12, -0.3) : at(-0.1, -0.86); tag(c, lx, ly, on, on === 'fluid' ? T : V); }
-    });
-  };
-
-  // ---------- 3D space: a container yard as a point cloud ----------
-  const B = [], P = [];
-  const box = (k, name, x, z, y, w, d, h, n, show = true) => {
-    B.push({ k, name, x, z, y, w, d, h, show });
-    const top = w * d, f = w * h, s = d * h, sum = top + 2 * f + 2 * s;
-    for (let i = 0; i < n; i++) {
-      let u = rnd() * sum; const a = rnd() - 0.5, b = rnd(), e = rnd() - 0.5;
-      let p;
-      if ((u -= top) < 0) p = [x + a * w, y + h, z + e * d];
-      else if ((u -= 2 * f) < 0) p = [x + a * w, y + b * h, z + (e < 0 ? -d : d) / 2];
-      else p = [x + (e < 0 ? -w : w) / 2, y + b * h, z + a * d];
-      P.push([p[0] + (rnd() - 0.5) * 0.04, p[1], p[2] + (rnd() - 0.5) * 0.04, k]);
-    }
-  };
-  const makeYard = () => {
-    for (let i = 0; i < 3400; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 11; P.push([Math.cos(a) * r, (rnd() - 0.5) * 0.05, Math.sin(a) * r, '']); }
-    [[-5, -2.6, 3], [-5, 0.2, 2], [-5, 3, 1], [4.6, -3.4, 1], [4.6, -0.6, 2]].forEach(([x, z, n]) => { for (let l = 0; l < n; l++) box(V, 'container', x, z, l * 1.35, 4.6, 1.7, 1.25, 620); });
-    [[-1.7, -4.6], [1.7, -4.6], [-1.7, 1.4], [1.7, 1.4]].forEach(([x, z]) => box(A, 'crane', x, z, 0, 0.3, 0.3, 6.4, 240, false));
-    [-4.6, 1.4].forEach((z) => box(A, 'crane', 0, z, 6.2, 3.7, 0.35, 0.4, 260, false));
-    [-1.7, 1.7].forEach((x) => box(A, 'crane', x, -1.6, 6.2, 0.35, 6.2, 0.4, 320, false));
-    B.push({ k: A, name: 'crane', x: 0, z: -1.6, y: 0, w: 3.9, d: 6.5, h: 6.7, show: true });
-    box(V, 'container', 0, -1.6, 3.2, 1.7, 4.4, 1.25, 560);
-    box(T, 'truck', 0.2, 4.6, 0.3, 4.2, 1.6, 0.5, 420, false); box(T, 'truck', 2.7, 4.6, 0.3, 1.2, 1.7, 1.8, 420, false);
-    B.push({ k: T, name: 'truck', x: 0.75, z: 4.6, y: 0, w: 5.3, d: 1.9, h: 2.2, show: true });
-    [[-1.6, 3.3], [3.9, 2.2]].forEach(([x, z]) => box(R, 'person', x, z, 0, 0.5, 0.5, 1.5, 170));
-  };
-  const EDGE = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
-  const space = (c, W, H, t, on) => {
-    if (!P.length) makeYard();
-    c.fillStyle = '#07050c'; c.fillRect(0, 0, W, H);
-    const a = 0.65 + Math.sin(t * 0.16) * 0.5, sa = Math.sin(a), ca = Math.cos(a), tilt = 0.42, st = Math.sin(tilt), ct = Math.cos(tilt), F = Math.min(H * 1.9, W * 1.5);
-    const pr = (x, y, z) => { const X = x * ca - z * sa, Z = x * sa + z * ca, Y = y - 1.9, y2 = Y * ct - Z * st, z2 = Y * st + Z * ct + 0; const d = 19 - z2; return [W / 2 + X / d * F, H * 0.54 - y2 / d * F, d]; };
-    const lit = on && { container: V, crane: A, truck: T, person: R }[on]; hits.length = 0;
-    const px = W < 700 ? 1.3 : 1.7;
-    for (const p of P) {
-      const [x, y, d] = pr(p[0], p[1], p[2]), al = Math.min(1, Math.max(0.12, (30 - d) / 17));
-      c.globalAlpha = al * (p[3] ? (on && p[3] !== lit ? 0.42 : 1) : 0.5);
-      c.fillStyle = on && p[3] ? p[3] : p[3] ? 'hsl(186 14% ' + (52 + p[1] * 6).toFixed(0) + '%)' : '#5a5270';
-      c.fillRect(x, y, px, px);
-    }
-    c.globalAlpha = 1; if (!on) return;
-    const named = {};
-    B.filter((b) => b.show).forEach((b) => {
-      const q = [[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1], [-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]].map(([i, j, k]) => pr(b.x + i * b.w / 2, b.y + j * b.h, b.z + k * b.d / 2));
-      c.strokeStyle = b.k; c.lineWidth = b.name === on ? 2.2 : 1; c.globalAlpha = b.name === on ? 1 : 0.3;
-      const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys); area(b.name, x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0); c.beginPath();
-      EDGE.forEach(([m, n]) => { c.moveTo(q[m][0], q[m][1]); c.lineTo(q[n][0], q[n][1]); }); c.stroke(); c.globalAlpha = 1;
-      const top = q.reduce((m, p) => (p[1] < m[1] ? p : m)); if (!named[b.name] || (b.name === 'container' && top[1] < named[b.name][1])) named[b.name] = [top[0], top[1], b.k];
-    });
-    const [x, y, k] = named[on] || [0, 0, V]; tag(c, x, y - 4, on, k);
-  };
-
   // ---------- Sound: a drawn spectrogram ----------
   let spec = null;
   const SEG = [['speech', V, 0.05, 0.3, 0.12, 0.74, '“Hold it there.”'], ['speech', V, 0.55, 0.83, 0.12, 0.74, '“Quieter, and once more.”'], ['footsteps', A, 0.33, 0.52, 0.2, 0.95, ''], ['music', T, 0.6, 0.98, 0.76, 0.93, ''], ['generator', R, 0, 1, 0.01, 0.1, '']];
@@ -202,76 +103,108 @@
     }
     c.putImageData(im, 0, 0);
   };
-  const sound = (c, W, H, t, on) => {
-    if (!spec) makeSpec();
-    c.fillStyle = '#07050c'; c.fillRect(0, 0, W, H);
-    const y0 = 40, h = H - y0 - 84, zoom = W < 700 ? 2.1 : 1, w = W * zoom, off = zoom > 1 ? -(w - W) * (0.5 - 0.5 * Math.cos(t * 0.18)) : 0;
-    c.imageSmoothingEnabled = true; c.globalAlpha = on ? 0.62 : 1; hits.length = 0; c.drawImage(spec, off, y0, w, h); c.globalAlpha = 1;
-    if (on) SEG.forEach(([n, k, a, b, lo, hi, say]) => {
-      const x = off + a * w, y = y0 + (1 - hi) * h, bw = (b - a) * w, bh = (hi - lo) * h;
-      const me = n === on; area(n, x, y, bw, bh);
-      if (me) { c.save(); c.beginPath(); c.rect(x, y, bw, bh); c.clip(); c.drawImage(spec, off, y0, w, h); c.restore(); }
-      c.fillStyle = k + (me ? '30' : '0d'); c.fillRect(x, y, bw, bh); c.strokeStyle = me ? k : k + '80'; c.lineWidth = me ? 2.4 : 1.2; c.strokeRect(x + 1, y, bw - 2, bh);
-      if (me) tag(c, n === 'generator' ? Math.max(x, W * 0.5 + 8) : x + 1, y, n, k);
-      if (say && me) { c.font = 'italic 400 20px Newsreader, serif'; c.fillStyle = I; c.fillText(say, x + 12, y + 26); }
-    });
-    const px = off + ((t * 0.045) % 1) * w; c.fillStyle = I; c.fillRect(px, y0, 2, h);
-  };
-
-  // ---------- The tool: point at something and read its label ----------
-  // Each item: name on the picture, plain name, colour, facts, what it is good for.
+  // ---------- The film: raw data becomes something a model can learn from ----------
+  // The picture is sampled into points; one clock (f, 0 to 5) moves them through five chapters.
+  const PARTS = [[DRILL, 1], [HANDS[0], 2], [HANDS[1], 3]];
   const KINDS = [
-    { ask: 'site video', draw: video, items: [
-      ['rock_drill', 'Rock drill', A, [['Type', 'Hand-held, air powered'], ['Held by', 'Both hands'], ['Doing', 'Drilling']], 'Teaching a robot to control a tool that kicks back.'],
-      ['right_hand', 'Right hand', V, [['Grip', 'Closed, full power'], ['Holding', 'Rear handle'], ['Wearing', 'Work glove']], 'Grasping when gloves hide the fingers.'],
-      ['left_hand', 'Left hand', V, [['Grip', 'Steadying'], ['Holding', 'Front handle'], ['Wearing', 'Work glove']], 'Two-handed work, where each hand has its own job.'],
-      ['contact', 'Point of contact', '#ffffff', [['Between', 'Drill bit and rock'], ['Timing', 'Marked to the frame'], ['Doing', 'Cutting']], 'Knowing the moment a tool starts to bite.']] },
-    { ask: 'medical scans', draw: scan, items: [
-      ['finding', 'Finding', A, [['Type', 'Unconfirmed'], ['Outlined', 'On every slice'], ['Status', 'Waiting for a clinician']], 'Spotting something small that needs a second look.'],
-      ['fluid', 'Fluid', T, [['Includes', 'Ventricles and folds'], ['Outlined', 'On every slice'], ['Patient', 'Identity removed']], 'Measuring how a brain changes between scans.'],
-      ['grey_matter', 'Grey matter', V, [['Includes', 'Cortex and deep nuclei'], ['Outlined', 'On every slice'], ['Patient', 'Identity removed']], 'Separating tissue types without tracing them by hand.']] },
-    { ask: '3D site scans', draw: space, items: [
-      ['container', 'Containers', V, [['Position', 'In three dimensions'], ['Stacked', 'Up to three high'], ['Moving', 'One, on the crane']], 'Planning a path through a yard that keeps changing.'],
-      ['crane', 'Crane', A, [['Doing', 'Lifting a container'], ['Load', 'Above ground'], ['Clear below', 'Checked']], 'Predicting where a hanging load will go next.'],
-      ['truck', 'Truck', T, [['Doing', 'Waiting to load'], ['Driver', 'In the cab'], ['Route', 'Tracked']], 'Coordinating vehicles without a fixed lane.'],
-      ['person', 'People', R, [['Identity', 'Removed'], ['Near', 'Truck and crane'], ['Path', 'Tracked']], 'Keeping people safe around heavy machines.']] },
-    { ask: 'sound recordings', draw: sound, items: [
-      ['speech', 'Speech', V, [['Words', '“Quieter, and once more.”'], ['Tone', 'Instruction'], ['Speaker', 'Name removed']], 'Following spoken directions in a noisy room.'],
-      ['footsteps', 'Footsteps', A, [['Surface', 'Wooden floor'], ['Pace', 'Walking'], ['Overlaps', 'Nothing']], 'Matching sound to movement on screen.'],
-      ['music', 'Music', T, [['Source', 'Played back on set'], ['Overlaps', 'Speech'], ['Can be', 'Separated out']], 'Lifting a voice cleanly out of a scene.'],
-      ['generator', 'Generator', R, [['Pattern', 'Constant hum'], ['Lasts', 'The whole take'], ['Can be', 'Removed']], 'Hearing the thing that matters over machines.']] },
+    { file: 'Underground drilling', aspect: 1672 / 941, cover: true, img: () => (photo.complete && photo.naturalWidth ? photo : null),
+      part: (u, v) => { for (const [p, n] of PARTS) if (probe.isPointInPath(p, u * 1672, v * 941)) return n; return 0; },
+      depth: (u, v, n, b) => (n === 1 ? 0.34 : n ? 0.42 : 0.3 * (1 - u) * (1 - v * 0.4) + b * 0.1 - 0.12), cols: [null, A, V, V],
+      push: [[0, 0], [0, -0.05], [-0.13, 0.03], [0.13, 0.03]], tags: [['drill', 1, 0.55, 0.36], ['left hand', 2, 0.33, 0.8], ['right hand', 3, 0.79, 0.52]],
+      lanes: [['Grip', V], ['Vibration', A], ['Sound', T]], steps: ['Set the bit', 'Lean in', 'Hold steady', 'Ease off'],
+      say: ['A dark tunnel, a helmet camera and someone who knows the job.', 'We rebuild the scene in depth, so a model learns space and not just pictures.', 'Then we take it apart. Hands, tool and rock, each followed on its own.', 'We add what the camera can’t see: how hard, how long, and why it was done that way.', 'What’s left is a set of small, clear lessons a model can learn from.'] },
+    { file: 'Brain scan, simulated', aspect: 1, img: () => (scans.length ? scans : (scans.push(makeScan(0)), scans))[0].raw,
+      part: (u, v) => { const s = scans[0]; return s.cls[Math.floor(v * s.N) * s.N + Math.floor(u * s.N)]; },
+      depth: (u, v, n, b) => b * 0.3 + (n === 1 ? 0.2 : 0) - 0.1, cols: [null, A, T, V],
+      push: [[0, 0], [0.2, -0.08], [0, 0], [0, 0]], tags: [['finding', 1, 0.68, 0.36], ['fluid', 2, 0.42, 0.5], ['grey matter', 3, 0.16, 0.24]],
+      lanes: [['Grey matter', V], ['Fluid', T], ['Finding', A]], steps: ['Find the edges', 'Separate tissue', 'Flag the unusual', 'Ask a clinician'],
+      say: ['A scan holds far more than a quick look can take in.', 'We give it depth, so its shape matters as much as its shade.', 'Tissue, fluid and anything unusual come apart cleanly.', 'Clinical judgement goes in too: what stands out, and what needs a second look.', 'The result teaches a model to notice what matters, with no patient named.'] },
+    { file: 'Film set, simulated', aspect: 900 / 260, img: () => { if (!spec) makeSpec(); return spec; },
+      part: (u, v) => { for (let i = 0; i < SEG.length; i++) { const g = SEG[i]; if (u > g[2] && u < g[3] && 1 - v > g[4] && 1 - v < g[5]) return { speech: 1, footsteps: 2, music: 3, generator: 4 }[g[0]]; } return 0; },
+      depth: (u, v, n, b) => b * 0.42 - 0.1, cols: [null, V, A, T, R], tilt: 0.75,
+      push: [[0, 0], [0, 0], [0, 0.12], [0, -0.16], [0, 0.1]], tags: [['voice', 1, 0.12, 0.3], ['footsteps', 2, 0.42, 0.1], ['music', 3, 0.85, 0.02], ['generator', 4, 0.55, 1.05]],
+      lanes: [['Voice', V], ['Footsteps', A], ['Music', T]], steps: ['Listen', 'Split the sources', 'Write the words', 'Match the picture'],
+      say: ['One microphone, and everything on set talking over everything else.', 'We lay the sound out like a landscape, so every layer has a place.', 'Voices, footsteps, music and a humming generator come apart.', 'Each sound is tied to who made it, when, and what was happening.', 'Now a model can learn to listen the way a crew does.'] },
   ];
-  const cv = $('benchC'), tabs = all('#bench .bench__tabs button'), listed = $('benchO'), onOff = $('benchL');
-  let kind = 0, item = 0, labels = true, used = false, fade = 1;
-  const bench = stage(cv, (c, W, H, t) => {
-    KINDS[kind].draw(c, W, H, t, labels ? KINDS[kind].items[item][0] : null);
-    if (fade < 1) { fade = Math.min(1, fade + 0.07); c.fillStyle = 'rgba(7,5,12,' + (1 - fade).toFixed(2) + ')'; c.fillRect(0, 0, W, H); }
+  const cv = $('benchC'), chap = all('#filmC button'), srcB = all('#filmT button'), sub = $('filmS'), playB = $('filmP'), CH = 5.6;
+  let kind = 0, f = 0, playing = !calm, cloud = null, mx = 0, my = 0, yaw = 0, pitch = 0, was = 0, shown = -1;
+  const mix = (a, b, k) => a + (b - a) * k;
+  const makeCloud = (k, few) => {
+    const img = k.img(); if (!img) return null;
+    const total = few ? 5200 : 11000, gx = Math.round(Math.sqrt(total * k.aspect)), gy = Math.round(gx / k.aspect), o = document.createElement('canvas'); o.width = gx; o.height = gy;
+    const x = o.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, gx, gy); const d = x.getImageData(0, 0, gx, gy).data, pts = [];
+    for (let j = 0; j < gy; j++) for (let i = 0; i < gx; i++) {
+      const q = (j * gx + i) * 4; if (d[q + 3] < 90) continue;
+      const u = (i + 0.5) / gx, v = (j + 0.5) / gy, b = (d[q] + d[q + 1] + d[q + 2]) / 765, n = k.part(u, v), up = (z) => Math.min(255, Math.round(z * 1.28 + 12));
+      pts.push({ u, v, n, z: k.depth(u, v, n, b), c: 'rgb(' + up(d[q]) + ',' + up(d[q + 1]) + ',' + up(d[q + 2]) + ')', r: rnd() });
+    }
+    return { pts, img, gx, few };
+  };
+  const wave = (n, x) => (n === 0 ? smooth(0.12, 0.3, x) * (1 - smooth(0.78, 0.92, x)) * (0.75 + noise(x * 14, 3) * 0.25) : n === 1 ? smooth(0.28, 0.36, x) * (1 - smooth(0.74, 0.8, x)) * Math.abs(Math.sin(x * 260)) * (0.5 + noise(x * 40, 8) * 0.5) : noise(x * 34, 20 + n) * (0.35 + smooth(0.28, 0.4, x) * 0.6));
+  const film = stage(cv, (c, W, H, t) => {
+    const k = KINDS[kind], few = W < 700, dt = Math.min(0.05, t - was); was = t;
+    if (playing) f = (f + dt / CH) % 5;
+    if (!cloud || cloud.few !== few) cloud = makeCloud(k, few);
+    c.globalAlpha = 1; c.fillStyle = '#07050c'; c.fillRect(0, 0, W, H); if (!cloud) return;
+    const ch = Math.floor(f); if (ch !== shown) { shown = ch; chap.forEach((b, i) => b.setAttribute('aria-pressed', String(i === ch))); sub.classList.remove('in'); setTimeout(() => { sub.textContent = KINDS[kind].say[shown]; sub.classList.add('in'); }, calm ? 0 : 220); }
+    chap.forEach((b, i) => b.style.setProperty('--p', (i < ch ? 1 : i > ch ? 0 : f - ch).toFixed(3)));
+    const a = k.aspect, ease = 1 - Math.exp(-dt * 4); yaw += (mx - yaw) * ease; pitch += (my - pitch) * ease;
+    const e = smooth(1, 1.5, f) * (1 - smooth(3.95, 4.25, f)), lab = smooth(2, 2.6, f) * 1.05, sep = smooth(2.35, 2.95, f) * (1 - smooth(3.95, 4.25, f)), quiet = smooth(2.2, 2.8, f) * (1 - smooth(3.95, 4.4, f)), notes = smooth(2.95, 3.25, f) * (1 - smooth(3.9, 4.05, f)), cut = smooth(4.42, 4.75, f), end = smooth(4.93, 5, f), begin = smooth(0, 0.06, f);
+    const full = k.cover ? Math.max(W / a, H) : Math.min(H * 0.86, W * 0.9 / a), fit = Math.min(W * 0.86 / a, H * 0.72), s = mix(full * (1 + f * 0.04), fit, smooth(0.95, 1.5, f)) * mix(1, 0.66, notes), cx = W / 2, cy = H * mix(0.5, 0.45, smooth(1, 1.5, f)) - H * 0.13 * notes;
+    // The untouched picture
+    const pic = (1 - smooth(1.02, 1.3, f)) * begin;
+    if (pic > 0) { const j = k.cover && !calm ? 1.2 : 0; c.globalAlpha = pic; c.drawImage(cloud.img, cx - a * s / 2 + Math.sin(t * 31) * j, cy - s / 2 + Math.cos(t * 27) * j, a * s, s); }
+    const ya = e * (Math.sin(t * 0.45) * 0.34 + yaw * 0.5), pa = e * ((k.tilt || 0.1) * (1 - lab * 0.35) + pitch * 0.25), sy = Math.sin(ya), cyw = Math.cos(ya), sp = Math.sin(pa), cp = Math.cos(pa);
+    const PC = few ? 8 : 12, PR = Math.max(2, Math.round(PC / a)), gap = 0.028 * a;
+    const place = (u, v, z, n) => {
+      const g = k.push[n]; let x = (u - 0.5) * a + g[0] * sep, y = v - 0.5 + g[1] * sep; z = (z + (n ? 0.1 * sep : 0)) * e;
+      const X = x * cyw + z * sy, Z = z * cyw - x * sy, Y = y * cp - Z * sp, Q = y * sp + Z * cp, w = 1 / (1 - Q * 0.42);
+      return [cx + X * w * s, cy + Y * w * s, w];
+    };
+    const alpha = smooth(0.98, 1.2, f) * (1 - smooth(4.32, 4.44, f));
+    if (alpha > 0) {
+      const base = a * s / cloud.gx * 1.02, mini = mix(base + 0.4, Math.max(1.4, base * 0.62), Math.max(e, cut));
+      for (const p of cloud.pts) {
+        const [x, y, w] = place(p.u, p.v, p.z, p.n), on = p.n && p.u + p.r * 0.05 < lab;
+        c.globalAlpha = alpha * (p.n && lab > 0.02 ? 1 : mix(1, 0.2, quiet)); c.fillStyle = on && f < 4.15 ? k.cols[p.n] : p.c;
+        const d = mini * w; c.fillRect(x - d / 2, y - d / 2, d, d);
+      }
+      if (lab > 0.01 && lab < 1.04 && f < 2.62) { const u = Math.min(1, lab), [x0, y0] = place(u, 0, 0, 0), [x1, y1] = place(u, 1, 0, 0); c.globalAlpha = 0.9; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); }
+      const named = smooth(2.55, 2.75, f) * (1 - smooth(2.95, 3.1, f)); c.globalAlpha = named; if (named > 0) k.tags.forEach(([n, i, u, v]) => { const [x, y] = place(u, v, 0.3, i); tag(c, x, y, n, k.cols[i]); });
+    }
+    // What the camera can't see
+    if (notes > 0) {
+      const x0 = W * (few ? 0.06 : 0.17), w = W * (few ? 0.88 : 0.66), y0 = H * (few ? 0.53 : 0.6), lh = H * (few ? 0.068 : 0.075), p = Math.min(1, (f - 3.08) / 0.72), head = few ? 0 : 104;
+      c.font = '400 15px Geist, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left';
+      k.lanes.forEach(([n, col], i) => {
+        const y = y0 + i * lh; c.globalAlpha = notes; c.fillStyle = '#c3bbd6'; if (!few) c.fillText(n, x0, y);
+        c.strokeStyle = '#ffffff1f'; c.lineWidth = 1; c.beginPath(); c.moveTo(x0 + head, y + lh * 0.32); c.lineTo(x0 + w, y + lh * 0.32); c.stroke();
+        c.strokeStyle = col; c.lineWidth = 2; c.lineJoin = 'round'; c.beginPath();
+        for (let q = 0; q <= 220 * p; q++) { const r = q / 220, xx = x0 + head + r * (w - head), yy = y + lh * 0.32 - wave(i, r) * lh * 0.66; if (q) c.lineTo(xx, yy); else c.moveTo(xx, yy); } c.stroke();
+      });
+      const px = x0 + head + p * (w - head); c.globalAlpha = notes; c.fillStyle = '#fff'; c.fillRect(px - 0.75, y0 - lh * 0.5, 1.5, lh * 3.1);
+      c.font = 'italic 400 ' + (few ? 15 : 21) + 'px Newsreader, serif'; k.steps.forEach((n, i) => { const at = (i + 0.12) / 4; if (few && Math.floor(p * 4 - 0.001) !== i) return; c.globalAlpha = notes * smooth(at, at + 0.06, p); c.fillStyle = '#fff'; c.fillText(n, few ? x0 : x0 + head + at * (w - head), y0 - lh * 0.72); });
+    }
+    // Cut into the small pieces a model reads one at a time
+    const tiles = smooth(4.26, 4.38, f) * (1 - end);
+    if (tiles > 0) {
+      const sh = s * mix(1, 0.9, cut), pw = a / PC, ph = 1 / PR, iw = cloud.img.naturalWidth || cloud.img.width, ih = cloud.img.naturalHeight || cloud.img.height, lit = (f - 4.5) / 0.4 * (PC * PR + 10);
+      for (let r = 0; r < PR; r++) for (let q = 0; q < PC; q++) {
+        const i = r * PC + q, x = cx + ((q - PC / 2) * pw + (q - (PC - 1) / 2) * gap * cut) * sh, y = cy + ((r - PR / 2) * ph + (r - (PR - 1) / 2) * gap * cut) * sh, near = Math.max(0, 1 - Math.abs(lit - i) / 7);
+        c.globalAlpha = tiles * (i < lit ? 1 : 0.42); c.drawImage(cloud.img, q * iw / PC, r * ih / PR, iw / PC, ih / PR, x, y - near * 7, pw * sh, ph * sh);
+        if (i < lit) { c.globalAlpha = tiles * (0.45 + near * 0.55); c.strokeStyle = near > 0.1 ? '#fff' : V; c.lineWidth = 1 + near * 1.5; c.strokeRect(x, y - near * 7, pw * sh, ph * sh); }
+      }
+    }
+    c.globalAlpha = 1;
   });
-  photo.onload = () => bench.paint();
-  const pick = (n) => {
-    item = n; const [, name, , facts, use] = KINDS[kind].items[n];
-    all('button', listed).forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
-    $('benchH').textContent = name; $('benchU').textContent = use;
-    $('benchD').replaceChildren(...facts.map(([k, v]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; d.append(a, b); return d; }));
-    if (calm) bench.paint();
-  };
-  const show = (n) => {
-    kind = n; fade = calm ? 1 : 0; hits.length = 0; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
-    listed.replaceChildren(...KINDS[n].items.map(([, name], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.addEventListener('click', () => { used = true; pick(i); }); return b; }));
-    pick(0);
-  };
-  tabs.forEach((b, i) => b.addEventListener('click', () => { used = true; show(i); }));
-  onOff.addEventListener('click', () => { labels = !labels; onOff.setAttribute('aria-pressed', String(labels)); onOff.textContent = labels ? 'Labels on' : 'Labels off'; if (calm) bench.paint(); });
-  // The smallest item under the pointer wins, so a person in front of a crane can still be picked.
-  const point = (e) => {
-    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    const h = hits.filter((k) => k.at(x, y)).sort((a, b) => a.size - b.size)[0]; if (!h) return;
-    used = true; const i = KINDS[kind].items.findIndex((k) => k[0] === h.name); if (i >= 0 && i !== item) pick(i);
-  };
-  cv.addEventListener('pointermove', point); cv.addEventListener('pointerdown', point);
-  $('benchA').addEventListener('click', () => { $('f-need').value = 'I’d like ' + KINDS[kind].ask + ' labelled like your preview, for: '; });
-  show(0);
-  if (!calm) setInterval(() => { if (!bench.visible() || used || document.hidden) return; if (item + 1 < KINDS[kind].items.length) pick(item + 1); else show((kind + 1) % KINDS.length); }, 3400);
+  photo.onload = () => { if (kind === 0) cloud = null; film.paint(); };
+  const setPlay = (v) => { playing = v && !calm; playB.setAttribute('aria-label', playing ? 'Pause the film' : 'Play the film'); playB.classList.toggle('is-on', playing); };
+  const jump = (n) => { f = n + (calm ? 0.8 : 0.001); if (calm && n === 0) f = 0.5; film.paint(); };
+  chap.forEach((b, i) => b.addEventListener('click', () => jump(i)));
+  srcB.forEach((b, i) => b.addEventListener('click', () => { kind = i; cloud = null; shown = -1; srcB.forEach((o, n) => o.setAttribute('aria-pressed', String(n === i))); $('filmN').textContent = KINDS[i].file; jump(0); }));
+  playB.addEventListener('click', () => setPlay(!playing)); setPlay(true); if (calm) { playB.hidden = true; f = 0.5; }
+  cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; });
+  cv.addEventListener('pointerleave', () => { mx = my = 0; });
 
   // ---------- Point figures: one set of points, rearranged ----------
   const seg = (a, b, wd) => { const u = rnd(), n = (rnd() + rnd() - 1) * wd; const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [a[0] + dx * u - dy / l * n, a[1] + dy * u + dx / l * n]; };
@@ -302,18 +235,48 @@
     return { visible: st.visible, set: (v) => { fig = v; since = 0; if (calm) st.paint(); } };
   };
 
-  // Vision: lines of text, then a hand, then a sunrise over open ground.
-  const VN = 3000, words = Array.from({ length: VN }, (_, i) => { const row = i % 22; let x; do { x = rnd() * 3.4 - 1.7; } while (Math.sin(x * 21 + row * 5.3) + Math.sin(x * 9.7 + row * 2.1) > 0.9); return [x, (row - 10.5) * 0.088 + (rnd() - 0.5) * 0.028, row % 7 === 3 ? 1 : 0]; });
-  const vHand = handOf(VN), land = Array.from({ length: VN }, (_, i) => (i < 620 ? [rnd() * 6.283, Math.sqrt(rnd())] : [rnd() * 2 - 1, Math.pow(rnd(), 1.5)]));
+  // Vision: a bottleneck, a world of trapped data, a bridge, a sunrise.
+  const VN = 3200, vr = Array.from({ length: VN }, () => [rnd(), rnd(), rnd()]);
+  const land = Array.from({ length: VN }, (_, i) => (i < 660 ? [rnd() * 6.283, Math.sqrt(rnd())] : [rnd() * 2 - 1, Math.pow(rnd(), 1.5)]));
+  const SITES = Array.from({ length: 17 }, () => [rnd() * 6.283, Math.asin(rnd() * 1.7 - 0.85)]);
   const vis = points('visC', VN, [
-    (i, t) => { const p = words[i]; return [p[0] + Math.sin(t * 0.25 + (i % 22)) * 0.05, p[1], p[2]]; },
-    vHand,
+    (i, t) => { const [a, b, r] = vr[i], stuck = i % 9 !== 0; let y = stuck ? -0.98 + Math.pow(a, 0.75) * 0.86 : ((a + t * 0.07) % 1) * 1.14 - 0.14; if (stuck) y += Math.sin(t * 0.6 + r * 9) * 0.012; const w = 0.022 + 0.72 * Math.pow(Math.abs(y), 1.35); return [(b * 2 - 1) * w, y, Math.abs(y) < 0.2 ? 1 : 0]; },
     (i, t) => {
-      const p = land[i]; if (i < 620) return [Math.cos(p[0]) * p[1] * 0.4, -0.14 + Math.sin(p[0]) * p[1] * 0.4, 1];
+      const site = i % 5 === 0 ? SITES[(i / 5 | 0) % 17] : null, [a, b, r] = vr[i]; let lon, lat;
+      if (site) { lon = site[0] + (a - 0.5) * 0.16 / Math.cos(site[1]); lat = site[1] + (b - 0.5) * 0.16; } else { const n = (i + 0.5) / VN; lat = Math.asin(1 - 2 * n); lon = i * 2.39996; }
+      lon += t * 0.12; const x = Math.cos(lat) * Math.sin(lon), z = Math.cos(lat) * Math.cos(lon), y = Math.sin(lat); if (z < 0) { const k = 1 / Math.max(0.2, Math.hypot(x, y)); return [x * k * 0.9, y * k * 0.9, 0]; }
+      return [x * 0.9, y * 0.9, site ? 1 : 0]; },
+    (i, t) => {
+      const [a, b, r] = vr[i], k = i % 10, j = (r - 0.5) * 0.014, sag = (x) => (Math.abs(x) < 0.62 ? 0.12 - 0.72 * Math.pow(x / 0.62, 2) : -0.6 + 0.86 * Math.min(1, (Math.abs(x) - 0.62) / 0.72));
+      if (k < 2) { const x = ((a + t * 0.035) % 1) * 2.7 - 1.12; return [x, 0.26 + j, 1]; }
+      if (k === 2) return [a * 2.7 - 1.12, 0.3 + j, 0];
+      if (k < 5) { const side = i & 1 ? 0.62 : -0.62; return [side + (b < 0.5 ? -0.022 : 0.022) + j * 0.6, -0.62 + a * 1.2, 0]; }
+      if (k === 5) { const x = a * 2.4 - 1.06; return [x, sag(x) + j, 0]; }
+      if (k === 6) { const n = Math.round(a * 34) / 34 * 2.4 - 1.06, top = sag(n); return [n + j * 0.3, top + b * Math.max(0, 0.26 - top), 0]; }
+      const z = Math.pow(b, 1.4); return [(a * 2 - 1) * 1.6, 0.56 + z * 0.42 + Math.sin(a * 22 + z * 9 + t * 0.7) * 0.014, 0]; },
+    (i, t) => {
+      const p = land[i]; if (i < 660) return [Math.cos(p[0]) * p[1] * 0.42, -0.16 + Math.sin(p[0]) * p[1] * 0.42, 1];
       const z = p[1], y = 0.2 + z * z * 0.85, h = (Math.sin(p[0] * 7 + z * 5 + t * 0.35) + Math.sin(p[0] * 13 - z * 9)) * 0.045 * (0.25 + z); return [p[0] * (1.1 + z * 1.5), y - h, 0];
     },
-  ], (c, W, H) => { c.clearRect(0, 0, W, H); return W < 760 ? { x: W / 2, y: H * 0.5, s: Math.min(W * 0.52, H * 0.4) } : { x: W * 0.74, y: H * 0.52, s: Math.min(W * 0.25, H * 0.42) }; });
+  ], (c, W, H) => { c.clearRect(0, 0, W, H); return W < 760 ? { x: W / 2, y: H * 0.47, s: Math.min(W * 0.46, H * 0.38) } : { x: W * 0.74, y: H * 0.52, s: Math.min(W * 0.24, H * 0.42) }; });
   $('vision').addEventListener('beat', (e) => vis.set(e.detail));
+
+  // Fields: the same points draw the outline of each kind of work.
+  const FN = 1500, outline = (svg) => {
+    let pts = null;
+    return (i, t) => {
+      if (!pts) {
+        const ps = all('path', svg), ls = ps.map((p) => p.getTotalLength()), sum = ls.reduce((a, b) => a + b, 0); pts = [];
+        for (let n = 0; n < FN; n++) { let d = n / FN * sum, q = 0; while (q < ps.length - 1 && d > ls[q]) { d -= ls[q]; q++; } const p = ps[q].getPointAtLength(d); pts.push([(p.x - 61) / 54 + (rnd() - 0.5) * 0.022, (p.y - 58) / 54 + (rnd() - 0.5) * 0.022]); }
+      }
+      const p = pts[i], g = ((i / FN - t * 0.09) % 1 + 1) % 1; return [p[0], p[1], g < 0.07 ? 1 : 0];
+    };
+  };
+  const fb = all('#fieldL button'), fig = points('fieldC', FN, all('#fieldS svg').map(outline), (c, W, H) => { c.clearRect(0, 0, W, H); return { x: W / 2, y: H / 2, s: Math.min(W, H) * 0.42 }; });
+  let fNow = 0, fHeld = false;
+  const setField = (n) => { if (n === fNow) return; fNow = n; fig.set(n); fb.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n))); $('fieldP').textContent = fb[n].dataset.say; };
+  fb.forEach((b, i) => { b.addEventListener('click', () => { fHeld = true; setField(i); }); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { fHeld = true; setField(i); } }); });
+  if (!calm) setInterval(() => { if (fig.visible() && !fHeld && !document.hidden) setField((fNow + 1) % fb.length); }, 3200);
 
   // Research: a gap in the data, an experiment, a hand, the gap filled.
   const RN = 1764, G = 42, cell = (i) => [((i % G) - 20.5) * 0.041, (Math.floor(i / G) - 20.5) * 0.041], hole = (x, y) => Math.hypot(x - 0.2, y + 0.12) + Math.sin(Math.atan2(y + 0.12, x - 0.2) * 3) * 0.05;

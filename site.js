@@ -64,7 +64,7 @@
   };
   fitDeck();
 
-  const vis = $('vision'), beats = all('.beat', vis), bays = all('.bay', $('bays'));
+  const vis = $('vision'), beats = all('.beat', vis);
   let beat = 0;
   const nav = $('nav');
   let lastY = scrollY, queued = false;
@@ -84,12 +84,6 @@
       const b = Math.min(beats.length - 1, Math.floor(clamp(-v.top / (v.height - vh)) * beats.length));
       if (b !== beat) { beat = b; beats.forEach((e, k) => e.classList.toggle('on', k === b)); vis.dispatchEvent(new CustomEvent('beat', { detail: b })); }
     }
-    // Access: each shutter rolls up a little after the last.
-    const r = bays[0].parentNode.getBoundingClientRect();
-    if (!calm && r.top < vh && r.bottom > 0) bays.forEach((e, k) => {
-      const top = e.getBoundingClientRect().top, own = narrow.matches ? 0 : k * 0.09, p = clamp((vh * 0.86 - top) / (vh * 0.42) - own);
-      e.style.setProperty('--open', (1 - Math.pow(1 - p, 3)).toFixed(3));
-    });
     const q = net.getBoundingClientRect();
     if (q.top < vh && q.bottom > 0) {
       const i = Math.min(regs.length - 1, Math.floor(clamp(-q.top / (q.height - vh)) * regs.length));
@@ -114,39 +108,40 @@
     seen($('chat'), (v) => { if (!v || begun) return; begun = true; parts.forEach((p, i) => setTimeout(() => p.classList.add('in'), 500 + i * 85)); }, '0px 0px -20% 0px');
   }
 
-  // Fields: silhouettes draw when seen; one is lit at a time, or whichever is pointed at.
-  const fgrid = $('fgrid'), cells = all('li', fgrid);
-  let cell = 0, fOn = false, fHover = false;
-  const light = (i) => { cell = i; cells.forEach((c, k) => c.classList.toggle('on', k === i)); };
-  cells.forEach((c, i) => { seen(c, (v) => { if (v) c.classList.add('seen'); }, '0px 0px -12% 0px'); c.addEventListener('pointerenter', () => { fHover = true; light(i); }); });
-  fgrid.addEventListener('pointerleave', () => { fHover = false; });
-  seen(fgrid, (v) => { fOn = v; }); light(0);
-  if (!calm) setInterval(() => { if (fOn && !fHover && !document.hidden) light((cell + 1) % cells.length); }, 1800);
+  // Access: one photo, four promises. The picture changes to show what each one means.
+  const promB = all('#promL button'), prom = $('prom');
+  let promN = 0, promOn = false, promHeld = false;
+  const setProm = (n) => { promN = n; prom.dataset.step = String(n); promB.forEach((b, i) => b.setAttribute('aria-expanded', String(i === n))); };
+  promB.forEach((b, i) => b.addEventListener('click', () => { promHeld = true; prom.classList.add('held'); setProm(i); }));
+  seen(prom, (v) => { promOn = v; }, '-25% 0px');
+  if (!calm) setInterval(() => { if (promOn && !promHeld && !document.hidden) setProm((promN + 1) % promB.length); }, 5000);
 
-  // Samples: five straight rows cut from the eight real frames. Tiles from the open set stay bright.
-  const FR = ['mine-drill', 'oil-gas-securing', 'foundry-casting', 'manufacturing-inspection', 'foundry-descaling', 'warehouse-scanning', 'packaging-line', 'packaging-sealing'];
-  const CUT = [[1, 0.5, 0.5, 1.78], [2.1, 0.3, 0.55, 1.1], [1.7, 0.75, 0.5, 1.4], [2.4, 0.5, 0.35, 0.95], [1.35, 0.5, 0.7, 1.6]];
-  const wallR = $('wallR'), wallM = wallR.parentNode, sets = all('#wallF article'), wallB = all('#wallT button'), tiles = [];
-  for (let r = 0; r < 5; r++) {
-    const line = document.createElement('div'); line.className = 'row'; line.style.setProperty('--t', 130 + r * 17 + 's');
-    for (let k = 0; k < 20; k++) {
-      const n = k % 10, f = (n * 3 + r * 5 + (n > 7 ? 2 : 0)) % 8, [z, x, y, ar] = CUT[(n + r * 2) % 5], t = document.createElement('span');
-      t.className = 'tile'; t.style.aspectRatio = String(ar); t.style.backgroundImage = 'url(assets/' + FR[f] + '.webp)';
-      t.style.backgroundSize = 'auto ' + z * 100 + '%'; t.style.backgroundPosition = x * 100 + '% ' + y * 100 + '%';
-      t.addEventListener('click', () => pickSet(f)); tiles.push([t, f]); line.append(t);
-    }
-    wallR.append(line);
-  }
-  let set = 0, setOn = false, setHeld = false;
-  const openSet = (n) => {
-    set = n; sets.forEach((a, i) => a.classList.toggle('on', i === n)); wallB.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
-    tiles.forEach(([t, f]) => t.classList.toggle('on', f === n));
+  // Samples: a still grid. Opening a tile grows it in place and the others make room.
+  const bento = $('bento'), cells = all('li', bento), sets = all('.cell', bento);
+  const openCell = (n) => {
+    const from = cells.map((c) => c.getBoundingClientRect());
+    sets.forEach((c, i) => { const on = i === n; c.classList.toggle('open', on); c.querySelector('button').setAttribute('aria-expanded', String(on)); });
+    bento.style.setProperty('--c', n % 4 % 3 + 1 - (n % 4 === 3 ? -2 : 0)); bento.style.setProperty('--r', Math.min(1, Math.floor(n / 4)) + 1); bento.style.setProperty('--rm', Math.min(4, Math.floor(n / 2)) + 1);
+    if (calm) return;
+    cells.forEach((c, i) => {
+      const a = from[i], b = c.getBoundingClientRect(); if (!a.width || (a.left === b.left && a.top === b.top && a.width === b.width)) return;
+      c.animate([{ transformOrigin: '0 0', transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + a.width / b.width + ',' + a.height / b.height + ')' }, { transformOrigin: '0 0', transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.23,1,.32,1)' });
+    });
   };
-  function pickSet(n) { setHeld = true; openSet(n); }
-  wallB.forEach((b, i) => b.addEventListener('click', () => pickSet(i)));
-  seen(wallM, (v) => { setOn = v; wallM.classList.toggle('play-on', v && !calm); });
-  openSet(0);
-  if (!calm) setInterval(() => { if (setOn && !setHeld && !document.hidden) openSet((set + 1) % sets.length); }, 5000);
+  sets.forEach((c, i) => {
+    const im = c.querySelector('img');
+    c.querySelector('button').addEventListener('click', () => { if (!c.classList.contains('open')) openCell(i); });
+    // Moving the pointer looks around inside the frame.
+    c.addEventListener('pointermove', (e) => { if (calm || e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(); im.style.setProperty('--x', ((0.5 - (e.clientX - r.left) / r.width) * 7).toFixed(2) + '%'); im.style.setProperty('--y', ((0.5 - (e.clientY - r.top) / r.height) * 7).toFixed(2) + '%'); });
+    c.addEventListener('pointerleave', () => { im.style.setProperty('--x', '0%'); im.style.setProperty('--y', '0%'); });
+  });
+  openCell(0);
+
+  // Bespoke brief: the finished sentence is carried into the request form.
+  const brief = $('brief'), picks = all('select', brief), briefText = () => 'We’re building ' + picks[0].value + '. It struggles with ' + picks[1].value + '. We’d like data from ' + picks[2].value + '.';
+  const fitPick = (s) => { const m = document.createElement('span'); m.className = 'brief__m'; m.textContent = s.value; brief.append(m); s.style.width = Math.ceil(m.getBoundingClientRect().width) + 34 + 'px'; m.remove(); };
+  picks.forEach((s) => s.addEventListener('change', () => fitPick(s))); const fitAll = () => picks.forEach(fitPick); fitAll(); addEventListener('resize', fitAll); if (document.fonts) document.fonts.ready.then(fitAll);
+  $('briefA').addEventListener('click', () => { $('f-need').value = briefText(); });
 
   // Links that carry a starting line for the form.
   all('a[data-need]').forEach((a) => a.addEventListener('click', () => { $('f-need').value = a.dataset.need; }));

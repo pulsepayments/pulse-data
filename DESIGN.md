@@ -1,6 +1,6 @@
 ---
 name: Pulse Data
-description: Black page with violet light, or white,, dusk photography, serif headlines and solid violet highlights.
+description: Black page with violet light, or white, dusk photography, serif headlines and lit violet italics.
 colors:
   black: "#0A0810"
   black-sheet: "#15101F"
@@ -62,16 +62,16 @@ Applies to `index.html` (`site.css`). `labs.html` and `sellers.html` still carry
 
 ## Overview
 
-The founder's brand banner sets the world: a worker at dusk, a serif headline, and solid violet behind the words that matter. The page is violet-tinted black lit by pools of violet light, or white for visitors whose device is in light mode. Depth comes from light and layers: glows behind the vision and the samples, a raised sheet for the labelling tool, one fully violet sheet for research, and objects with real shadows on top.
+The founder's brand banner sets the world: a worker at dusk, a serif headline, and violet light on the words that matter. The page is violet-tinted black lit by pools of violet light, or white for visitors whose device is in light mode. Depth comes from light and layers: glows behind the vision and the samples, a raised sheet for the labelling tool, one fully violet sheet for research, and objects with real shadows on top.
 
 ## Named rules
 
 - **Two themes, one set of tokens.** Dark is the default in `:root`; light overrides the same tokens. Never hard-code a page or text colour. White surfaces that stay white in both themes use `#0E1526` text.
-- **The highlight is the signature.** `.hl` is a solid violet block with a soft glow and white text, on the key words of the hero and the statement only.
+- **Key words are lit, never boxed.** `.lit` sets the key words of the hero and the vision in violet italics. The founder rejected solid violet boxes behind words.
 - **Annotation shapes are for drawings and footage.** Outlines with square handles mark objects in photos and draw the field silhouettes; they never box copy.
-- **The labelling tool stays dark in both themes**, like a product shot.
+- **The film stays dark in both themes**, like a product shot.
 - **Depth is layers, not gradients.** `.sheet` lies over the page with rounded corners and a shadow. `.flip` is the research sheet: solid violet in dark, near-black in light. `.dusk` keeps the network section dark in both themes. `--glow` is the only light colour. `grain.png` keeps large flat areas from looking empty.
-- **Label colours only label.** Amber, teal and rose appear in the labelling tool, its key and the research figure, nowhere else.
+- **Label colours only label.** Amber, teal and rose appear in the film and the research figure, nowhere else.
 - **Violet means "labelled" or "selected".** Highlights, annotations, the active region, the Pulse column, the main action on dark panels.
 - **Two-voice headings.** Roman serif, then italic for the turn. The scroll statement is the one large sans line.
 - **Mono is only for label names** such as `hard_hat`.
@@ -81,12 +81,12 @@ The founder's brand banner sets the world: a worker at dusk, a serif headline, a
 
 - Hero: two scenes crossfade every 10 seconds with a slow push in; labels draw themselves. A pause button is always available.
 - Lab names scroll on their own and stop on hover.
-- The highlight wipes in from the left.
 - Vision: pinned; scrolling moves through three beats while one set of points becomes lines of text, a hand, then a sunrise.
-- Access: shutters roll up in turn as they scroll in.
-- Labelling tool: items take turns every 3.4 seconds until the visitor points, taps or picks.
+- Access: one photo pans, outlines, blurs and dims as each promise opens; it steps by itself until someone picks one.
+- The film: a five-chapter loop with a pause button and chapter buttons. Moving the pointer tilts the scene.
+- Samples: a still grid. An opened tile grows in place and the others slide to make room. Nothing drifts.
+- Fields: points redraw the outline of the chosen field.
 - Research figure: one set of points shows a gap, an experiment, a hand, then the gap filled.
-- Samples: straight rows of tiles drift in alternating directions; the open set changes every 5 seconds until used. Tiles are never rotated.
 - Field silhouettes draw once, then light up one at a time.
 - Tool cards: below 1100px, scrolling down moves the pinned row sideways.
 - Tool cards: one typed reply, one playhead, pulsing thin spots.

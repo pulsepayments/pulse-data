@@ -13,10 +13,10 @@ Mode: Persuade. Audience: AI researchers and labs first; data sellers via the fo
 
 THESIS: The physical world, being labelled in front of you.
 
-OWN-WORLD: The founder's banner. Dusk-blue photography of skilled workers, serif headline with italics, solid violet highlights, a black page with violet light and a white alternative.
+OWN-WORLD: The founder's banner. Dusk-blue photography of skilled workers, serif headline with italics, lit violet italics, a black page with violet light and a white alternative.
 
-STORY: Data AI has never seen; the vision (talk, move, how the world works); shutters open on places others can't reach; point at anything and it's labelled; a wall of real samples; bespoke work backed by research; the tools; the fields; where data comes from; articles; request data.
+STORY: Data AI has never seen; humanity's hardest problems wait on data that is trapped, and Pulse builds the bridge; four promises about access; a film of raw footage becoming training data; samples to open; our own research and a bespoke brief; the tools; the fields; where data comes from; articles; request data.
 
-FIRST VIEWPORT: Glass pill nav, two-line serif headline in the sky with "never seen" highlighted, two buttons, worker rising from the bottom edge with labels drawing on.
+FIRST VIEWPORT: Glass pill nav, two-line serif headline in the sky with "never seen" in lit violet italics, two buttons, worker rising from the bottom edge with labels drawing on.
 
 FORM: seed: none (pinned by the founder's references).

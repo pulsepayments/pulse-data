@@ -4,7 +4,7 @@ Static marketing site: `index.html` with `site.css`, `site.js`, `lab.js` (canvas
 
 ## Sources of truth
 - `PRODUCT.md`: who the site is for and which claims are true. Never invent numbers, prices, customers or locations beyond what it lists.
-- `DESIGN.md`: the visual system: dark and light themes, dusk photography, serif headlines, violet highlights. Follow its named rules.
+- `DESIGN.md`: the visual system: dark and light themes, dusk photography, serif headlines, lit violet italics. Follow its named rules.
 - `.impeccable/surfaces/index-html.md`: the landing page's direction contract.
 
 ## How to work here
